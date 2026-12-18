@@ -1,6 +1,6 @@
 import { CaseStudy, PageVariant } from './core/models/site.models';
 
-export const SITE_URL = 'https://tszyin.com';
+export const SITE_URL = 'https://tychan.net';
 
 export const APP_CONFIG = {
   appName: 'TY Chan | Systems, Workflows & Reliability',

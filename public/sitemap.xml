@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tszyin.com/</loc>
+    <loc>https://tychan.net/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tszyin.com/case/schema-sync</loc>
+    <loc>https://tychan.net/case/schema-sync</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tszyin.com/case/allergy-data</loc>
+    <loc>https://tychan.net/case/allergy-data</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tszyin.com/case/copilot-workflow</loc>
+    <loc>https://tychan.net/case/copilot-workflow</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tszyin.com/case/personal-admin-platform</loc>
+    <loc>https://tychan.net/case/personal-admin-platform</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tszyin.com/case/ftp-permission-automation</loc>
+    <loc>https://tychan.net/case/ftp-permission-automation</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
