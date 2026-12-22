@@ -1,0 +1,251 @@
+.post-page {
+  padding: 3rem 0 6rem;
+}
+
+.back-link-wrapper {
+  margin-bottom: 3rem;
+}
+
+.back-link {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link::before {
+  content: '← ';
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+.status-text {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.post-article {
+  max-width: 48rem;
+}
+
+.post-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.meta-divider {
+  opacity: 0.6;
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.summary {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-secondary);
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.3rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.state-box {
+  max-width: 44rem;
+  padding: 2rem 0;
+}
+
+.state-box h1 {
+  margin: 0 0 1rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.state-box p {
+  margin: 0 0 2rem;
+  color: var(--color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.state-error {
+  padding: 2rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.return-link {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.return-link:hover {
+  opacity: 0.9;
+}
+
+.markdown-body {
+  color: var(--color-text-primary);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+:host ::ng-deep .markdown-body :is(h2, h3, h4, h5, h6) {
+  margin: 2.5rem 0 1rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+:host ::ng-deep .markdown-body h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.625rem;
+}
+
+:host ::ng-deep .markdown-body h3 {
+  font-size: 1.3rem;
+}
+
+:host ::ng-deep .markdown-body h4 {
+  font-size: 1.125rem;
+}
+
+:host ::ng-deep .markdown-body :is(p, ul, ol, blockquote, table) {
+  margin: 0 0 1.25rem;
+}
+
+:host ::ng-deep .markdown-body :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+:host ::ng-deep .markdown-body li {
+  margin-bottom: 0.5rem;
+}
+
+:host ::ng-deep .markdown-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:host ::ng-deep .markdown-body a:hover {
+  opacity: 0.85;
+}
+
+:host ::ng-deep .markdown-body code {
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  background: var(--color-accent-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+:host ::ng-deep .markdown-body pre {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+:host ::ng-deep .markdown-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+:host ::ng-deep .markdown-body blockquote {
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-text-secondary);
+}
+
+:host ::ng-deep .markdown-body hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+:host ::ng-deep .markdown-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 6px;
+}
+
+:host ::ng-deep .markdown-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+:host ::ng-deep .markdown-body :is(th, td) {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+:host ::ng-deep .markdown-body th {
+  background: var(--color-accent-surface);
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .post-page {
+    padding: 2rem 0 4rem;
+  }
+
+  .back-link-wrapper {
+    margin-bottom: 2rem;
+  }
+
+  :host ::ng-deep .markdown-body pre {
+    padding: 0.875rem 1rem;
+  }
+}

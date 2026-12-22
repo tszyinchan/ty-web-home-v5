@@ -7,10 +7,10 @@ export const APP_CONFIG = {
   ownerName: 'TY Chan',
   version: {
     major: 5,
-    minor: 5,
+    minor: 6,
     patch: 0,
   },
-  versionDate: '2026-08-19',
+  versionDate: '2026-12-22',
   contentLastUpdated: '2026-08-19',
 };
 
@@ -214,6 +214,25 @@ export const UI_COPY = {
     notFoundTitle: 'Case Not Found',
     notFoundDesc: 'The project you are looking for does not exist or has been removed.',
     returnHomeBtn: 'Return to selected work',
+  },
+
+  blog: {
+    eyebrow: 'Notes & Writing',
+    title: 'Blog',
+    description:
+      'Notes on workflow automation, quality validation, software reliability, and practical systems work.',
+    loadingList: 'Loading posts...',
+    loadingPost: 'Loading post...',
+    emptyTitle: 'No posts published yet',
+    emptyDesc: 'Check back soon for new notes on systems, workflows, and reliability.',
+    errorTitle: 'Unable to load posts',
+    postErrorTitle: 'Unable to load post',
+    backBtn: 'Back to blog',
+    publishedLabel: 'Published',
+    updatedLabel: 'Updated',
+    notFoundTitle: 'Post Not Found',
+    notFoundDesc: 'The blog post you are looking for does not exist or is no longer available.',
+    returnToBlogBtn: 'Return to blog',
   },
 
   footer: {

@@ -10,6 +10,14 @@ export const serverRoutes: ServerRoute[] = [
     },
   },
   {
+    path: 'blog',
+    renderMode: RenderMode.Client,
+  },
+  {
+    path: 'blog/:slug',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: '**',
     renderMode: RenderMode.Prerender,
   },

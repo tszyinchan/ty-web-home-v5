@@ -1,0 +1,49 @@
+<main class="blog-page">
+  <div class="grid-layout">
+    <header class="blog-header">
+      <span class="eyebrow">{{ uiCopy.blog.eyebrow }}</span>
+      <h1 class="title">{{ uiCopy.blog.title }}</h1>
+      <p class="intro">{{ uiCopy.blog.description }}</p>
+    </header>
+
+    @if (state() === 'loading') {
+      <p class="status-text" role="status">{{ uiCopy.blog.loadingList }}</p>
+    } @else if (state() === 'error') {
+      <section class="state-box state-error" role="alert">
+        <h2>{{ uiCopy.blog.errorTitle }}</h2>
+        <p>{{ errorMessage() }}</p>
+      </section>
+    } @else if (posts().length === 0) {
+      <section class="state-box state-empty">
+        <h2>{{ uiCopy.blog.emptyTitle }}</h2>
+        <p>{{ uiCopy.blog.emptyDesc }}</p>
+      </section>
+    } @else {
+      <section class="post-list" aria-label="Published blog posts">
+        @for (post of posts(); track post.slug) {
+          <article class="post-card">
+            <time class="post-date" [attr.datetime]="post.publishedAt">
+              {{ formatDate(post.publishedAt) }}
+            </time>
+
+            <h2 class="post-title">
+              <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
+            </h2>
+
+            @if (post.summary) {
+              <p class="post-summary">{{ post.summary }}</p>
+            }
+
+            @if (post.tags.length > 0) {
+              <div class="tags" aria-label="Post tags">
+                @for (tag of post.tags; track tag) {
+                  <span class="tag">{{ tag }}</span>
+                }
+              </div>
+            }
+          </article>
+        }
+      </section>
+    }
+  </div>
+</main>

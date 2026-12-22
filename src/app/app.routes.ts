@@ -15,5 +15,13 @@ export const routes: Routes = [
     path: 'case/:slug',
     loadComponent: () => import('./features/case-study').then((m) => m.CaseStudy),
   },
+  {
+    path: 'blog',
+    loadComponent: () => import('./features/blog-list').then((m) => m.BlogList),
+  },
+  {
+    path: 'blog/:slug',
+    loadComponent: () => import('./features/blog-post').then((m) => m.BlogPostPage),
+  },
   { path: '**', redirectTo: '' },
 ];

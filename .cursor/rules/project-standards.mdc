@@ -7,14 +7,18 @@ alwaysApply: true
 Respond in Traditional Chinese (繁體中文) by default, even when the user writes in English. Keep code, file paths, commands, error messages, and technical terms (library/API names) in their original English form. Only respond in English if explicitly asked to.
 
 # Role & Context
-You are maintaining **ty-web-home-v5**, a personal portfolio/marketing site (Angular, zoneless, standalone components) built and maintained by a single developer. It is a mostly-static content site: page copy and case studies live in `app.constants.ts`, and the only dynamic/backend piece is a read-only Supabase fetch for site settings (contact links, notice bar, popup). There is no admin UI, no CRUD, and no forms in this project — do not introduce that complexity speculatively.
+You are maintaining **ty-web-home-v5**, a personal portfolio/marketing site with a read-only public blog (Angular, zoneless, standalone components) built and maintained by a single developer. Case studies and page copy remain in `app.constants.ts`. The site has two read-only Supabase sources:
+1. `public.tyweb_v5_settings` for site settings (contact links, notice bar, popup).
+2. `public.tyapp_blog_post_public` (read-only view exposing published live rows managed by Jaxfr) for `/blog` and `/blog/:slug`.
+
+There is no admin UI, no CRUD, and no forms in this project — do not introduce that complexity speculatively.
 
 # Philosophy: Hold the Line vs. Let It Go
 Before adding any process or abstraction, ask: *"Does this protect against a real risk (broken build, visitor-facing bug, future-you confusion), or does it only exist to coordinate people/scale this project doesn't have?"*
 
 **Hold the line on:** type safety, no magic numbers, consistent naming, the existing `core/features/shared` structure, and the version/commit convention (Section 6).
 
-**Let go of:** layered service architecture, mandatory unit/e2e tests or auto-scaffolded `.spec.ts` files, strict git process (PR review, branch protection), Angular Material, i18n frameworks, and forms tooling (Reactive/Template-driven forms) — none of this is needed until the project actually grows a form or a second content source.
+**Let go of:** layered service architecture, mandatory unit/e2e tests or auto-scaffolded `.spec.ts` files, strict git process (PR review, branch protection), Angular Material, i18n frameworks, and forms tooling (Reactive/Template-driven forms) — none of this is needed until the project actually grows a form or admin workflow.
 
 # 1. TypeScript & Angular Patterns
 - **No `any`:** use proper interfaces/types (see `core/models/site.models.ts`) or `unknown` if truly dynamic.
@@ -24,9 +28,15 @@ Before adding any process or abstraction, ask: *"Does this protect against a rea
   - Exception: `ThemeService` toggles `document.documentElement.classList` to set `dark-theme` on `<html>`. This is accepted because `<html>` sits outside any component's template and Angular has no binding surface for it — do not "fix" this into a component-level binding.
 
 # 2. Supabase Data Access
-- This project only ever *reads* from Supabase (`SiteSettingsService`) — there is no create/update/delete flow, so no soft-delete RPC or mutation pattern is needed here.
-- Keep filtering out soft-deleted/inactive rows in queries: `.is('deleted_at', null)` plus a status filter, matching the existing `initializeSettings()` pattern.
-- On fetch failure, fall back silently to `DEFAULT_SETTINGS` with a `console.warn` — do **not** surface a visitor-facing error banner for a background settings fetch. This differs from an admin-tool convention on purpose: a portfolio visitor doesn't need to know a background sync failed.
+- This project only ever *reads* from Supabase (`SiteSettingsService` and `BlogService`) — there is no create/update/delete flow, so no soft-delete RPC or mutation pattern is needed here.
+- **Site settings (`public.tyweb_v5_settings`):**
+  - Keep filtering out soft-deleted/inactive rows in queries: `.is('deleted_at', null)` plus a status filter, matching the existing `initializeSettings()` pattern.
+  - On fetch failure, fall back silently to `DEFAULT_SETTINGS` with a `console.warn` — do **not** surface a visitor-facing error banner for a background settings fetch. This differs from an admin-tool convention on purpose: a portfolio visitor doesn't need to know a background sync failed.
+- **Blog posts (`public.tyapp_blog_post_public`):**
+  - Read **only** from the read-only view `public.tyapp_blog_post_public` (never query `public.tyapp_blog_post`). Case studies remain in `app.constants.ts`.
+  - Explicitly select `slug, title, summary, body, tags, published_at, updated_at` — never `select('*')`.
+  - Because blog posts are primary visitor-facing content, distinguish between **empty state** (query succeeded with 0 rows) and **error state** (query failed — show a short English error message, do not fail silently).
+  - Markdown bodies must be rendered with `marked` + an SSR-safe sanitizer (`isomorphic-dompurify`) using explicit tag, attribute, and URI (`http`, `https`, `mailto`) allowlists.
 - The app uses `provideZonelessChangeDetection()` — there is no Zone.js, so don't wrap post-`await` signal writes in `NgZone.run()`; a plain `signal.set(...)` after `await` is correct here.
 
 # 3. Component & File Structure

@@ -8,8 +8,16 @@ export interface SeoData {
   description: string;
   /** Route path starting with '/', e.g. '/case/schema-sync'. Defaults to '/'. */
   path?: string;
-  /** Defaults to 'index, follow'. Use 'noindex, follow' for content-variant/test routes. */
+  /** Defaults to 'index, follow'. Use 'noindex' or 'noindex, follow' for non-indexed routes. */
   robots?: string;
+  /** Defaults to 'website'. Use 'article' for blog post detail pages. */
+  ogType?: 'website' | 'article';
+  /** ISO timestamp for article:published_time (only used when ogType is 'article'). */
+  articlePublishedTime?: string;
+  /** ISO timestamp for article:modified_time (only used when ogType is 'article'). */
+  articleModifiedTime?: string;
+  /** When true, removes any existing canonical <link> (useful for 404/not-found pages). */
+  omitCanonical?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -20,22 +28,46 @@ export class SeoService {
 
   updateMetaTags(data: SeoData): void {
     const url = `${SITE_URL}${data.path ?? '/'}`;
+    const ogType = data.ogType ?? 'website';
 
     this.titleService.setTitle(data.title);
 
     this.meta.updateTag({ name: 'description', content: data.description });
     this.meta.updateTag({ name: 'robots', content: data.robots ?? 'index, follow' });
 
+    this.meta.updateTag({ property: 'og:type', content: ogType });
     this.meta.updateTag({ property: 'og:title', content: data.title });
     this.meta.updateTag({ property: 'og:description', content: data.description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: SEO_DEFAULTS.ogImage });
 
+    if (ogType === 'article' && data.articlePublishedTime) {
+      this.meta.updateTag({
+        property: 'article:published_time',
+        content: data.articlePublishedTime,
+      });
+    } else {
+      this.meta.removeTag('property="article:published_time"');
+    }
+
+    if (ogType === 'article' && data.articleModifiedTime) {
+      this.meta.updateTag({
+        property: 'article:modified_time',
+        content: data.articleModifiedTime,
+      });
+    } else {
+      this.meta.removeTag('property="article:modified_time"');
+    }
+
     this.meta.updateTag({ name: 'twitter:title', content: data.title });
     this.meta.updateTag({ name: 'twitter:description', content: data.description });
     this.meta.updateTag({ name: 'twitter:image', content: SEO_DEFAULTS.ogImage });
 
-    this.setCanonicalUrl(url);
+    if (data.omitCanonical) {
+      this.removeCanonicalUrl();
+    } else {
+      this.setCanonicalUrl(url);
+    }
   }
 
   /**
@@ -52,6 +84,11 @@ export class SeoService {
       this.document.head.appendChild(link);
     }
     link.setAttribute('href', url);
+  }
+
+  private removeCanonicalUrl(): void {
+    const link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    link?.remove();
   }
 
   /** Injects the Person JSON-LD block once (called from the root App component). */
