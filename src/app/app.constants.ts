@@ -8,7 +8,7 @@ export const APP_CONFIG = {
   version: {
     major: 5,
     minor: 6,
-    patch: 0,
+    patch: 1,
   },
   versionDate: '2026-12-22',
   contentLastUpdated: '2026-08-19',

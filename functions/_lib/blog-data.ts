@@ -5,12 +5,6 @@ export const BLOG_LIST_TITLE = `Blog | ${OWNER_NAME}`;
 export const BLOG_LIST_DESCRIPTION =
   'Notes on workflow automation, quality validation, software reliability, and practical systems work.';
 
-// Public read-only anon configuration (mirrors src/environments/environment.ts).
-// Optional Cloudflare Pages env overrides: SUPABASE_URL, SUPABASE_ANON_KEY.
-const DEFAULT_SUPABASE_URL = 'https://hqaxwodbhaohwyunbzxg.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxYXh3b2RiaGFvaHd5dW5ienhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIwODQxMzMsImV4cCI6MjA2NzY2MDEzM30.tHpPqpsFvWqfZ4XipU7OafjFS_gHOX81AzcDDGVrV_8';
-
 export const BLOG_VIEW_NAME = 'tyapp_blog_post_public';
 export const BLOG_SELECT_COLUMNS = 'slug,title,summary,body,tags,published_at,updated_at';
 
@@ -32,7 +26,7 @@ export interface Env {
     fetch(input: Request | URL | string): Promise<Response>;
   };
   SUPABASE_URL?: string;
-  SUPABASE_ANON_KEY?: string;
+  SUPABASE_KEY?: string;
 }
 
 export interface EdgeBlogPost {
@@ -45,42 +39,64 @@ export interface EdgeBlogPost {
   updated_at: string;
 }
 
-function getSupabaseConfig(env: Env): { url: string; key: string } {
-  return {
-    url: (env.SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/+$/, ''),
-    key: env.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY,
+function getSupabaseConfig(env: Env): { url: string; key: string } | null {
+  const url = env.SUPABASE_URL?.trim().replace(/\/+$/, '');
+  const key = env.SUPABASE_KEY?.trim();
+
+  if (!url || !key) {
+    console.warn('Missing SUPABASE_URL or SUPABASE_KEY in Cloudflare Pages Functions env.');
+    return null;
+  }
+
+  return { url, key };
+}
+
+function buildSupabaseHeaders(key: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    apikey: key,
+    Accept: 'application/json',
   };
+
+  // Legacy anon JWTs use Authorization: Bearer; newer sb_publishable_* keys must only go in apikey.
+  if (!key.startsWith('sb_')) {
+    headers['Authorization'] = `Bearer ${key}`;
+  }
+
+  return headers;
 }
 
 export async function fetchPublishedPosts(
   env: Env,
 ): Promise<{ ok: true; posts: EdgeBlogPost[] } | { ok: false }> {
-  const { url, key } = getSupabaseConfig(env);
+  const config = getSupabaseConfig(env);
+  if (!config) {
+    return { ok: false };
+  }
+
   const endpoint =
-    `${url}/rest/v1/${BLOG_VIEW_NAME}` +
+    `${config.url}/rest/v1/${BLOG_VIEW_NAME}` +
     `?select=${encodeURIComponent(BLOG_SELECT_COLUMNS)}` +
     `&order=published_at.desc`;
 
   try {
     const response = await fetch(endpoint, {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Accept: 'application/json',
-      },
+      headers: buildSupabaseHeaders(config.key),
     });
 
     if (!response.ok) {
+      console.warn(`Supabase blog list query failed with HTTP ${response.status}.`);
       return { ok: false };
     }
 
     const data = await response.json();
     if (!Array.isArray(data)) {
+      console.warn('Supabase blog list query returned a non-array response.');
       return { ok: false };
     }
 
     return { ok: true, posts: data as EdgeBlogPost[] };
-  } catch {
+  } catch (error) {
+    console.warn('Supabase blog list query threw an error.', error);
     return { ok: false };
   }
 }
@@ -98,23 +114,24 @@ export async function fetchPublishedPostBySlug(
     return { status: 'not_found' };
   }
 
-  const { url, key } = getSupabaseConfig(env);
+  const config = getSupabaseConfig(env);
+  if (!config) {
+    return { status: 'error' };
+  }
+
   const endpoint =
-    `${url}/rest/v1/${BLOG_VIEW_NAME}` +
+    `${config.url}/rest/v1/${BLOG_VIEW_NAME}` +
     `?select=${encodeURIComponent(BLOG_SELECT_COLUMNS)}` +
     `&slug=eq.${encodeURIComponent(trimmed)}` +
     `&limit=1`;
 
   try {
     const response = await fetch(endpoint, {
-      headers: {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        Accept: 'application/json',
-      },
+      headers: buildSupabaseHeaders(config.key),
     });
 
     if (!response.ok) {
+      console.warn(`Supabase blog post query failed with HTTP ${response.status}.`);
       return { status: 'error' };
     }
 
@@ -124,7 +141,8 @@ export async function fetchPublishedPostBySlug(
     }
 
     return { status: 'ok', post: data[0] as EdgeBlogPost };
-  } catch {
+  } catch (error) {
+    console.warn('Supabase blog post query threw an error.', error);
     return { status: 'error' };
   }
 }
