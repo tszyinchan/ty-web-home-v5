@@ -91,11 +91,17 @@ export class SeoService {
     link?.remove();
   }
 
-  /** Injects the Person JSON-LD block once (called from the root App component). */
+  /** Injects or updates the Person JSON-LD block (called from the root App component). */
   setPersonJsonLd(sameAs: string[] = []): void {
     const { person } = SEO_DEFAULTS;
-    const script = this.document.createElement('script');
-    script.type = 'application/ld+json';
+    const selector = 'script[type="application/ld+json"][data-schema="person"]';
+    let script = this.document.querySelector<HTMLScriptElement>(selector);
+    if (!script) {
+      script = this.document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-schema', 'person');
+      this.document.head.appendChild(script);
+    }
     script.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
@@ -111,6 +117,5 @@ export class SeoService {
       description: SEO_DEFAULTS.description,
       ...(sameAs.length ? { sameAs } : {}),
     });
-    this.document.head.appendChild(script);
   }
 }

@@ -1,6 +1,15 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { RecordStatus, SETTINGS_SINGLETON_KEY, SiteSettings } from '../models/site.models';
+import {
+  RecordStatus,
+  SETTINGS_SINGLETON_KEY,
+  SITE_SETTINGS_COLUMNS,
+  SITE_SETTINGS_TABLE,
+  SiteSettings,
+  SiteSettingsRow,
+} from '../models/site.models';
+
+const SETTINGS_FETCH_TIMEOUT_MS = 4000;
 
 const DEFAULT_SETTINGS: SiteSettings = {
   contactEmail: '',
@@ -17,18 +26,22 @@ const DEFAULT_SETTINGS: SiteSettings = {
 
 @Injectable({ providedIn: 'root' })
 export class SiteSettingsService {
-  private supabase = inject(SupabaseService).client;
-  public settings = signal<SiteSettings>(DEFAULT_SETTINGS);
+  private readonly supabase = inject(SupabaseService).client;
+  public readonly settings = signal<SiteSettings>(DEFAULT_SETTINGS);
 
   async initializeSettings(): Promise<void> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), SETTINGS_FETCH_TIMEOUT_MS);
+
     try {
       const { data, error } = await this.supabase
-        .from('tyweb_v5_settings')
-        .select('*')
+        .from(SITE_SETTINGS_TABLE)
+        .select(SITE_SETTINGS_COLUMNS)
         .eq('singleton_key', SETTINGS_SINGLETON_KEY)
         .eq('status', RecordStatus.Active)
         .is('deleted_at', null)
-        .maybeSingle();
+        .abortSignal(controller.signal)
+        .maybeSingle<SiteSettingsRow>();
 
       if (error || !data) {
         console.warn('Settings query failed or no record found. Using defaults.');
@@ -49,6 +62,8 @@ export class SiteSettingsService {
       });
     } catch (e) {
       console.warn('Exception fetching settings, using defaults.', e);
+    } finally {
+      clearTimeout(timer);
     }
   }
 }

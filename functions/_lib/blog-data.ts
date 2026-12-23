@@ -1,12 +1,17 @@
-export const SITE_URL = 'https://tychan.net';
-export const OWNER_NAME = 'TY Chan';
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
-export const BLOG_LIST_TITLE = `Blog | ${OWNER_NAME}`;
-export const BLOG_LIST_DESCRIPTION =
-  'Notes on workflow automation, quality validation, software reliability, and practical systems work.';
+import { APP_CONFIG, CASE_STUDIES, SEO_DEFAULTS, SITE_URL, UI_COPY } from '../../src/app/app.constants';
+import {
+  BLOG_POST_PUBLIC_COLUMNS,
+  BLOG_POST_PUBLIC_VIEW,
+} from '../../src/app/core/models/blog.models';
 
-export const BLOG_VIEW_NAME = 'tyapp_blog_post_public';
-export const BLOG_SELECT_COLUMNS = 'slug,title,summary,body,tags,published_at,updated_at';
+export { SITE_URL };
+export const OWNER_NAME = APP_CONFIG.ownerName;
+export const OG_IMAGE_URL = SEO_DEFAULTS.ogImage;
+export const BLOG_LIST_TITLE = `${UI_COPY.blog.title} | ${OWNER_NAME}`;
+export const BLOG_LIST_DESCRIPTION = UI_COPY.blog.description;
+
+export const BLOG_VIEW_NAME = BLOG_POST_PUBLIC_VIEW;
+export const BLOG_SELECT_COLUMNS = BLOG_POST_PUBLIC_COLUMNS.replaceAll(' ', '');
 
 export const STATIC_SITEMAP_URLS: ReadonlyArray<{
   path: string;
@@ -14,11 +19,11 @@ export const STATIC_SITEMAP_URLS: ReadonlyArray<{
   priority: string;
 }> = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
-  { path: '/case/schema-sync', changefreq: 'yearly', priority: '0.8' },
-  { path: '/case/allergy-data', changefreq: 'yearly', priority: '0.8' },
-  { path: '/case/copilot-workflow', changefreq: 'yearly', priority: '0.8' },
-  { path: '/case/personal-admin-platform', changefreq: 'yearly', priority: '0.8' },
-  { path: '/case/ftp-permission-automation', changefreq: 'yearly', priority: '0.8' },
+  ...Object.keys(CASE_STUDIES).map((slug) => ({
+    path: `/case/${slug}`,
+    changefreq: 'yearly',
+    priority: '0.8',
+  })),
 ];
 
 export interface Env {

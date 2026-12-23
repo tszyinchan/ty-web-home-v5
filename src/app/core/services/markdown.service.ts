@@ -35,8 +35,8 @@ const ALLOWED_TAGS = [
 
 const ALLOWED_ATTR = ['href', 'title', 'target', 'rel', 'class', 'src', 'alt', 'width', 'height'];
 
-// Restrict URIs strictly to http, https, and mailto.
-const ALLOWED_URI_REGEXP = /^(?:https?:|mailto:)/i;
+// Allow http, https, mailto, root-relative paths (blocking // and /\), and hash fragments.
+const ALLOWED_URI_REGEXP = /^(?:https?:|mailto:|\/(?![/\\])|#)/i;
 const SAFE_CODE_LANG_CLASS = /^language-[a-z0-9-]+$/i;
 
 const SITE_ORIGIN = new URL(SITE_URL).origin;

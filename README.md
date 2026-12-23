@@ -1,59 +1,59 @@
-# TyWebHomeV5
+# ty-web-home-v5
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Personal portfolio and read-only public blog for TY Chan (`https://tychan.net`), built with Angular 21 (standalone, zoneless), static prerendering, Supabase, and Cloudflare Pages Functions.
 
-## Development server
+## Local setup
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install dependencies:
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Create `src/environments/environment.ts` (gitignored, not committed to the repo):
+
+```ts
+export const environment = {
+  supabaseUrl: 'https://<project-ref>.supabase.co',
+  supabaseKey: '<public-anon-or-publishable-key>',
+};
+```
+
+Start the dev server:
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Open `http://localhost:4200/`.
 
-To build the project run:
+## Data sources (read-only)
 
-```bash
-ng build
-```
+Supabase provides two read-only sources:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- `public.tyweb_v5_settings` for site links, notice bar, and popup settings (`singleton_key = 1`, `status = 1`, `deleted_at is null`).
+- `public.tyapp_blog_post_public` (read-only view) for published blog posts on `/blog` and `/blog/:slug`.
 
-## Running unit tests
+Case studies and page copy live in `src/app/app.constants.ts`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Cloudflare Pages Functions
 
-```bash
-ng test
-```
+Edge functions under `functions/` handle dynamic SEO metadata and sitemap generation for blog routes:
 
-## Running end-to-end tests
+- `functions/blog/index.ts` serves `/blog`
+- `functions/blog/[slug].ts` serves `/blog/:slug` with 200 / 404 / 503 status codes
+- `functions/sitemap.xml.ts` serves `/sitemap.xml` (overrides `public/sitemap.xml` on Cloudflare Pages; `public/sitemap.xml` remains a static fallback for non-Pages hosting)
 
-For end-to-end (e2e) testing, run:
+Required environment variables in Cloudflare Pages:
 
-```bash
-ng e2e
-```
+- `SUPABASE_URL`: Supabase project URL
+- `SUPABASE_KEY`: Public anon JWT or publishable key (`sb_publishable_*`)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Shared site constants are imported directly from `src/app/app.constants.ts` and `src/app/core/models/blog.models.ts`.
 
-## Additional Resources
+## Commands
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `npm start`: run local dev server
+- `npm run build`: build browser bundle, server bundle, and prerendered static routes into `dist/`
+- `npm test`: run unit tests with Vitest
+- `npm run serve:ssr:ty-web-home-v5`: run the built Node Express SSR server locally

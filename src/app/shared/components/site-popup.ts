@@ -1,21 +1,33 @@
-import { Component, inject, OnInit, signal, PLATFORM_ID } from '@angular/core';
+import { Component, computed, effect, inject, signal, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { SiteSettingsService } from '../../core/services/site-settings.service';
+
+const POPUP_DISMISSED_KEY = 'tyweb_popup_dismissed';
 
 @Component({
   selector: 'app-site-popup',
   standalone: true,
+  host: {
+    '(document:keydown.escape)': 'onEscape()',
+  },
   template: `
-    @if (settings().popupEnabled && !dismissed()) {
+    @if (isVisible()) {
       <div class="popup-backdrop" (click)="dismiss()">
-        <div class="popup-content" (click)="$event.stopPropagation()">
-          @if (settings().popupTitle) {
-            <h2 class="popup-title">{{ settings().popupTitle }}</h2>
+        <div
+          class="popup-content"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-labelledby]="popupTitle() ? 'site-popup-title' : null"
+          [attr.aria-label]="popupTitle() ? null : 'Site notice'"
+          (click)="$event.stopPropagation()"
+        >
+          @if (popupTitle()) {
+            <h2 id="site-popup-title" class="popup-title">{{ popupTitle() }}</h2>
           }
-          @if (settings().popupMessage) {
-            <p class="popup-body">{{ settings().popupMessage }}</p>
+          @if (popupMessage()) {
+            <p class="popup-body">{{ popupMessage() }}</p>
           }
-          <button class="btn-primary" (click)="dismiss()">Close</button>
+          <button type="button" class="btn-primary" (click)="dismiss()">Close</button>
         </div>
       </div>
     }
@@ -87,29 +99,54 @@ import { SiteSettingsService } from '../../core/services/site-settings.service';
     `,
   ],
 })
-export class SitePopup implements OnInit {
-  readonly settings = inject(SiteSettingsService).settings;
-  readonly dismissed = signal(true);
-
+export class SitePopup {
+  private readonly settings = inject(SiteSettingsService).settings;
   private readonly platformId = inject(PLATFORM_ID);
 
-  ngOnInit(): void {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
+  readonly popupTitle = computed(() => this.settings().popupTitle?.trim() || '');
+  readonly popupMessage = computed(() => this.settings().popupMessage?.trim() || '');
+  private readonly contentKey = computed(() => {
+    const title = this.popupTitle();
+    const message = this.popupMessage();
+    return title || message ? JSON.stringify([title, message]) : '';
+  });
 
-    const hasSeenPopup = localStorage.getItem('tyweb_popup_dismissed');
+  readonly dismissed = signal(true);
+  readonly isVisible = computed(
+    () => this.settings().popupEnabled && !!this.contentKey() && !this.dismissed(),
+  );
 
-    if (!hasSeenPopup) {
-      this.dismissed.set(false);
+  constructor() {
+    effect(() => {
+      const enabled = this.settings().popupEnabled;
+      const key = this.contentKey();
+
+      if (!enabled || !key) {
+        this.dismissed.set(true);
+        return;
+      }
+
+      if (!isPlatformBrowser(this.platformId)) {
+        this.dismissed.set(true);
+        return;
+      }
+
+      const savedKey = localStorage.getItem(POPUP_DISMISSED_KEY);
+      this.dismissed.set(savedKey === key);
+    });
+  }
+
+  onEscape(): void {
+    if (this.isVisible()) {
+      this.dismiss();
     }
   }
 
   dismiss(): void {
     this.dismissed.set(true);
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem('tyweb_popup_dismissed', 'true');
+    const key = this.contentKey();
+    if (key && isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(POPUP_DISMISSED_KEY, key);
     }
   }
 }

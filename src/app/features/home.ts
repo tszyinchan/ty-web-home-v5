@@ -1,6 +1,5 @@
 import { Component, inject, input, computed, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SiteSettingsService } from '../core/services/site-settings.service';
 import { SeoService } from '../core/services/seo.service';
 import { CaseCard } from '../shared/components/case-card';
 import {
@@ -21,7 +20,6 @@ import {
   styleUrls: ['./home.scss'],
 })
 export class Home {
-  settings = inject(SiteSettingsService).settings;
   variant = input<string>('general');
   private seo = inject(SeoService);
 
@@ -46,7 +44,7 @@ export class Home {
       this.seo.updateMetaTags({
         title: isTestVariant
           ? `${this.appConfig.ownerName} | ${currentVariant.eyebrow}`
-          : `${this.appConfig.ownerName} | Systems & Workflows`,
+          : SEO_DEFAULTS.title,
         description: isTestVariant ? currentVariant.intro : SEO_DEFAULTS.description,
         path: isTestVariant ? '/test' : '/',
         // The /test route is a temporary content-variant for internal review, not real content.

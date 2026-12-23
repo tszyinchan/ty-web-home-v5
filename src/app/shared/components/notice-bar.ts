@@ -56,28 +56,22 @@ export class NoticeBar {
   private platformId = inject(PLATFORM_ID);
 
   constructor() {
-    effect(
-      () => {
-        const currentNotice = this.settings().noticeMessage;
-        const isEnabled = this.settings().noticeEnabled;
+    effect(() => {
+      const currentNotice = this.settings().noticeMessage;
+      const isEnabled = this.settings().noticeEnabled;
 
-        if (isEnabled && currentNotice) {
-          let shouldShow = true;
+      if (!isEnabled || !currentNotice) {
+        this.dismissed.set(true);
+        return;
+      }
 
-          if (isPlatformBrowser(this.platformId)) {
-            const savedNotice = localStorage.getItem('tyweb_dismissed_notice');
-            if (savedNotice === currentNotice) {
-              shouldShow = false;
-            }
-          }
-
-          if (shouldShow) {
-            this.dismissed.set(false);
-          }
-        }
-      },
-      { allowSignalWrites: true },
-    );
+      if (isPlatformBrowser(this.platformId)) {
+        const savedNotice = localStorage.getItem('tyweb_dismissed_notice');
+        this.dismissed.set(savedNotice === currentNotice);
+      } else {
+        this.dismissed.set(false);
+      }
+    });
   }
 
   dismiss() {

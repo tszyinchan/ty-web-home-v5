@@ -14,20 +14,17 @@ export class ThemeService {
 
     effect(() => {
       if (isPlatformBrowser(this.platformId)) {
-        const isDark = this.isDarkMode();
-        if (isDark) {
-          this.document.documentElement.classList.add('dark-theme');
-          localStorage.setItem(this.STORAGE_KEY, 'dark');
-        } else {
-          this.document.documentElement.classList.remove('dark-theme');
-          localStorage.setItem(this.STORAGE_KEY, 'light');
-        }
+        this.document.documentElement.classList.toggle('dark-theme', this.isDarkMode());
       }
     });
   }
 
   toggleTheme(): void {
-    this.isDarkMode.set(!this.isDarkMode());
+    const next = !this.isDarkMode();
+    this.isDarkMode.set(next);
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(this.STORAGE_KEY, next ? 'dark' : 'light');
+    }
   }
 
   private initTheme(): void {

@@ -36,6 +36,7 @@ export class CaseStudy {
           title: `${this.uiCopy.caseStudy.notFoundTitle} | ${this.appConfig.ownerName}`,
           description: this.uiCopy.caseStudy.notFoundDesc,
           robots: 'noindex, follow',
+          omitCanonical: true,
         });
       }
     });

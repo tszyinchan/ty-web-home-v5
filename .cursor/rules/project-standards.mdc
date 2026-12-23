@@ -16,14 +16,14 @@ There is no admin UI, no CRUD, and no forms in this project — do not introduce
 # Philosophy: Hold the Line vs. Let It Go
 Before adding any process or abstraction, ask: *"Does this protect against a real risk (broken build, visitor-facing bug, future-you confusion), or does it only exist to coordinate people/scale this project doesn't have?"*
 
-**Hold the line on:** type safety, no magic numbers, consistent naming, the existing `core/features/shared` structure, and the version/commit convention (Section 6).
+**Hold the line on:** type safety, no magic numbers, consistent naming, the existing `core/features/shared` structure, and the version/commit convention (Section 7).
 
 **Let go of:** layered service architecture, mandatory unit/e2e tests or auto-scaffolded `.spec.ts` files, strict git process (PR review, branch protection), Angular Material, i18n frameworks, and forms tooling (Reactive/Template-driven forms) — none of this is needed until the project actually grows a form or admin workflow.
 
 # 1. TypeScript & Angular Patterns
 - **No `any`:** use proper interfaces/types (see `core/models/site.models.ts`) or `unknown` if truly dynamic.
-- **No magic numbers:** the Supabase settings query hardcodes `.eq('singleton_key', 1).eq('status', 1)` — when touching this code, introduce a small shared enum/const (e.g. `RecordStatus.Active = 1`) instead of repeating raw numbers.
-- **Modern Angular only:** standalone components, `inject()`, the new control-flow syntax (`@if`/`@for`), and signal-based `input()`/`output()` — not the legacy `@Input()`/`@Output()` decorators. `CaseCard` still uses `@Input()`; prefer `input()` there when it's next touched.
+- **No magic numbers:** keep shared enums/constants (such as `RecordStatus.Active` and `SETTINGS_SINGLETON_KEY` in `core/models/site.models.ts`) instead of repeating raw numbers in queries.
+- **Modern Angular only:** standalone components, `inject()`, the new control-flow syntax (`@if`/`@for`), and signal-based `input()`/`output()` — not the legacy `@Input()`/`@Output()` decorators.
 - **No direct DOM manipulation** inside components (no `document.getElementById`/`querySelector`/`element.style`); drive the DOM via signals and class/attribute bindings instead.
   - Exception: `ThemeService` toggles `document.documentElement.classList` to set `dark-theme` on `<html>`. This is accepted because `<html>` sits outside any component's template and Angular has no binding surface for it — do not "fix" this into a component-level binding.
 
@@ -50,9 +50,15 @@ Before adding any process or abstraction, ask: *"Does this protect against a rea
 
 # 5. Testing & Workflow
 - **No mandatory tests.** Vitest is wired up via `ng test`, but don't auto-generate `.spec.ts` files unless explicitly asked.
-- **Lightweight git process.** Direct commits are normal; no enforced PR review or commit template beyond Section 6.
+- **Lightweight git process.** Direct commits are normal; no enforced PR review or commit template beyond Section 7.
 
-# 6. Versioning & Commit Convention
+# 6. Blog Post Writing Style
+- Keep every blog post short and precise. Cut fluff and filler.
+- Make the opening eye-catching. Put the most interesting or useful part first (the result, the real bug, or the key takeaway), then explain the context and details below.
+- Write like a real developer sharing notes: plain English, no em dashes (`—`), and no `**Bold label:**` bullet points.
+- Never include internal details such as Supabase project URLs, private table/view names, internal admin app names, or API keys.
+
+# 7. Versioning & Commit Convention
 - **Single source of truth:** `APP_CONFIG.version` (`major`/`minor`/`patch`) and `versionDate` in `app.constants.ts`. Update it whenever you commit a change.
 - **Bump heuristic:** new page/section/feature → bump `minor` (reset `patch` to 0). Bug fix, copy tweak, style fix, refactor → bump `patch`. Breaking redesign → bump `major` (reset `minor`/`patch`). State the proposed bump before committing so the user can confirm.
 - **Commit message format:** `VerX.X.X-<concise description>`, matching existing history (e.g. `Ver5.3.1-Update name`, `V5.2.0-Fix coding style`).

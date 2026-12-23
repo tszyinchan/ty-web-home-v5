@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NoticeBar } from './shared/components/notice-bar';
 import { SiteFooter } from './shared/components/site-footer';
@@ -18,8 +18,10 @@ export class App {
   private readonly settings = inject(SiteSettingsService).settings;
 
   constructor() {
-    const { linkedinUrl, githubUrl } = this.settings();
-    const sameAs = [linkedinUrl, githubUrl].filter((url): url is string => !!url);
-    this.seo.setPersonJsonLd(sameAs);
+    effect(() => {
+      const { linkedinUrl, githubUrl } = this.settings();
+      const sameAs = [linkedinUrl, githubUrl].filter((url): url is string => !!url);
+      this.seo.setPersonJsonLd(sameAs);
+    });
   }
 }

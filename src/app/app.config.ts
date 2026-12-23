@@ -1,10 +1,12 @@
 import {
   ApplicationConfig,
+  PLATFORM_ID,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
   provideAppInitializer,
   inject,
 } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { provideRouter, withInMemoryScrolling, withComponentInputBinding } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -25,7 +27,11 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAppInitializer(() => {
       const settingsService = inject(SiteSettingsService);
-      return settingsService.initializeSettings();
-    }), provideClientHydration(withEventReplay()),
+      const platformId = inject(PLATFORM_ID);
+      const request = settingsService.initializeSettings();
+      // Await during server prerender (capped by timeout) so JSON-LD has sameAs; don't block browser first paint.
+      return isPlatformServer(platformId) ? request : undefined;
+    }),
+    provideClientHydration(withEventReplay()),
   ],
 };

@@ -4,12 +4,7 @@
       <h2 class="footer-heading">{{ uiCopy.footer.heading }}</h2>
       <div class="footer-links">
         @if (settings().contactEmail) {
-          <a
-            [href]="'mailto:' + settings().contactEmail"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Email</a
-          >
+          <a [href]="'mailto:' + settings().contactEmail">Email</a>
         }
         @if (settings().linkedinUrl) {
           <a [href]="settings().linkedinUrl" target="_blank" rel="noopener noreferrer"
