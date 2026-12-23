@@ -1,57 +1,62 @@
-<main class="post-page">
-  <div class="grid-layout">
-    <div class="back-link-wrapper">
-      <a routerLink="/blog" class="back-link">
-        {{ uiCopy.blog.backBtn }}
-      </a>
-    </div>
-
-    @if (state() === 'loading') {
-      <p class="status-text" role="status">{{ uiCopy.blog.loadingPost }}</p>
-    } @else if (state() === 'error') {
-      <section class="state-box state-error" role="alert">
-        <h1>{{ uiCopy.blog.postErrorTitle }}</h1>
-        <p>{{ errorMessage() }}</p>
-        <a routerLink="/blog" class="return-link">{{ uiCopy.blog.returnToBlogBtn }}</a>
-      </section>
-    } @else if (state() === 'not_found') {
-      <section class="state-box">
-        <h1>{{ uiCopy.blog.notFoundTitle }}</h1>
-        <p>{{ uiCopy.blog.notFoundDesc }}</p>
-        <a routerLink="/blog" class="return-link">{{ uiCopy.blog.returnToBlogBtn }}</a>
-      </section>
-    } @else if (post(); as data) {
-      <article class="post-article">
-        <header class="post-header">
-          <div class="post-meta">
-            <time [attr.datetime]="data.publishedAt">
-              {{ uiCopy.blog.publishedLabel }} {{ formatDate(data.publishedAt) }}
-            </time>
-            @if (showUpdatedDate()) {
-              <span class="meta-divider" aria-hidden="true">·</span>
-              <time [attr.datetime]="data.updatedAt">
-                {{ uiCopy.blog.updatedLabel }} {{ formatDate(data.updatedAt) }}
-              </time>
-            }
-          </div>
-
-          <h1 class="title">{{ data.title }}</h1>
-
-          @if (data.summary) {
-            <p class="summary">{{ data.summary }}</p>
-          }
-
-          @if (data.tags.length > 0) {
-            <div class="tags" aria-label="Post tags">
-              @for (tag of data.tags; track tag) {
-                <span class="tag">{{ tag }}</span>
-              }
-            </div>
-          }
-        </header>
-
-        <div class="markdown-body" [innerHTML]="renderedBody()"></div>
-      </article>
+<div class="portal-page">
+  <nav class="portal-breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a>
+    /
+    <a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a>
+    @if (post(); as data) {
+      / <span>{{ data.title }}</span>
     }
-  </div>
-</main>
+  </nav>
+
+  @if (state() === 'loading') {
+    <p class="portal-muted" role="status">{{ uiCopy.blog.loadingPost }}</p>
+  } @else if (state() === 'error') {
+    <section class="portal-state-box portal-state-error" role="alert">
+      <h1>{{ uiCopy.blog.postErrorTitle }}</h1>
+      <p>{{ errorMessage() }}</p>
+    </section>
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.returnToBlogBtn }}</a>
+    </p>
+  } @else if (state() === 'not_found') {
+    <section class="portal-state-box">
+      <h1>{{ uiCopy.blog.notFoundTitle }}</h1>
+      <p>{{ uiCopy.blog.notFoundDesc }}</p>
+    </section>
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.returnToBlogBtn }}</a>
+    </p>
+  } @else if (post(); as data) {
+    <article>
+      <header class="post-header">
+        <h1 class="portal-h1">{{ data.title }}</h1>
+
+        <div class="post-meta">
+          <time [attr.datetime]="data.publishedAt">
+            {{ uiCopy.blog.publishedLabel }}: {{ formatDate(data.publishedAt) }}
+          </time>
+          @if (showUpdatedDate()) {
+            <span class="meta-divider" aria-hidden="true">|</span>
+            <time [attr.datetime]="data.updatedAt">
+              {{ uiCopy.blog.updatedLabel }}: {{ formatDate(data.updatedAt) }}
+            </time>
+          }
+        </div>
+
+        @if (data.summary) {
+          <p class="post-summary">{{ data.summary }}</p>
+        }
+
+        @if (data.tags.length > 0) {
+          <div class="post-tags">Tags: {{ data.tags.join(', ') }}</div>
+        }
+      </header>
+
+      <div class="markdown-body" [innerHTML]="renderedBody()"></div>
+    </article>
+
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.backBtn }}</a>
+    </p>
+  }
+</div>

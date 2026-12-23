@@ -1,55 +1,30 @@
-import { Component, inject, input, computed, effect } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CASE_STUDIES, HOME_COPY, SEO_DEFAULTS, UI_COPY } from '../app.constants';
+import { ProjectStory } from '../core/models/site.models';
 import { SeoService } from '../core/services/seo.service';
-import { CaseCard } from '../shared/components/case-card';
-import {
-  APP_CONFIG,
-  PAGE_VARIANTS,
-  CASE_STUDIES,
-  ABOUT_COPY,
-  PROFILE_DATA,
-  UI_COPY,
-  SEO_DEFAULTS,
-} from '../app.constants';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CaseCard, RouterLink],
+  imports: [RouterLink],
   templateUrl: './home.html',
-  styleUrls: ['./home.scss'],
+  styleUrl: './home.scss',
 })
 export class Home {
-  variant = input<string>('general');
-  private seo = inject(SeoService);
+  private readonly seo = inject(SeoService);
 
-  pageVariant = computed(() => PAGE_VARIANTS[this.variant()] || PAGE_VARIANTS['general']);
-  cases = computed(
-    () =>
-      this.pageVariant()
-        ?.caseOrder.map((slug) => CASE_STUDIES[slug])
-        .filter((c) => !!c) || [],
-  );
-
-  aboutCopy = ABOUT_COPY;
-  profile = PROFILE_DATA;
-  uiCopy = UI_COPY;
-  appConfig = APP_CONFIG;
+  readonly homeCopy = HOME_COPY;
+  readonly uiCopy = UI_COPY;
+  readonly quickIndex: ProjectStory[] = HOME_COPY.quickIndexSlugs
+    .map((slug) => CASE_STUDIES[slug])
+    .filter((item): item is ProjectStory => !!item);
 
   constructor() {
-    effect(() => {
-      const currentVariant = this.pageVariant();
-      const isTestVariant = currentVariant?.id === 'test';
-
-      this.seo.updateMetaTags({
-        title: isTestVariant
-          ? `${this.appConfig.ownerName} | ${currentVariant.eyebrow}`
-          : SEO_DEFAULTS.title,
-        description: isTestVariant ? currentVariant.intro : SEO_DEFAULTS.description,
-        path: isTestVariant ? '/test' : '/',
-        // The /test route is a temporary content-variant for internal review, not real content.
-        robots: isTestVariant ? 'noindex, follow' : 'index, follow',
-      });
+    this.seo.updateMetaTags({
+      title: SEO_DEFAULTS.title,
+      description: SEO_DEFAULTS.description,
+      path: '/',
     });
   }
 }

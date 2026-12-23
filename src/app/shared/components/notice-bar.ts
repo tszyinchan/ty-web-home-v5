@@ -18,14 +18,15 @@ import { SiteSettingsService } from '../../core/services/site-settings.service';
   styles: [
     `
       .notice-bar {
-        background-color: var(--color-accent);
+        background-color: var(--color-brand-green);
         color: #ffffff;
-        padding: 0.5rem 1rem;
+        padding: 6px 32px;
         display: flex;
         justify-content: center;
         align-items: center;
-        font-size: 0.875rem;
+        font-size: 12px;
         position: relative;
+        border-bottom: 1px solid var(--color-banner-border);
       }
       .notice-content {
         text-align: center;

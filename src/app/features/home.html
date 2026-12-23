@@ -1,70 +1,29 @@
-<main class="home-page">
-  <section class="hero">
-    <div class="grid-layout hero-container">
-      <div class="hero-content">
-        <span class="hero-eyebrow">{{ pageVariant().eyebrow }}</span>
-        <h1 class="hero-headline">{{ pageVariant().headline }}</h1>
-        <p class="hero-intro">{{ pageVariant().intro }}</p>
-        <div class="hero-actions">
-          <a routerLink="." fragment="work" class="btn-primary">{{ uiCopy.home.exploreBtn }}</a>
-        </div>
-      </div>
-      <div class="hero-label" aria-hidden="true">
-        <span>{{ uiCopy.home.heroLabel }}</span>
-      </div>
-    </div>
-  </section>
+<div class="portal-page">
+  <h1 class="portal-h1">{{ homeCopy.heading }}</h1>
 
-  <section id="work" class="work-section">
-    <div class="grid-layout">
-      <div class="case-grid">
-        @for (c of cases(); track c.slug; let i = $index) {
-          <div [class]="i === 0 ? 'grid-full' : 'grid-half'">
-            <app-case-card [caseData]="c" [isFeatured]="i === 0"></app-case-card>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
+  @for (paragraph of homeCopy.paragraphs; track paragraph) {
+    <p class="portal-p">{{ paragraph }}</p>
+  }
 
-  <section id="profile" class="profile-section">
-    <div class="grid-layout">
-      <div class="profile-grid">
-        <div class="about-column">
-          <h2 class="section-title">{{ uiCopy.home.aboutTitle }}</h2>
-          <div class="about-text">
-            @for (p of aboutCopy; track p) {
-              <p>{{ p }}</p>
-            }
-          </div>
-        </div>
-        <div class="details-column">
-          <div class="detail-block">
-            <h2 class="section-title">{{ uiCopy.home.experienceTitle }}</h2>
-            <ul class="experience-list">
-              @for (exp of profile.experience; track exp.title) {
-                <li>
-                  <strong>{{ exp.title }}</strong>
-                  <span class="company">{{ exp.company }}</span>
-                  <span class="desc">{{ exp.desc }}</span>
-                </li>
-              }
-            </ul>
-          </div>
-          <div class="detail-block">
-            <h2 class="section-title">{{ uiCopy.home.skillsTitle }}</h2>
-            <div class="skills-list">
-              @for (skill of profile.skills; track skill) {
-                <span class="skill-item">{{ skill }}</span>
-              }
-            </div>
-          </div>
-          <div class="detail-block">
-            <h2 class="section-title">{{ uiCopy.home.educationTitle }}</h2>
-            <p class="education-text">{{ profile.education }}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+  <p class="portal-p home-nav-sentence">
+    Use the menu on the left to browse
+    <a routerLink="/projects" class="portal-link">{{ uiCopy.nav.projects }}</a>,
+    read the
+    <a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a>,
+    or see background details under
+    <a routerLink="/about" class="portal-link">{{ uiCopy.nav.about }}</a>.
+  </p>
+
+  <h2 class="portal-h2">{{ uiCopy.home.quickIndexTitle }}</h2>
+  <ul class="portal-list">
+    @for (item of quickIndex; track item.slug) {
+      <li>
+        <a [routerLink]="['/case', item.slug]" class="portal-link">{{ item.title }}</a>
+        ({{ item.area }})
+      </li>
+    }
+    <li>
+      <a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a>
+    </li>
+  </ul>
+</div>

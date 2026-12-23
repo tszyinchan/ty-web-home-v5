@@ -1,0 +1,65 @@
+<aside class="portal-sidebar">
+  <nav aria-label="Primary navigation">
+    <a routerLink="/" class="nav-btn" [class.active]="activeNav() === 'home'">
+      {{ uiCopy.nav.home }}
+    </a>
+    <a routerLink="/projects" class="nav-btn" [class.active]="activeNav() === 'projects'">
+      {{ uiCopy.nav.projects }}
+    </a>
+    <a routerLink="/blog" class="nav-btn" [class.active]="activeNav() === 'blog'">
+      {{ uiCopy.nav.blog }}
+    </a>
+    <a routerLink="/about" class="nav-btn" [class.active]="activeNav() === 'about'">
+      {{ uiCopy.nav.about }}
+    </a>
+    <a routerLink="/sitemap" class="nav-btn" [class.active]="activeNav() === 'sitemap'">
+      {{ uiCopy.nav.sitemap }}
+    </a>
+  </nav>
+
+  <div class="sidebar-meta">
+    @if (hasContactLinks()) {
+      <div class="meta-box">
+        <div class="meta-title">Contact</div>
+        <div class="meta-links">
+          @if (settings().contactEmail) {
+            <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
+          }
+          @if (settings().linkedinUrl) {
+            <a
+              [href]="settings().linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >LinkedIn</a
+            >
+          }
+          @if (settings().githubUrl) {
+            <a
+              [href]="settings().githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >GitHub</a
+            >
+          }
+          @if (settings().resumeUrl) {
+            <a
+              [href]="settings().resumeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >Resume</a
+            >
+          }
+        </div>
+      </div>
+    }
+
+    <div class="meta-box meta-box-revision">
+      <div class="meta-title">Last Revision</div>
+      <div>{{ appConfig.versionDate }}</div>
+      <div>Content: {{ appConfig.contentLastUpdated }}</div>
+    </div>
+  </div>
+</aside>

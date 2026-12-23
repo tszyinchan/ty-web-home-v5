@@ -1,23 +1,25 @@
-import { CaseStudy, PageVariant } from './core/models/site.models';
+import { BackgroundEntry, ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
 export const APP_CONFIG = {
-  appName: 'TY Chan | Systems, Workflows & Reliability',
+  appName: 'TY Chan | Systems, Automation & Validation',
   ownerName: 'TY Chan',
+  subtitle: 'Systems, Automation & Validation',
+  bannerQuote: 'Open for thoughtful work',
   version: {
-    major: 5,
-    minor: 6,
-    patch: 2,
+    major: 6,
+    minor: 0,
+    patch: 0,
   },
   versionDate: '2026-12-23',
-  contentLastUpdated: '2026-08-19',
+  contentLastUpdated: '2026-12-23',
 };
 
 export const SEO_DEFAULTS = {
-  title: 'TY Chan | Systems, Workflows & Reliability',
+  title: 'TY Chan | Systems, Automation & Validation',
   description:
-    'TY Chan — process automation and quality validation with a development background. RPA QA testing at KPMG Canada, hospital systems programming, and independent Angular/Supabase builds, with a focus on validation, testability, and clear documentation.',
+    'TY Chan: internal software, workflow automation, and quality validation. Hospital clinical systems, enterprise RPA testing, and standalone Angular/Supabase builds.',
   ogImage: `${SITE_URL}/og-image.png`,
   person: {
     name: 'TY Chan',
@@ -42,200 +44,208 @@ export const SEO_DEFAULTS = {
   },
 };
 
-export const ABOUT_COPY = [
-  'I have a development background and a verification habit: I learn how a real process works, find where it fails, and turn that into tools, tests, or automation that can be trusted in production—not only something that runs once.',
-  'That mix has shown up in hospital systems programming, enterprise RPA quality work at KPMG Canada, and independent full-stack builds. I value solutions that are not only functional, but understandable, testable, and maintainable by the people who rely on them.',
-];
-
-export const PROFILE_DATA = {
-  experience: [
-    {
-      title: 'QA Tester, RPA Team',
-      company: 'KPMG Canada · Contract',
-      desc: 'Test planning, workflow review, change validation, and UAT for enterprise RPA processes involving Blue Prism, ServiceNow, Azure, SQL, and PowerShell.',
-    },
-    {
-      title: 'Programmer',
-      company: 'St. Teresa’s Hospital',
-      desc: 'Hospital systems programming: internal tools, API troubleshooting, schema-sync automation, allergy-data fixes, regression checks, and UAT-oriented releases.',
-    },
-    {
-      title: 'System Engineer Intern',
-      company: 'Multisoft Limited',
-      desc: 'Environment setup, PC migrations, backups, IT operations, and a Java utility that automated FTP folder and permission setup.',
-    },
+export const HOME_COPY = {
+  heading: 'Welcome',
+  paragraphs: [
+    'I work on internal software, workflow automation, and quality validation. Most of the work involves understanding how an existing process actually behaves, finding where it silently breaks, and turning that into tools, checks, or documentation that hold up in production.',
+    'My background spans hospital clinical systems, enterprise RPA testing, and standalone full-stack builds. Across those environments the habit stays the same: map the real workflow, surface hidden failure modes, automate repetitive risk, and verify the output.',
   ],
-  skills: [
-    'Workflow analysis',
-    'Validation',
-    'UAT',
-    'Regression Testing',
-    'Blue Prism',
-    'ServiceNow',
-    'Azure',
-    'SQL',
-    'PowerShell',
-    'VB .NET',
-    'Angular',
-    'Java',
-  ],
-  education: 'BSc in Computer Science · City University of Hong Kong',
+  quickIndexSlugs: ['schema-sync', 'bcma-override', 'allergy-data'],
 };
 
-export const CASE_STUDIES: Record<string, CaseStudy> = {
+export const ABOUT_COPY = [
+  'I have a Computer Science degree from City University of Hong Kong and started out in IT support, large-scale migrations, and small automation scripting.',
+  "From there I moved into hospital systems programming at St. Teresa's Hospital, building internal clinical tools, resolving API defects, automating pharmacy downtime synchronization, and running UAT releases. Today I work on enterprise RPA quality validation at KPMG Canada.",
+  'Outside of work I maintain a standalone Angular and Supabase platform and document technical findings on this blog.',
+];
+
+export const BACKGROUND_ITEMS: BackgroundEntry[] = [
+  {
+    roman: '(i)',
+    organization: 'KPMG Canada',
+    role: 'RPA QA Tester',
+    focus:
+      'Test planning, edge-case validation, data-migration verification, and UAT across multi-system RPA workflows.',
+  },
+  {
+    roman: '(ii)',
+    organization: "St. Teresa's Hospital",
+    role: 'Programmer',
+    focus:
+      'Clinical internal tools, schema-sync automation, API debugging, barcode override tracking, and regression checks.',
+  },
+  {
+    roman: '(iii)',
+    organization: 'Multisoft Limited',
+    role: 'System Engineer Intern',
+    focus:
+      'PC migrations, backups, IT operations, deployment guides, and Java FTP permission automation.',
+  },
+];
+
+export const CASE_STUDIES: Record<string, ProjectStory> = {
   'schema-sync': {
+    roman: '(i)',
     slug: 'schema-sync',
     title: 'Schema Synchronization Automation',
-    eyebrow: 'Hospital systems · VB .NET · SQL',
-    shortSummary:
-      'A scheduled synchronization tool designed to reduce schema drift between central and local environments and support a more reliable downtime workflow.',
-    tags: ['VB .NET', 'SQL', 'Automation', 'Validation'],
-    context:
-      'A local pharmacy environment could fall behind the central database structure used by the main system. During a server outage, that mismatch could leave staff working with an older interface and reduce continuity at a time when reliable access mattered most.',
-    approach:
-      'I built a VB .NET console application that compared schema metadata, generated the required update logic, and synchronized selected data between environments. The process was designed to run during lower-risk periods through a scheduler, reducing dependence on repeated manual preparation.',
-    resolutionLabel: 'Validation',
-    resolution:
-      'I considered failure scenarios and post-sync checks as part of the delivery rather than treating a successful script run as sufficient. The goal was a repeatable process that could support operational continuity and be checked after each synchronization.',
+    area: 'VB .NET, SQL',
+    summary:
+      'Scheduled tool that detects schema drift and keeps a pharmacy backup database aligned with the central environment.',
+    body: [
+      'Backup servers fail quietly when their database structure drifts behind the main system. In a local pharmacy environment, that mismatch would leave staff on an older interface during an outage, right when continuity mattered most.',
+      'I built a VB .NET console application to compare schema metadata between central and local SQL servers, generate the required update statements, and synchronize selected data during low-risk scheduled windows.',
+      'Delivery included failure-scenario testing and post-sync checks rather than treating a completed script run as sufficient proof.',
+    ],
+    takeaway:
+      'A scheduled job is only dependable once you have checked what happens when it fails.',
+  },
+
+  'bcma-override': {
+    roman: '(ii)',
+    slug: 'bcma-override',
+    title: 'Barcode Override Verification & Audit Trail',
+    area: 'Android, Java, Clinical',
+    summary:
+      'Added structured override reasons, dual-staff badge confirmation, and logging that exposed print-quality bottlenecks.',
+    body: [
+      'In a bedside barcode scanning app, staff could bypass scanning with a security code whenever a label failed to read. Without structured tracking, there was no way to separate workflow friction from process misuse.',
+      'I implemented a mandatory reason prompt, a second senior-staff badge/NFC confirmation step, and backend audit logging for every override event.',
+      'Once the records were analyzed, a large share of overrides traced back to worn-out printers producing poor barcodes. The change gave management concrete evidence to address the underlying hardware issue.',
+    ],
+    takeaway: 'Good instrumentation turns recurring workarounds into solvable root causes.',
   },
 
   'allergy-data': {
+    roman: '(iii)',
     slug: 'allergy-data',
-    title: 'Allergy Data Optimization & Bug Resolution',
-    eyebrow: 'Clinical workflow · API · Debugging',
-    shortSummary:
-      'Improved a slow allergy-information workflow while tracing a data-update issue in the underlying API behaviour and validating the revised retrieval approach.',
-    tags: ['API', 'Performance', 'Regression testing', 'VB .NET'],
-    context:
-      'Clinical users needed timely access to allergy information, but the existing workflow was slow and certain deletion-type changes were not fully reflected by the update logic. The issue affected both usability and confidence in whether the displayed information was current.',
-    approach:
-      'I improved the in-application presentation of allergy information, including hospital-specific food-allergy details, and packaged shared logic for reuse across related systems. In parallel, I traced the data flow to distinguish application behaviour from limitations in the existing API retrieval pattern.',
-    resolutionLabel: 'Resolution',
-    resolution:
-      'The investigation identified an endpoint-related limitation that affected how changes were retrieved. I revised the retrieval approach and carried out regression checks before release, focusing on whether the updated workflow handled expected changes consistently rather than only improving display speed.',
+    title: 'Allergy Data Performance & API Fix',
+    area: 'API, VB .NET, DLL',
+    summary:
+      'Cut a slow clinical lookup by rendering direct text via a shared DLL and resolved an API endpoint blind spot on deletions.',
+    body: [
+      'Loading external allergy screens took up to a minute in daily clinical workflows, and certain deletion updates were not reflected in the local view.',
+      'I replaced the slow screen path with an in-app display that retrieved text data directly, included hospital-specific food allergy records, and packaged the shared logic as a reusable DLL for both pharmacy and doctor systems.',
+      'Tracing the update issue revealed that the original endpoint only returned active records and omitted deletions. Updating the retrieval approach and running regression checks restored both accuracy and speed.',
+    ],
+    takeaway: 'Performance makes a workflow usable; verifying what an API omits makes it reliable.',
+  },
+
+  'qa-edge-cases': {
+    roman: '(iv)',
+    slug: 'qa-edge-cases',
+    title: 'Enterprise Automation Validation & Edge Cases',
+    area: 'RPA QA, SQL, API',
+    summary:
+      'Structured testing across multi-system workflows where partial APIs, formatting quirks, and exception paths hide real defects.',
+    body: [
+      'Automated workflows tend to fail at the boundaries: mismatched metadata between API and SQL sources, hidden spreadsheet references altering copied values, or inconsistent responses between a web UI and its API.',
+      'Across enterprise RPA and data-migration testing, I focus on defining test frameworks early, comparing source-to-target integrity (row counts, distinct records, sampling), and checking exception paths such as retry limits, config failures, and permission boundaries.',
+      'Where documentation is incomplete, I rebuild step-level mappings and walkthroughs so SMEs and developers sign off on the same expected behavior.',
+    ],
+    takeaway: 'Automated output needs boundary checks, not just a green completion status.',
   },
 
   'copilot-workflow': {
+    roman: '(v)',
     slug: 'copilot-workflow',
-    title: 'Copilot-Assisted Test Scenario Design',
-    eyebrow: 'AI workflow · Test design · Human review',
-    shortSummary:
-      'Used AI-assisted exploration to broaden test-scenario thinking for a process-heavy workflow, while keeping relevance, structure, and final validation under human review.',
-    tags: ['Copilot', 'Test design', 'Process analysis', 'Review'],
-    context:
-      'A process-heavy reconciliation workflow required coverage across data conditions, formatting differences, and exception paths. The challenge was not simply to produce more test cases, but to explore possible scenarios without losing the practical structure needed for review and execution.',
-    approach:
-      'I used Copilot as an exploration aid to surface possible scenarios and questions, then reviewed, filtered, and organized the useful output into a practical test-plan and walkthrough structure. The workflow treated AI output as draft input, not as an authoritative testing decision.',
-    resolutionLabel: 'Principle',
-    resolution:
-      'The value came from combining faster scenario exploration with reviewer judgment. Relevance, completeness, and correctness remained human responsibilities, helping keep the resulting test material aligned with the actual workflow rather than with generic AI-generated assumptions.',
+    title: 'AI-Assisted Test Scenario Design',
+    area: 'Copilot, Test design',
+    summary:
+      'Used Copilot to broaden reconciliation scenarios and draft repetitive test-plan scaffolding while keeping final review human.',
+    body: [
+      'A generic file-reconciliation workflow required coverage across ID remapping, whitespace, case rules, leading zeros, thousand separators, currency symbols, and date formats.',
+      'I used Copilot to explore roughly 70 to 100 candidate scenarios and to generate repeatable multi-table test-plan structures, then filtered and reorganized the output against real workflow constraints.',
+      'AI sped up breadth and drafting; relevance, edge-case accuracy, and sign-off remained human responsibilities.',
+    ],
+    takeaway: 'Use AI to widen the draft, then apply engineering judgment to what stays.',
   },
 
   'personal-admin-platform': {
+    roman: '(vi)',
     slug: 'personal-admin-platform',
     title: 'Personal Full-Stack Admin Platform',
-    eyebrow: 'Independent build · Angular · Supabase',
-    shortSummary:
-      'A solo-maintained admin platform for personal operational workflows, built as one Angular application on Supabase with hostname-specific surfaces, realtime messaging, and web push.',
-    tags: ['Angular', 'Supabase', 'Realtime', 'PWA'],
-    context:
-      'Personal operational work was spread across disconnected tools. I needed a single system I could keep shipping alone—content, time tracking, and messaging—without an architecture that would become expensive to maintain.',
-    approach:
-      'I built a standalone Angular application on Supabase for authentication, Postgres, row-level security, and realtime updates. One build serves several hostname-specific surfaces. Messaging uses realtime subscriptions and web push; a limited public surface is gated by an opaque access key rather than a full login.',
-    resolutionLabel: 'Principle',
-    resolution:
-      'The constraint was solo maintenance: keep the stack thin, treat access checks and failure paths as part of delivery, and only keep what I would actually use. The result is a working system rather than a demonstration, which is a stricter test of whether the design stays understandable.',
+    area: 'Angular, Supabase, PWA',
+    summary:
+      'Solo-maintained operational platform serving multiple hostname surfaces with RLS, realtime messaging, and web push.',
+    body: [
+      'Managing personal content, time logs, and messaging across separate tools created unnecessary friction. I built a single standalone Angular application on Supabase to consolidate them.',
+      'One build serves multiple hostname-specific surfaces using Postgres row-level security, realtime subscriptions, and web push. Keeping the architecture thin and maintainable by one developer drives every decision.',
+    ],
+    takeaway: 'A system you depend on every week exposes design flaws faster than any prototype.',
   },
 
   'ftp-permission-automation': {
+    roman: '(vii)',
     slug: 'ftp-permission-automation',
     title: 'FTP Permission Automation',
-    eyebrow: 'Early-career build · Java · Access control',
-    shortSummary:
-      'A small Java utility that turned a repetitive FTP setup task into a more consistent, structured, and testable permission-configuration workflow.',
-    tags: ['Java', 'Automation', 'Permissions', 'Testing'],
-    context:
-      'Creating FTP folders and configuring access permissions required repeated manual command entry. This made routine setup slower and introduced avoidable risk from typos, inconsistent inputs, and incorrect permission assignments.',
-    approach:
-      'I built a Java utility that accepted basic setup information and converted it into a structured configuration process. The objective was to reduce repeated manual entry and make the setup steps easier to repeat and verify.',
-    resolutionLabel: 'Validation',
-    resolution:
-      'I used dummy accounts to check whether the resulting permissions matched the intended access rules. Although it was an early-career utility, it established a practical pattern that still informs my work: reduce manual risk, make the process repeatable, and verify the result.',
+    area: 'Java, Access control',
+    summary:
+      'Replaced error-prone manual FTP folder and permission commands with a repeatable utility verified via dummy accounts.',
+    body: [
+      'Manual command entry for FTP folder and permission setup made routine changes slow and vulnerable to typos and misconfigured access rules.',
+      'I built a small Java utility to standardize inputs into structured setup steps, then validated resulting permissions using dummy accounts before handing it over.',
+    ],
+    takeaway: 'Automate repetitive setup, then verify the access rules it actually produces.',
   },
 };
 
-export const PAGE_VARIANTS: Record<string, PageVariant> = {
-  general: {
-    id: 'general',
-    eyebrow: 'Selected systems work',
-    headline: 'Building clearer, more reliable ways of working.',
-    intro:
-      'I work across internal tools, workflow improvement, automation, and validation—especially where a real process is fragile, repetitive, or difficult to maintain.',
-    caseOrder: [
-      'schema-sync',
-      'allergy-data',
-      'copilot-workflow',
-      'personal-admin-platform',
-      'ftp-permission-automation',
-    ],
-  },
-
-  test: {
-    id: 'test',
-    eyebrow: 'Test variant',
-    headline: 'Testing a tailored portfolio view.',
-    intro:
-      'A temporary route for testing alternate content order, messaging, and layout behaviour before creating a dedicated portfolio variant.',
-    caseOrder: [
-      'schema-sync',
-      'copilot-workflow',
-      'personal-admin-platform',
-      'allergy-data',
-      'ftp-permission-automation',
-    ],
-  },
-};
+export function getProjectList(): ProjectStory[] {
+  return Object.values(CASE_STUDIES);
+}
 
 export const UI_COPY = {
+  nav: {
+    home: 'Home',
+    projects: 'Projects',
+    blog: 'Blog',
+    about: 'About',
+    sitemap: 'Site Map',
+  },
+
   home: {
-    heroLabel: 'SYSTEMS / WORKFLOWS / RELIABILITY',
-    exploreBtn: 'Explore selected work',
-    aboutTitle: 'About',
-    experienceTitle: 'Experience',
-    skillsTitle: 'Skills',
-    educationTitle: 'Education',
+    quickIndexTitle: 'Quick Index',
+  },
+
+  projects: {
+    title: 'Projects',
+    description:
+      'Write-ups covering system design decisions, debugging investigations, automation tools, and verification approaches across hospital, enterprise, and independent work.',
   },
 
   caseStudy: {
-    backBtn: 'Back to work',
-    logicStrip: ['Understand', 'Structure', 'Validate', 'Release'],
-    contextTitle: 'Context',
-    approachTitle: 'Approach',
-    notFoundTitle: 'Case Not Found',
+    backBtn: 'Back to Projects',
+    notFoundTitle: 'Project Not Found',
     notFoundDesc: 'The project you are looking for does not exist or has been removed.',
-    returnHomeBtn: 'Return to selected work',
+    returnBtn: 'Return to Projects',
   },
 
   blog: {
-    eyebrow: 'Notes & Writing',
     title: 'Blog',
     description:
-      'Notes on workflow automation, quality validation, software reliability, and practical systems work.',
+      'Articles on workflow automation, quality validation, software reliability, and practical systems work.',
     loadingList: 'Loading posts...',
     loadingPost: 'Loading post...',
     emptyTitle: 'No posts published yet',
-    emptyDesc: 'Check back soon for new notes on systems, workflows, and reliability.',
+    emptyDesc: 'Check back soon for new articles.',
     errorTitle: 'Unable to load posts',
     postErrorTitle: 'Unable to load post',
-    backBtn: 'Back to blog',
+    backBtn: 'Back to Blog',
     publishedLabel: 'Published',
     updatedLabel: 'Updated',
     notFoundTitle: 'Post Not Found',
     notFoundDesc: 'The blog post you are looking for does not exist or is no longer available.',
-    returnToBlogBtn: 'Return to blog',
+    returnToBlogBtn: 'Return to Blog',
   },
 
-  footer: {
-    heading: 'Open to thoughtful technical work.',
+  about: {
+    title: 'About',
+    description:
+      'Background across IT operations, hospital systems programming, enterprise RPA quality validation, and standalone web builds.',
+    backgroundTitle: 'Background',
+  },
+
+  sitemap: {
+    title: 'Site Map',
+    description: 'Overview of all pages and project write-ups on tychan.net.',
   },
 };

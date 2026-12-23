@@ -4,18 +4,21 @@ import { NoticeBar } from './shared/components/notice-bar';
 import { SiteFooter } from './shared/components/site-footer';
 import { SiteHeader } from './shared/components/site-header';
 import { SitePopup } from './shared/components/site-popup';
+import { SiteSidebar } from './shared/components/site-sidebar';
 import { SeoService } from './core/services/seo.service';
 import { SiteSettingsService } from './core/services/site-settings.service';
+import { TextSizeService } from './core/services/text-size.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader, SiteFooter, NoticeBar, SitePopup],
+  imports: [RouterOutlet, SiteHeader, SiteSidebar, SiteFooter, NoticeBar, SitePopup],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
   private readonly seo = inject(SeoService);
   private readonly settings = inject(SiteSettingsService).settings;
+  readonly textSize = inject(TextSizeService);
 
   constructor() {
     effect(() => {

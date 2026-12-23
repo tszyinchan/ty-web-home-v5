@@ -1,22 +1,21 @@
-export interface CaseStudy {
+export interface ProjectStory {
+  roman: string;
   slug: string;
   title: string;
-  eyebrow: string;
-  shortSummary: string;
-  tags: string[];
-  context: string;
-  approach: string;
-  resolutionLabel: 'Validation' | 'Resolution' | 'Principle';
-  resolution: string;
+  area: string;
+  summary: string;
+  body: string[];
+  takeaway: string;
 }
 
-export interface PageVariant {
-  id: string;
-  eyebrow: string;
-  headline: string;
-  intro: string;
-  caseOrder: string[];
+export interface BackgroundEntry {
+  roman: string;
+  organization: string;
+  role: string;
+  focus: string;
 }
+
+export type TextSize = 'sm' | 'md' | 'lg';
 
 export enum RecordStatus {
   Active = 1,

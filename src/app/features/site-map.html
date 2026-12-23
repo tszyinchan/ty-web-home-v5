@@ -1,0 +1,19 @@
+<div class="portal-page">
+  <h1 class="portal-h1">{{ uiCopy.sitemap.title }}</h1>
+
+  <ul class="portal-list">
+    <li><a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a> (/)</li>
+    <li>
+      <a routerLink="/projects" class="portal-link">{{ uiCopy.nav.projects }}</a> (/projects)
+      <ul class="portal-list">
+        @for (item of projects; track item.slug) {
+          <li>
+            <a [routerLink]="['/case', item.slug]" class="portal-link">{{ item.title }}</a>
+          </li>
+        }
+      </ul>
+    </li>
+    <li><a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a> (/blog)</li>
+    <li><a routerLink="/about" class="portal-link">{{ uiCopy.nav.about }}</a> (/about)</li>
+  </ul>
+</div>

@@ -19,6 +19,9 @@ export const STATIC_SITEMAP_URLS: ReadonlyArray<{
   priority: string;
 }> = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
+  { path: '/projects', changefreq: 'monthly', priority: '0.9' },
+  { path: '/about', changefreq: 'monthly', priority: '0.7' },
+  { path: '/sitemap', changefreq: 'monthly', priority: '0.4' },
   ...Object.keys(CASE_STUDIES).map((slug) => ({
     path: `/case/${slug}`,
     changefreq: 'yearly',
@@ -305,12 +308,10 @@ export function formatUtcDate(isoDate: string): string {
   if (Number.isNaN(parsed.getTime())) {
     return isoDate;
   }
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(parsed);
+  const year = parsed.getUTCFullYear();
+  const month = String(parsed.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(parsed.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 export function toSitemapLastmod(isoDate: string): string | null {

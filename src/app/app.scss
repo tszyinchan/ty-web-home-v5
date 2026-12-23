@@ -1,0 +1,21 @@
+.portal-shell {
+  padding: 16px;
+}
+
+.portal-sheet {
+  width: var(--portal-width);
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.portal-body {
+  display: flex;
+  align-items: stretch;
+}
+
+.portal-main {
+  width: calc(var(--portal-width) - var(--sidebar-width));
+  flex-shrink: 0;
+  padding: 22px 24px 30px 24px;
+}

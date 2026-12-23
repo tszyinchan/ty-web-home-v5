@@ -1,0 +1,75 @@
+<div class="portal-page">
+  <h1 class="portal-h1">{{ uiCopy.about.title }}</h1>
+
+  @for (paragraph of aboutCopy; track paragraph) {
+    <p class="portal-p">{{ paragraph }}</p>
+  }
+
+  @if (settings().contactEmail || settings().linkedinUrl || settings().githubUrl || settings().resumeUrl) {
+    <p class="portal-p">
+      Elsewhere:
+      @if (settings().contactEmail) {
+        <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
+      }
+      @if (settings().linkedinUrl) {
+        @if (settings().contactEmail) {
+          <span> &middot; </span>
+        }
+        <a
+          [href]="settings().linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >LinkedIn</a
+        >
+      }
+      @if (settings().githubUrl) {
+        @if (settings().contactEmail || settings().linkedinUrl) {
+          <span> &middot; </span>
+        }
+        <a
+          [href]="settings().githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >GitHub</a
+        >
+      }
+      @if (settings().resumeUrl) {
+        @if (settings().contactEmail || settings().linkedinUrl || settings().githubUrl) {
+          <span> &middot; </span>
+        }
+        <a
+          [href]="settings().resumeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >Resume</a
+        >
+      }
+    </p>
+  }
+
+  <h2 class="portal-h2">{{ uiCopy.about.backgroundTitle }}</h2>
+  <table class="portal-table">
+    <thead>
+      <tr>
+        <th class="col-index" aria-label="Index"></th>
+        <th class="col-org">Organization</th>
+        <th>Focus</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of background; track item.organization) {
+        <tr>
+          <td class="col-index">{{ item.roman }}</td>
+          <td class="col-org">
+            <strong>{{ item.organization }}</strong>
+            <div class="portal-row-desc">{{ item.role }}</div>
+          </td>
+          <td>{{ item.focus }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

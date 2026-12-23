@@ -50,37 +50,37 @@ const POPUP_DISMISSED_KEY = 'tyweb_popup_dismissed';
       .popup-content {
         background-color: var(--color-surface);
         border: 1px solid var(--color-border);
-        border-radius: 8px;
-        padding: 2.5rem;
+        border-top: 3px solid var(--color-brand-red);
+        padding: 24px 28px;
         max-width: 90%;
         width: 420px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
         text-align: center;
-        animation: popup-fade-in 0.3s ease-out forwards;
+        animation: popup-fade-in 0.2s ease-out forwards;
       }
       .popup-title {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        margin: 0 0 1rem 0;
-        color: var(--color-text-primary);
+        font-family: var(--font-body);
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 10px 0;
+        color: var(--color-accent);
       }
       .popup-body {
-        font-size: 1rem;
+        font-size: 13px;
         color: var(--color-text-secondary);
         line-height: 1.6;
-        margin-bottom: 2rem;
+        margin-bottom: 20px;
       }
       .btn-primary {
         display: inline-block;
-        padding: 0.6rem 1.5rem;
-        background: var(--color-text-primary);
-        color: var(--color-bg-primary);
-        border: none;
+        padding: 6px 18px;
+        background: var(--color-brand-green);
+        color: #ffffff;
+        border: 1px solid var(--color-brand-green);
         font-family: inherit;
-        font-weight: 500;
-        font-size: 1rem;
+        font-weight: 700;
+        font-size: 13px;
         cursor: pointer;
-        border-radius: 4px;
         transition: opacity 0.2s;
       }
       .btn-primary:hover {

@@ -1,28 +1,63 @@
 :root {
-  --font-display: 'Cabinet Grotesk', system-ui, sans-serif;
-  --font-body: 'Satoshi', system-ui, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-banner: 'Times New Roman', Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-bg-primary: #f5f6f8;
+  --color-bg-outer: #eef0ec;
   --color-surface: #ffffff;
-  --color-text-primary: #1a1c20;
-  --color-text-secondary: #5c6270;
-  --color-border: #e0e4eb;
-  --color-accent: #4a6685;
-  --color-accent-surface: #eef2f6;
+  --color-util-bg: #f4f5f3;
+  --color-row-alt: #f5f8f2;
+  --color-border: #ccd2c8;
+
+  --color-text-primary: #1f231e;
+  --color-text-secondary: #52594f;
+
+  --color-brand-green: #24541a;
+  --color-brand-green-hover: #306b23;
+  --color-brand-red: #b52024;
+  --color-link: #8f161a;
+  --color-accent: #24541a;
+  --color-accent-surface: #f5f8f2;
+
+  --color-banner-start: #eef7ce;
+  --color-banner-mid: #a9d92a;
+  --color-banner-end: #57ad17;
+  --color-banner-border: #499412;
+  --color-banner-text: #1d3a11;
+  --color-banner-stripe-1: rgba(255, 255, 255, 0.34);
+  --color-banner-stripe-2: rgba(255, 255, 255, 0.48);
+  --color-nav-divider: #ffffff;
+
+  --portal-width: 800px;
+  --sidebar-width: 168px;
+  --portal-font-size: 13px;
 }
 
 :root.dark-theme {
-  --color-bg-primary: #0f1218;
-  --color-surface: #161a22;
-  --color-text-primary: #e6e8ec;
-  --color-text-secondary: #9097a8;
-  --color-border: #2d3340;
-  --color-accent: #6c8cae;
-  --color-accent-surface: #1c2431;
-}
+  --color-bg-outer: #0e120e;
+  --color-surface: #151a15;
+  --color-util-bg: #111611;
+  --color-row-alt: #1b221b;
+  --color-border: #2c362c;
 
-html {
-  scroll-behavior: smooth;
+  --color-text-primary: #e6eae5;
+  --color-text-secondary: #9da89b;
+
+  --color-brand-green: #204518;
+  --color-brand-green-hover: #2b5b21;
+  --color-brand-red: #b52024;
+  --color-link: #f08e91;
+  --color-accent: #9bd663;
+  --color-accent-surface: #1b221b;
+
+  --color-banner-start: #1f2f17;
+  --color-banner-mid: #3a5d22;
+  --color-banner-end: #2a4517;
+  --color-banner-border: #66a632;
+  --color-banner-text: #e6f7d4;
+  --color-banner-stripe-1: rgba(255, 255, 255, 0.08);
+  --color-banner-stripe-2: rgba(255, 255, 255, 0.12);
+  --color-nav-divider: #0e120e;
 }
 
 *,
@@ -30,30 +65,191 @@ html {
 *::after {
   box-sizing: border-box;
 }
+
+html,
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-body);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
 }
 
-.grid-layout {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
+body {
+  font-family: var(--font-body);
+  font-size: var(--portal-font-size);
+  line-height: 1.6;
+  background-color: var(--color-bg-outer);
+  color: var(--color-text-primary);
+  min-width: 832px;
+}
+
+a {
+  color: var(--color-link);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
+  outline: 2px solid var(--color-brand-red);
+  outline-offset: 2px;
 }
+
+/* Text size modifiers controlled by TextSizeService */
+.portal-shell.text-size-sm {
+  --portal-font-size: 12px;
+}
+
+.portal-shell.text-size-md {
+  --portal-font-size: 13px;
+}
+
+.portal-shell.text-size-lg {
+  --portal-font-size: 15px;
+}
+
+/* Shared fixed-width portal typography and elements */
+.portal-page {
+  font-size: var(--portal-font-size);
+  line-height: 1.6;
+}
+
+.portal-h1 {
+  margin: 0 0 14px 0;
+  color: var(--color-accent);
+  font-size: 1.69em;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.portal-h2 {
+  margin: 22px 0 8px 0;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.portal-p {
+  margin: 0 0 12px 0;
+}
+
+.portal-muted {
+  color: var(--color-text-secondary);
+}
+
+.portal-link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.portal-link:hover {
+  opacity: 0.8;
+}
+
+.portal-breadcrumb {
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.portal-meta {
+  margin: -6px 0 14px 0;
+  font-size: 0.92em;
+  color: var(--color-text-secondary);
+}
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.portal-table th {
+  padding: 6px 8px;
+  border: 1px solid var(--color-brand-green);
+  background: var(--color-brand-green);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+}
+
+.portal-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.portal-table tbody tr:nth-child(even) td {
+  background: var(--color-row-alt);
+}
+
+.portal-table .col-index {
+  width: 36px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.portal-table .col-area {
+  width: 145px;
+  color: var(--color-text-secondary);
+}
+
+.portal-table .col-date {
+  width: 96px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.portal-table .col-org {
+  width: 175px;
+}
+
+.portal-row-desc {
+  margin-top: 2px;
+  font-size: 0.92em;
+  color: var(--color-text-secondary);
+}
+
+.portal-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.85;
+}
+
+.portal-quote {
+  margin: 14px 0;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid var(--color-banner-border);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.portal-state-box {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-util-bg);
+}
+
+.portal-state-box p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.portal-state-box h2,
+.portal-state-box h1 {
+  margin: 0 0 6px 0;
+  color: var(--color-accent);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.portal-state-error {
+  border-left: 3px solid var(--color-brand-red);
+}
+
+.portal-back-link {
+  margin-top: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,7 +1,7 @@
-import { Component, input, computed, inject, effect } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SeoService } from '../core/services/seo.service';
 import { APP_CONFIG, CASE_STUDIES, UI_COPY } from '../app.constants';
+import { SeoService } from '../core/services/seo.service';
 
 @Component({
   selector: 'app-case-study',
@@ -11,16 +11,16 @@ import { APP_CONFIG, CASE_STUDIES, UI_COPY } from '../app.constants';
   styleUrl: './case-study.scss',
 })
 export class CaseStudy {
-  slug = input<string>();
-  uiCopy = UI_COPY;
-  appConfig = APP_CONFIG;
+  readonly slug = input<string>();
+  readonly uiCopy = UI_COPY;
+  readonly appConfig = APP_CONFIG;
 
-  caseData = computed(() => {
+  readonly caseData = computed(() => {
     const currentSlug = this.slug();
     return currentSlug ? CASE_STUDIES[currentSlug] : undefined;
   });
 
-  private seo = inject(SeoService);
+  private readonly seo = inject(SeoService);
 
   constructor() {
     effect(() => {
@@ -28,7 +28,7 @@ export class CaseStudy {
       if (data) {
         this.seo.updateMetaTags({
           title: `${data.title} | ${this.appConfig.ownerName}`,
-          description: data.shortSummary,
+          description: data.summary,
           path: `/case/${data.slug}`,
         });
       } else {

@@ -1,0 +1,28 @@
+<div class="portal-page">
+  <h1 class="portal-h1">{{ uiCopy.projects.title }}</h1>
+  <p class="portal-p">{{ uiCopy.projects.description }}</p>
+
+  <table class="portal-table">
+    <thead>
+      <tr>
+        <th class="col-index" aria-label="Index"></th>
+        <th>Project</th>
+        <th class="col-area">Area</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of projects; track item.slug) {
+        <tr>
+          <td class="col-index">{{ item.roman }}</td>
+          <td>
+            <a [routerLink]="['/case', item.slug]" class="portal-link">
+              <strong>{{ item.title }}</strong>
+            </a>
+            <div class="portal-row-desc">{{ item.summary }}</div>
+          </td>
+          <td class="col-area">{{ item.area }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

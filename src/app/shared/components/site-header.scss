@@ -1,94 +1,165 @@
-.site-header {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.nav-container {
+.portal-header {
+  padding: 18px 20px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
 
-.logo {
-  font-family: var(--font-display);
+.wordmark {
+  display: block;
+  border-left: 4px solid var(--color-brand-red);
+  padding-left: 12px;
+  text-decoration: none;
+}
+
+.wordmark-name {
+  display: block;
+  font-size: 24px;
   font-weight: 700;
-  font-size: 1.25rem;
-  text-decoration: none;
-  color: var(--color-text-primary);
-  white-space: nowrap;
+  color: var(--color-accent);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.nav-links a {
-  text-decoration: none;
+.wordmark-sub {
+  display: block;
+  font-size: 12px;
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
+  margin-top: 3px;
+  letter-spacing: 0.02em;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--color-text-primary);
+.header-accent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
 }
 
-.theme-toggle {
-  width: 2.5rem;
-  height: 2.5rem;
-  display: inline-flex;
+.accent-bar-red {
+  display: block;
+  width: 112px;
+  height: 3px;
+  background: var(--color-brand-red);
+}
+
+.accent-bar-green {
+  display: block;
+  width: 72px;
+  height: 3px;
+  background: var(--color-banner-end);
+}
+
+.utility-bar {
+  background: var(--color-util-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  justify-content: flex-end;
+  height: 28px;
+  padding: 0 14px;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.size-controls {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.util-label {
+  margin-right: 3px;
+}
+
+.util-btn,
+.size-btn {
+  background: none;
+  border: 0;
+  padding: 0 3px;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease,
-    transform 0.2s ease;
-  flex-shrink: 0;
+  font-family: inherit;
+  font-size: 12px;
+  text-decoration: none;
 }
 
-.theme-toggle:hover {
+.util-btn:hover,
+.size-btn:hover {
   color: var(--color-text-primary);
-  border-color: var(--color-text-secondary);
-  transform: translateY(-1px);
+  text-decoration: underline;
 }
 
-.theme-icon {
-  width: 1.1rem;
-  height: 1.1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.util-btn-bold {
+  font-weight: 700;
 }
 
-@media (max-width: 640px) {
-  .nav-container {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.size-sm {
+  font-size: 12px;
+}
 
-  .nav-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
+.size-md {
+  font-size: 13px;
+}
 
-  .nav-links {
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
+.size-lg {
+  font-size: 15px;
+}
+
+.size-btn.active {
+  color: var(--color-link);
+  font-weight: 700;
+}
+
+.util-sep {
+  opacity: 0.45;
+}
+
+.portal-banner {
+  height: 58px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--color-banner-start) 0%,
+    var(--color-banner-start) 20%,
+    var(--color-banner-mid) 55%,
+    var(--color-banner-end) 100%
+  );
+  border-bottom: 2px solid var(--color-banner-border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.banner-stripe-1 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 5px;
+  background: var(--color-banner-stripe-1);
+}
+
+.banner-stripe-2 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  height: 2px;
+  background: var(--color-banner-stripe-2);
+}
+
+.banner-quote {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-banner);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--color-banner-text);
+  letter-spacing: 0.01em;
 }

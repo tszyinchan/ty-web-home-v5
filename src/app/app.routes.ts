@@ -4,12 +4,10 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home').then((m) => m.Home),
-    data: { variant: 'general' },
   },
   {
-    path: 'test',
-    loadComponent: () => import('./features/home').then((m) => m.Home),
-    data: { variant: 'test' },
+    path: 'projects',
+    loadComponent: () => import('./features/projects').then((m) => m.Projects),
   },
   {
     path: 'case/:slug',
@@ -22,6 +20,14 @@ export const routes: Routes = [
   {
     path: 'blog/:slug',
     loadComponent: () => import('./features/blog-post').then((m) => m.BlogPostPage),
+  },
+  {
+    path: 'about',
+    loadComponent: () => import('./features/about').then((m) => m.About),
+  },
+  {
+    path: 'sitemap',
+    loadComponent: () => import('./features/site-map').then((m) => m.SiteMap),
   },
   { path: '**', redirectTo: '' },
 ];

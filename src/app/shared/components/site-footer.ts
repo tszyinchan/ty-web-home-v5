@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { APP_CONFIG } from '../../app.constants';
 import { SiteSettingsService } from '../../core/services/site-settings.service';
-import { APP_CONFIG, UI_COPY } from '../../app.constants';
 
 @Component({
   selector: 'app-site-footer',
@@ -9,11 +9,7 @@ import { APP_CONFIG, UI_COPY } from '../../app.constants';
   styleUrl: './site-footer.scss',
 })
 export class SiteFooter {
-  settings = inject(SiteSettingsService).settings;
-
-  currentYear = new Date().getFullYear();
-
-  appConfig = APP_CONFIG;
-
-  uiCopy = UI_COPY;
+  readonly settings = inject(SiteSettingsService).settings;
+  readonly currentYear = new Date().getFullYear();
+  readonly appConfig = APP_CONFIG;
 }
