@@ -1,14 +1,17 @@
 .portal-footer {
   background: var(--color-util-bg);
-  border-top: 2px solid var(--color-brand-red);
-  padding: 10px 18px;
   font-size: 0.92em;
-  flex-wrap: wrap;
   color: var(--color-text-secondary);
+}
+
+.footer-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .sep {

@@ -1,5 +1,4 @@
 <div class="portal-page">
-  <h1 class="portal-h1">{{ uiCopy.blog.title }}</h1>
   <p class="portal-p">{{ uiCopy.blog.description }}</p>
 
   @if (state() === 'loading') {
@@ -15,32 +14,22 @@
       <p>{{ uiCopy.blog.emptyDesc }}</p>
     </section>
   } @else {
-    <table class="portal-table" aria-label="Published blog posts">
-      <thead>
-        <tr>
-          <th class="col-index" aria-label="Index"></th>
-          <th>Title &amp; Summary</th>
-          <th class="col-date">Published</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (post of posts(); track post.slug; let i = $index) {
-          <tr>
-            <td class="col-index">{{ formatRoman(i + 1) }}</td>
-            <td>
-              <a [routerLink]="['/blog', post.slug]" class="portal-link">
-                <strong>{{ post.title }}</strong>
-              </a>
-              @if (post.summary) {
-                <div class="portal-row-desc">{{ post.summary }}</div>
-              }
-            </td>
-            <td class="col-date">
-              <time [attr.datetime]="post.publishedAt">{{ formatDate(post.publishedAt) }}</time>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+    <ul class="portal-rows" aria-label="Published blog posts">
+      @for (post of posts(); track post.slug) {
+        <li>
+          <div>
+            <a [routerLink]="['/blog', post.slug]" class="portal-link">
+              <strong>{{ post.title }}</strong>
+            </a>
+            @if (post.summary) {
+              <div class="portal-row-desc">{{ post.summary }}</div>
+            }
+          </div>
+          <time class="row-meta" [attr.datetime]="post.publishedAt">
+            {{ formatDate(post.publishedAt) }}
+          </time>
+        </li>
+      }
+    </ul>
   }
 </div>

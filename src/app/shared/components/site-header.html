@@ -1,49 +1,107 @@
 <header class="portal-header">
-  <a routerLink="/" class="wordmark">
-    <span class="wordmark-name">{{ appConfig.ownerName }}</span>
-    <span class="wordmark-sub">{{ appConfig.subtitle }}</span>
-  </a>
+  <div class="portal-wrap">
+    <div class="header-top">
+      <a routerLink="/" class="wordmark">
+        <span class="wordmark-name">{{ appConfig.ownerName }}</span>
+        <span class="wordmark-sub">{{ appConfig.subtitle }}</span>
+      </a>
+    </div>
 
-  <div class="header-accent" aria-hidden="true">
-    <span class="accent-bar-red"></span>
-    <span class="accent-bar-green"></span>
+    <div class="header-bottom">
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a routerLink="/" class="nav-link" [class.active]="activeNav() === 'home'">
+          {{ uiCopy.nav.home }}
+        </a>
+        <a routerLink="/projects" class="nav-link" [class.active]="activeNav() === 'projects'">
+          {{ uiCopy.nav.projects }}
+        </a>
+        <a routerLink="/blog" class="nav-link" [class.active]="activeNav() === 'blog'">
+          {{ uiCopy.nav.blog }}
+        </a>
+        <a routerLink="/about" class="nav-link" [class.active]="activeNav() === 'about'">
+          {{ uiCopy.nav.about }}
+        </a>
+      </nav>
+
+      <div class="utility">
+        <div class="size-controls" role="group" aria-label="Text size">
+          <span class="util-label">Text size:</span>
+          @for (opt of sizeOptions; track opt.value) {
+            <button
+              type="button"
+              [class]="opt.className"
+              [class.active]="textSize.size() === opt.value"
+              [attr.aria-label]="opt.label"
+              [attr.aria-pressed]="textSize.size() === opt.value"
+              (click)="textSize.setSize(opt.value)"
+            >
+              A
+            </button>
+          }
+        </div>
+
+        <span class="util-sep" aria-hidden="true">|</span>
+
+        <button type="button" class="util-btn util-btn-bold" (click)="theme.toggleTheme()">
+          {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
+        </button>
+
+        <span class="util-sep" aria-hidden="true">|</span>
+
+        <a routerLink="/sitemap" class="util-btn util-btn-bold">{{ uiCopy.nav.sitemap }}</a>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="utility-bar">
-  <div class="size-controls" role="group" aria-label="Text size">
-    <span class="util-label">Text:</span>
-    @for (opt of sizeOptions; track opt.value) {
-      <button
-        type="button"
-        [class]="opt.className"
-        [class.active]="textSize.size() === opt.value"
-        [attr.aria-label]="opt.label"
-        [attr.aria-pressed]="textSize.size() === opt.value"
-        (click)="textSize.setSize(opt.value)"
-      >
-        A
-      </button>
-    }
-  </div>
-
-  <span class="util-sep" aria-hidden="true">|</span>
-
-  <button
-    type="button"
-    class="util-btn util-btn-bold"
-    (click)="theme.toggleTheme()"
-  >
-    {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
-  </button>
-
-  <span class="util-sep" aria-hidden="true">|</span>
-
-  <a routerLink="/sitemap" class="util-btn">{{ uiCopy.nav.sitemap }}</a>
-</div>
-
 <div class="portal-banner">
+  <svg
+    class="banner-art"
+    viewBox="0 0 960 64"
+    preserveAspectRatio="xMaxYMid slice"
+    aria-hidden="true"
+  >
+    <polygon points="470,64 600,0 715,0 595,64" fill="#1e88e5" fill-opacity="0.32" />
+    <polygon points="560,64 660,0 760,0 640,64" fill="#2ec4d6" fill-opacity="0.28" />
+    <polygon points="735,0 855,0 785,64 670,64" fill="#3b2f9e" fill-opacity="0.35" />
+    <polygon points="820,0 910,0 850,64 765,64" fill="#f29f67" fill-opacity="0.28" />
+    <polygon points="895,0 960,0 960,64 835,64" fill="#2ec4d6" fill-opacity="0.3" />
+
+    <circle cx="670" cy="48" r="34" fill="#7dd3fc" fill-opacity="0.16" />
+    <circle cx="772" cy="18" r="24" fill="#ffd166" fill-opacity="0.22" />
+    <circle cx="848" cy="44" r="30" fill="#ffffff" fill-opacity="0.16" />
+    <circle cx="912" cy="16" r="16" fill="#f29f67" fill-opacity="0.32" />
+    <circle cx="598" cy="22" r="10" fill="#ffffff" fill-opacity="0.22" />
+    <circle cx="722" cy="36" r="7" fill="#ffd166" fill-opacity="0.4" />
+
+    <circle cx="772" cy="18" r="32" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+    <circle cx="848" cy="44" r="40" fill="none" stroke="#7dd3fc" stroke-opacity="0.35" stroke-width="1.2" />
+    <circle cx="670" cy="48" r="44" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" />
+
+    <line x1="420" y1="64" x2="540" y2="0" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1" />
+    <line x1="505" y1="64" x2="625" y2="0" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="1" />
+    <line x1="650" y1="64" x2="770" y2="0" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.2" />
+    <line x1="745" y1="64" x2="865" y2="0" stroke="#ffd166" stroke-opacity="0.38" stroke-width="1" />
+    <line x1="880" y1="64" x2="960" y2="18" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+
+    <g fill="#ffffff" fill-opacity="0.4">
+      <circle cx="900" cy="42" r="1.5" />
+      <circle cx="912" cy="42" r="1.5" />
+      <circle cx="924" cy="42" r="1.5" />
+      <circle cx="936" cy="42" r="1.5" />
+      <circle cx="900" cy="52" r="1.5" />
+      <circle cx="912" cy="52" r="1.5" />
+      <circle cx="924" cy="52" r="1.5" />
+      <circle cx="936" cy="52" r="1.5" />
+    </g>
+  </svg>
   <span class="banner-stripe-2" aria-hidden="true"></span>
   <span class="banner-stripe-1" aria-hidden="true"></span>
-  <span class="banner-quote">{{ appConfig.bannerQuote }}</span>
+  <div class="portal-wrap banner-inner">
+    @if (bannerIsPageHeading()) {
+      <h1 class="banner-title">{{ bannerTitle() }}</h1>
+    } @else {
+      <span class="banner-title">{{ bannerTitle() }}</span>
+    }
+  </div>
 </div>

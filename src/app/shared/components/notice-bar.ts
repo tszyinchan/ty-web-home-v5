@@ -18,7 +18,7 @@ import { SiteSettingsService } from '../../core/services/site-settings.service';
   styles: [
     `
       .notice-bar {
-        background-color: var(--color-brand-green);
+        background-color: var(--color-brand-blue);
         color: #ffffff;
         padding: 6px 32px;
         display: flex;

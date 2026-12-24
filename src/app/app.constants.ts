@@ -9,8 +9,8 @@ export const APP_CONFIG = {
   bannerQuote: 'Open for thoughtful work',
   version: {
     major: 6,
-    minor: 0,
-    patch: 2,
+    minor: 1,
+    patch: 0,
   },
   versionDate: '2026-12-24',
   contentLastUpdated: '2026-12-23',

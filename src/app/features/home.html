@@ -1,6 +1,4 @@
 <div class="portal-page">
-  <h1 class="portal-h1">{{ homeCopy.heading }}</h1>
-
   @for (paragraph of homeCopy.paragraphs; track paragraph) {
     <p class="portal-p">{{ paragraph }}</p>
   }
@@ -15,11 +13,11 @@
   </p>
 
   <h2 class="portal-h2">{{ uiCopy.home.quickIndexTitle }}</h2>
-  <ul class="portal-list">
+  <ul class="portal-rows">
     @for (item of quickIndex; track item.slug) {
       <li>
         <a [routerLink]="['/case', item.slug]" class="portal-link">{{ item.title }}</a>
-        ({{ item.area }})
+        <span class="row-meta">{{ item.area }}</span>
       </li>
     }
   </ul>

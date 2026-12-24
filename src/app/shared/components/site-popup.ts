@@ -74,9 +74,9 @@ const POPUP_DISMISSED_KEY = 'tyweb_popup_dismissed';
       .btn-primary {
         display: inline-block;
         padding: 6px 18px;
-        background: var(--color-brand-green);
+        background: var(--color-brand-blue);
         color: #ffffff;
-        border: 1px solid var(--color-brand-green);
+        border: 1px solid var(--color-brand-blue);
         font-family: inherit;
         font-weight: 700;
         font-size: 13px;

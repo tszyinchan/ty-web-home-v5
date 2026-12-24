@@ -1,18 +1,18 @@
-<div class="portal-shell" [class]="'portal-shell text-size-' + textSize.size()">
-  <div class="portal-sheet">
-    <app-notice-bar></app-notice-bar>
-    <app-site-header></app-site-header>
+<div [class]="'portal-shell text-size-' + textSize.size()">
+  <app-notice-bar></app-notice-bar>
+  <app-site-header></app-site-header>
 
-    <div class="portal-body">
-      <app-site-sidebar></app-site-sidebar>
-
+  <div class="portal-content">
+    <div class="portal-wrap portal-body">
       <main class="portal-main">
         <router-outlet></router-outlet>
       </main>
-    </div>
 
-    <app-site-footer></app-site-footer>
+      <app-site-sidebar></app-site-sidebar>
+    </div>
   </div>
+
+  <app-site-footer></app-site-footer>
 </div>
 
 <app-site-popup></app-site-popup>

@@ -1,36 +1,32 @@
 .portal-shell {
-  padding: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.portal-sheet {
-  width: var(--portal-width);
-  max-width: 100%;
-  margin: 0 auto;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+.portal-content {
+  flex: 1;
+  border-top: 4px solid var(--color-content-top);
 }
 
 .portal-body {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
+  gap: 25px;
+  padding-top: 14px;
+  padding-bottom: 20px;
 }
 
 .portal-main {
   flex: 1;
   min-width: 0;
-  padding: 22px 24px 30px 24px;
+  padding-top: 8px;
 }
 
 @media (max-width: 840px) {
-  .portal-shell {
-    padding: 8px;
-  }
-
   .portal-body {
     flex-direction: column;
-  }
-
-  .portal-main {
-    padding: 18px 14px 24px 14px;
+    align-items: stretch;
+    gap: 0;
   }
 }
