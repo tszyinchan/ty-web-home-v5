@@ -58,10 +58,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  height: 28px;
+  min-height: 28px;
   padding: 0 14px;
   gap: 10px;
-  font-size: 12px;
+  font-size: 0.92em;
   color: var(--color-text-secondary);
 }
 
@@ -69,6 +69,24 @@
   display: flex;
   align-items: baseline;
   gap: 2px;
+}
+
+@media (max-width: 840px) {
+  .portal-header {
+    padding: 14px;
+  }
+
+  .header-accent {
+    display: none;
+  }
+
+  .portal-banner {
+    padding: 0 14px;
+  }
+
+  .banner-quote {
+    font-size: 20px;
+  }
 }
 
 .util-label {
@@ -83,7 +101,7 @@
   color: var(--color-text-secondary);
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
+  font-size: inherit;
   text-decoration: none;
 }
 
@@ -97,15 +115,15 @@
   font-weight: 700;
 }
 
-.size-sm {
+.size-btn.size-sm {
   font-size: 12px;
 }
 
-.size-md {
+.size-btn.size-md {
   font-size: 13px;
 }
 
-.size-lg {
+.size-btn.size-lg {
   font-size: 15px;
 }
 
@@ -119,7 +137,7 @@
 }
 
 .portal-banner {
-  height: 58px;
+  min-height: 58px;
   position: relative;
   overflow: hidden;
   background: linear-gradient(

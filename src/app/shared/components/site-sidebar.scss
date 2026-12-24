@@ -9,7 +9,7 @@
   width: 100%;
   text-align: left;
   padding: 8px 11px;
-  font-size: 13px;
+  font-size: 1em;
   line-height: 1.25;
   background: var(--color-brand-green);
   color: #ffffff;
@@ -25,6 +25,7 @@
   background: var(--color-surface);
   color: var(--color-accent);
   font-weight: 700;
+  padding-left: 8px;
   border-left: 3px solid var(--color-brand-red);
   border-bottom: 1px solid var(--color-border);
 }
@@ -40,7 +41,7 @@
   border: 1px solid var(--color-border);
   background: var(--color-util-bg);
   padding: 8px 9px;
-  font-size: 12px;
+  font-size: 0.92em;
   color: var(--color-text-secondary);
   line-height: 1.5;
 }
@@ -59,4 +60,32 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+@media (max-width: 840px) {
+  .portal-sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    width: auto;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .sidebar-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .meta-box {
+    flex: 1 1 140px;
+  }
 }
