@@ -5,14 +5,6 @@ export interface ProjectStory {
   area: string;
   summary: string;
   body: string[];
-  takeaway: string;
-}
-
-export interface BackgroundEntry {
-  roman: string;
-  organization: string;
-  role: string;
-  focus: string;
 }
 
 export type TextSize = 'sm' | 'md' | 'lg';

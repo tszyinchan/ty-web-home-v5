@@ -2,27 +2,4 @@
   @for (paragraph of aboutCopy; track paragraph) {
     <p class="portal-p">{{ paragraph }}</p>
   }
-
-  <h2 class="portal-h2">{{ uiCopy.about.backgroundTitle }}</h2>
-  <table class="portal-table">
-    <thead>
-      <tr>
-        <th class="col-index" aria-label="Index"></th>
-        <th class="col-org">Organization</th>
-        <th>Focus</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (item of background; track item.organization) {
-        <tr>
-          <td class="col-index">{{ item.roman }}</td>
-          <td class="col-org">
-            <strong>{{ item.organization }}</strong>
-            <div class="portal-row-desc">{{ item.role }}</div>
-          </td>
-          <td>{{ item.focus }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
 </div>

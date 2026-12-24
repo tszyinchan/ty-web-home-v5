@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ABOUT_COPY, APP_CONFIG, BACKGROUND_ITEMS, UI_COPY } from '../app.constants';
+import { ABOUT_COPY, APP_CONFIG, UI_COPY } from '../app.constants';
 import { SeoService } from '../core/services/seo.service';
 
 @Component({
@@ -12,7 +12,6 @@ export class About {
   private readonly seo = inject(SeoService);
 
   readonly aboutCopy = ABOUT_COPY;
-  readonly background = BACKGROUND_ITEMS;
   readonly uiCopy = UI_COPY;
 
   constructor() {

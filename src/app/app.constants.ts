@@ -1,25 +1,24 @@
-import { BackgroundEntry, ProjectStory } from './core/models/site.models';
+import { ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
 export const APP_CONFIG = {
-  appName: 'TY Chan | Systems, Automation & Validation',
+  appName: 'TY Chan | Software, Automation & QA',
   ownerName: 'TY Chan',
-  subtitle: 'Systems, Automation & Validation',
-  bannerQuote: 'Open for thoughtful work',
+  subtitle: 'Software, automation & QA',
   version: {
     major: 6,
     minor: 1,
-    patch: 0,
+    patch: 1,
   },
   versionDate: '2026-12-24',
-  contentLastUpdated: '2026-12-23',
+  contentLastUpdated: '2026-12-24',
 };
 
 export const SEO_DEFAULTS = {
-  title: 'TY Chan | Systems, Automation & Validation',
+  title: 'TY Chan | Software, Automation & QA',
   description:
-    'TY Chan: internal software, workflow automation, and quality validation. Hospital clinical systems, enterprise RPA testing, and standalone Angular/Supabase builds.',
+    'TY Chan: software developer and QA tester based in Canada. Notes on clinical systems, enterprise RPA testing, and personal projects including LiveStrap.',
   ogImage: `${SITE_URL}/og-image.png`,
   person: {
     name: 'TY Chan',
@@ -45,147 +44,113 @@ export const SEO_DEFAULTS = {
 };
 
 export const HOME_COPY = {
-  heading: 'Welcome',
-  paragraphs: [
-    'I work on internal software, workflow automation, and quality validation. Most of the work involves understanding how an existing process actually behaves, finding where it silently breaks, and turning that into tools, checks, or documentation that hold up in production.',
-    'My background spans hospital clinical systems, enterprise RPA testing, and standalone full-stack builds. Across those environments the habit stays the same: map the real workflow, surface hidden failure modes, automate repetitive risk, and verify the output.',
-  ],
-  quickIndexSlugs: ['schema-sync', 'bcma-override', 'allergy-data'],
+  heading: 'TY Chan',
+  paragraphs: ['Software developer and QA tester based in Canada.'],
+  quickIndexSlugs: ['allergy-screen', 'allergy-sync-bug', 'livestrap'],
 };
 
 export const ABOUT_COPY = [
-  'I have a Computer Science degree from City University of Hong Kong and started out in IT support, large-scale migrations, and small automation scripting.',
-  "From there I moved into hospital systems programming at St. Teresa's Hospital, building internal clinical tools, resolving API defects, automating pharmacy downtime synchronization, and running UAT releases. Today I work on enterprise RPA quality validation at KPMG Canada.",
-  'Outside of work I maintain a standalone Angular and Supabase platform and document technical findings on this blog.',
-];
-
-export const BACKGROUND_ITEMS: BackgroundEntry[] = [
-  {
-    roman: '(i)',
-    organization: 'KPMG Canada',
-    role: 'RPA QA Tester',
-    focus:
-      'Test planning, edge-case validation, data-migration verification, and UAT across multi-system RPA workflows.',
-  },
-  {
-    roman: '(ii)',
-    organization: "St. Teresa's Hospital",
-    role: 'Programmer',
-    focus:
-      'Clinical internal tools, schema-sync automation, API debugging, barcode override tracking, and regression checks.',
-  },
-  {
-    roman: '(iii)',
-    organization: 'Multisoft Limited',
-    role: 'System Engineer Intern',
-    focus:
-      'PC migrations, backups, IT operations, deployment guides, and Java FTP permission automation.',
-  },
+  'I build practical tools and test software for a living.',
+  "For work, that has meant hospital clinical systems at St. Teresa's Hospital, multi-client IT support at Multisoft Limited, and currently enterprise RPA QA at KPMG Canada.",
+  'Outside of work, I maintain a personal toolbox for storing everyday data in a structured way, and I am building LiveStrap for OBS users who want manageable broadcast graphics without installing heavy software.',
 ];
 
 export const CASE_STUDIES: Record<string, ProjectStory> = {
-  'schema-sync': {
+  'allergy-screen': {
     roman: '(i)',
-    slug: 'schema-sync',
-    title: 'Schema Synchronization Automation',
-    area: 'VB .NET, SQL',
+    slug: 'allergy-screen',
+    title: "The Slow Allergy Screen Wasn't an API Problem",
+    area: 'VB .NET, API, DLL',
     summary:
-      'Scheduled tool that detects schema drift and keeps a pharmacy backup database aligned with the central environment.',
+      'Replaced a slow external allergy screen with an in-app UI over the fast underlying API, packaged as a shared DLL.',
     body: [
-      'Backup servers fail quietly when their database structure drifts behind the main system. In a local pharmacy environment, that mismatch would leave staff on an older interface during an outage, right when continuity mattered most.',
-      'I built a VB .NET console application to compare schema metadata between central and local SQL servers, generate the required update statements, and synchronize selected data during low-risk scheduled windows.',
-      'Delivery included failure-scenario testing and post-sync checks rather than treating a completed script run as sufficient proof.',
+      "Opening a patient's allergy record took up to a minute during daily clinical work. The bottleneck turned out to be the government UI, not the API behind it.",
+      'Since the API itself was fast, we rebuilt our own lightweight display inside the hospital app, pulling the text data directly and adding hospital-specific food allergy records that the external screen left out. Staff could still click through to the original government screen when needed.',
+      'I packaged the display logic as a shared DLL so both the pharmacy and doctor systems could reuse it without maintaining two separate screens.',
     ],
-    takeaway:
-      'A scheduled job is only dependable once you have checked what happens when it fails.',
+  },
+
+  'allergy-sync-bug': {
+    roman: '(ii)',
+    slug: 'allergy-sync-bug',
+    title: "New Allergies Synced. Deleted Ones Didn't.",
+    area: 'API, Debugging',
+    summary:
+      'Tracked down a silent sync bug caused by an API endpoint that only returned active records.',
+    body: [
+      'Additions showed up in our local allergy view fine. Deletions quietly stayed on the screen.',
+      'Tracing the API calls showed why: the endpoint we were using only returned active records, so any removal looked like nothing had changed. Switching to the right endpoint and running regression checks fixed the mismatch.',
+      'It was a good reminder that an API returning HTTP 200 and valid data can still be hiding half the story.',
+    ],
   },
 
   'bcma-override': {
-    roman: '(ii)',
+    roman: '(iii)',
     slug: 'bcma-override',
-    title: 'Barcode Override Verification & Audit Trail',
+    title: 'Turning Unlogged Barcode Overrides Into Data',
     area: 'Android, Java, Clinical',
     summary:
-      'Added structured override reasons, dual-staff badge confirmation, and logging that exposed print-quality bottlenecks.',
+      'Added a mandatory reason prompt, logging, and second-staff confirmation so leadership could review six months of override data.',
     body: [
-      'In a bedside barcode scanning app, staff could bypass scanning with a security code whenever a label failed to read. Without structured tracking, there was no way to separate workflow friction from process misuse.',
-      'I implemented a mandatory reason prompt, a second senior-staff badge/NFC confirmation step, and backend audit logging for every override event.',
-      'Once the records were analyzed, a large share of overrides traced back to worn-out printers producing poor barcodes. The change gave management concrete evidence to address the underlying hardware issue.',
+      'When a barcode would not scan in a bedside handheld app, staff had a security code to skip the step. There was no structured record of how often it happened or why.',
+      'Hospital leadership asked IT to make the reason mandatory and store it. We added a required prompt, backend logging, and a second-staff badge/NFC confirmation step so each bypass stayed traceable.',
+      'Our job was making sure the app actually captured reliable records in daily use. After about six months, we pulled the stats and reported back to leadership.',
     ],
-    takeaway: 'Good instrumentation turns recurring workarounds into solvable root causes.',
   },
 
-  'allergy-data': {
-    roman: '(iii)',
-    slug: 'allergy-data',
-    title: 'Allergy Data Performance & API Fix',
-    area: 'API, VB .NET, DLL',
+  'schema-sync': {
+    roman: '(iv)',
+    slug: 'schema-sync',
+    title: 'The Backup Database That Fell Behind',
+    area: 'VB .NET, SQL',
     summary:
-      'Cut a slow clinical lookup by rendering direct text via a shared DLL and resolved an API endpoint blind spot on deletions.',
+      'Daily scheduled console app that compares central and local schemas so a pharmacy backup stays usable during outages.',
     body: [
-      'Loading external allergy screens took up to a minute in daily clinical workflows, and certain deletion updates were not reflected in the local view.',
-      'I replaced the slow screen path with an in-app display that retrieved text data directly, included hospital-specific food allergy records, and packaged the shared logic as a reusable DLL for both pharmacy and doctor systems.',
-      'Tracing the update issue revealed that the original endpoint only returned active records and omitted deletions. Updating the retrieval approach and running regression checks restored both accuracy and speed.',
+      'The pharmacy kept a local backup server for outages. The catch: its database schema had drifted behind the central server, so during a failover the newer client could not safely run against it.',
+      'I wrote a VB .NET console app that compared schema metadata between the central and local SQL servers, generated scripts for missing columns or changed definitions, and synced selected data on a daily off-peak schedule.',
+      'Before leaving it running, I tested failure scenarios and post-sync checks rather than treating a completed job run as proof it would survive a real outage.',
     ],
-    takeaway: 'Performance makes a workflow usable; verifying what an API omits makes it reliable.',
+  },
+
+  livestrap: {
+    roman: '(v)',
+    slug: 'livestrap',
+    title: 'LiveStrap: Browser-Based OBS Graphics Without the Setup',
+    area: 'Angular, Supabase, OBS',
+    summary:
+      'A lightweight OBS character generator with a control panel and transparent overlay route, spun out from a personal toolbox.',
+    body: [
+      'I wanted a light character generator for OBS: nothing heavy to install, no complicated setup, yet still easy to update live broadcast content like titles, tickers, breaking banners, logos, and subtitles. There did not seem to be much like it out there, so I built one.',
+      'LiveStrap splits into a control panel and a stripped-down transparent overlay route for OBS, built with standalone Angular and Supabase. It is invite-only for now to keep database traffic manageable while it is still in development.',
+      'It started as a module inside my personal structured-data toolbox and is now being spun out as its own standalone app.',
+    ],
   },
 
   'qa-edge-cases': {
-    roman: '(iv)',
-    slug: 'qa-edge-cases',
-    title: 'Enterprise Automation Validation & Edge Cases',
-    area: 'RPA QA, SQL, API',
-    summary:
-      'Structured testing across multi-system workflows where partial APIs, formatting quirks, and exception paths hide real defects.',
-    body: [
-      'Automated workflows tend to fail at the boundaries: mismatched metadata between API and SQL sources, hidden spreadsheet references altering copied values, or inconsistent responses between a web UI and its API.',
-      'Across enterprise RPA and data-migration testing, I focus on defining test frameworks early, comparing source-to-target integrity (row counts, distinct records, sampling), and checking exception paths such as retry limits, config failures, and permission boundaries.',
-      'Where documentation is incomplete, I rebuild step-level mappings and walkthroughs so SMEs and developers sign off on the same expected behavior.',
-    ],
-    takeaway: 'Automated output needs boundary checks, not just a green completion status.',
-  },
-
-  'copilot-workflow': {
-    roman: '(v)',
-    slug: 'copilot-workflow',
-    title: 'AI-Assisted Test Scenario Design',
-    area: 'Copilot, Test design',
-    summary:
-      'Used Copilot to broaden reconciliation scenarios and draft repetitive test-plan scaffolding while keeping final review human.',
-    body: [
-      'A generic file-reconciliation workflow required coverage across ID remapping, whitespace, case rules, leading zeros, thousand separators, currency symbols, and date formats.',
-      'I used Copilot to explore roughly 70 to 100 candidate scenarios and to generate repeatable multi-table test-plan structures, then filtered and reorganized the output against real workflow constraints.',
-      'AI sped up breadth and drafting; relevance, edge-case accuracy, and sign-off remained human responsibilities.',
-    ],
-    takeaway: 'Use AI to widen the draft, then apply engineering judgment to what stays.',
-  },
-
-  'personal-admin-platform': {
     roman: '(vi)',
-    slug: 'personal-admin-platform',
-    title: 'Personal Full-Stack Admin Platform',
-    area: 'Angular, Supabase, PWA',
+    slug: 'qa-edge-cases',
+    title: 'What Actually Breaks in Enterprise RPA Testing',
+    area: 'RPA QA, SQL, Excel, API',
     summary:
-      'Solo-maintained operational platform serving multiple hostname surfaces with RLS, realtime messaging, and web push.',
+      'Edge cases from multi-system automation testing, Excel formatting quirks, tight deadlines, and workflows put on hold.',
     body: [
-      'Managing personal content, time logs, and messaging across separate tools created unnecessary friction. I built a single standalone Angular application on Supabase to consolidate them.',
-      'One build serves multiple hostname-specific surfaces using Postgres row-level security, realtime subscriptions, and web push. Keeping the architecture thin and maintainable by one developer drives every decision.',
+      'Most bugs I run into are not in the happy path. They show up when a web UI and its API disagree, when a hidden Excel worksheet reference quietly writes a full file path into copied cells, or when leading zeros, whitespace, and date formats trip up a comparison.',
+      'A lot of the testing work happens before pressing run: clarifying vague specs, verifying source-to-target data integrity (row counts, distinct records, spot checks), and checking exception paths like retries, missing configs, and bad inputs. On one compliance workflow with a single week before a semi-annual cutoff, fixes and QA had to run almost in parallel just to verify the error paths in time.',
+      'Not every project makes it to production either. A couple of workflows I built full test scenarios for were later paused after team changes. For larger reconciliation designs, I have used Copilot to widen the draft list of candidate cases (around 70 to 100) before filtering them down by hand.',
     ],
-    takeaway: 'A system you depend on every week exposes design flaws faster than any prototype.',
   },
 
-  'ftp-permission-automation': {
+  'early-it': {
     roman: '(vii)',
-    slug: 'ftp-permission-automation',
-    title: 'FTP Permission Automation',
-    area: 'Java, Access control',
+    slug: 'early-it',
+    title: 'Small Fixes From Early IT Support',
+    area: 'IT Ops, Java, PowerShell',
     summary:
-      'Replaced error-prone manual FTP folder and permission commands with a repeatable utility verified via dummy accounts.',
+      'Notes from a 120+ PC migration and a small Java utility written to replace manual FTP permission commands.',
     body: [
-      'Manual command entry for FTP folder and permission setup made routine changes slow and vulnerable to typos and misconfigured access rules.',
-      'I built a small Java utility to standardize inputs into structured setup steps, then validated resulting permissions using dummy accounts before handing it over.',
+      'During a 120+ user PC migration at Multisoft Limited, waiting on file transfers created dead time. Interleaving copy jobs with software installs and keeping a shared checklist kept the rollout moving without missing steps.',
+      'On the same role, setting up FTP folders and permissions by hand was slow and easy to mistype, so I wrote a small Java utility to standardize the input and verified the resulting permissions with dummy accounts before handing it over.',
     ],
-    takeaway: 'Automate repetitive setup, then verify the access rules it actually produces.',
   },
 };
 
@@ -203,13 +168,13 @@ export const UI_COPY = {
   },
 
   home: {
-    quickIndexTitle: 'Quick Index',
+    quickIndexTitle: 'Selected Projects',
   },
 
   projects: {
     title: 'Projects',
     description:
-      'Write-ups covering system design decisions, debugging investigations, automation tools, and verification approaches across hospital, enterprise, and independent work.',
+      'Short write-ups on bugs, workarounds, and tools across hospital systems, enterprise automation, and side projects.',
   },
 
   caseStudy: {
@@ -221,8 +186,7 @@ export const UI_COPY = {
 
   blog: {
     title: 'Blog',
-    description:
-      'Articles on workflow automation, quality validation, software reliability, and practical systems work.',
+    description: 'Short notes on bugs, testing, and software I build or maintain.',
     loadingList: 'Loading posts...',
     loadingPost: 'Loading post...',
     emptyTitle: 'No posts published yet',
@@ -240,8 +204,7 @@ export const UI_COPY = {
   about: {
     title: 'About',
     description:
-      'Background across IT operations, hospital systems programming, enterprise RPA quality validation, and standalone web builds.',
-    backgroundTitle: 'Background',
+      'Software developer and QA tester based in Canada. Work across clinical systems, IT support, and enterprise RPA QA.',
   },
 
   sitemap: {

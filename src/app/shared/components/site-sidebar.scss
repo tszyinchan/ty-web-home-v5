@@ -33,15 +33,6 @@
   gap: 2px;
 }
 
-.sidebar-tagline {
-  margin: 0;
-  padding: 2px 2px 0 2px;
-  font-family: var(--font-banner);
-  font-style: italic;
-  font-size: 1.05em;
-  color: var(--color-text-secondary);
-}
-
 @media (max-width: 840px) {
   .portal-sidebar {
     width: 100%;

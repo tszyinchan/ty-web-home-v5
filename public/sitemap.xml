@@ -26,7 +26,12 @@
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://tychan.net/case/schema-sync</loc>
+    <loc>https://tychan.net/case/allergy-screen</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tychan.net/case/allergy-sync-bug</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -36,7 +41,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tychan.net/case/allergy-data</loc>
+    <loc>https://tychan.net/case/schema-sync</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tychan.net/case/livestrap</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -46,17 +56,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tychan.net/case/copilot-workflow</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tychan.net/case/personal-admin-platform</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tychan.net/case/ftp-permission-automation</loc>
+    <loc>https://tychan.net/case/early-it</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
