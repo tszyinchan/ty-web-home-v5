@@ -1,10 +1,15 @@
+export interface StorySection {
+  heading?: string;
+  paragraphs: string[];
+}
+
 export interface ProjectStory {
   roman: string;
   slug: string;
   title: string;
   area: string;
   summary: string;
-  body: string[];
+  sections: StorySection[];
 }
 
 export interface BuildItem {

@@ -46,10 +46,6 @@
         @if (data.summary) {
           <p class="post-summary">{{ data.summary }}</p>
         }
-
-        @if (data.tags.length > 0) {
-          <div class="post-tags">Tags: {{ data.tags.join(', ') }}</div>
-        }
       </header>
 
       <div class="markdown-body" [innerHTML]="renderedBody()"></div>

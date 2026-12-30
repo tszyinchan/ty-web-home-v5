@@ -10,8 +10,13 @@
       <h1 class="portal-h1">{{ data.title }}</h1>
       <p class="portal-meta">{{ data.area }}</p>
 
-      @for (paragraph of data.body; track paragraph) {
-        <p class="portal-p">{{ paragraph }}</p>
+      @for (section of data.sections; track section) {
+        @if (section.heading) {
+          <h2 class="portal-h2">{{ section.heading }}</h2>
+        }
+        @for (paragraph of section.paragraphs; track paragraph) {
+          <p class="portal-p">{{ paragraph }}</p>
+        }
       }
     </article>
 

@@ -76,9 +76,6 @@ export const onRequestGet = async (context: {
   const { post } = result;
   const canonicalUrl = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
   const description = post.summary?.trim() || BLOG_LIST_DESCRIPTION;
-  const tagsHtml = Array.isArray(post.tags)
-    ? post.tags.map((t) => `<span>${escapeHtml(t)}</span>`).join(' ')
-    : '';
   // Plain escaped fallback text for non-JS crawlers (full sanitized Markdown renders in Angular).
   const safeBodyFallback = post.body
     ? post.body
@@ -91,7 +88,6 @@ export const onRequestGet = async (context: {
     `<main><article>` +
     `<h1>${escapeHtml(post.title)}</h1>` +
     `<time datetime="${escapeHtml(post.published_at)}">${escapeHtml(formatUtcDate(post.published_at))}</time>` +
-    (tagsHtml ? `<div>${tagsHtml}</div>` : '') +
     (post.summary ? `<p>${escapeHtml(post.summary)}</p>` : '') +
     safeBodyFallback +
     `</article></main>`;

@@ -36,11 +36,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tychan.net/case/livestrap</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://tychan.net/case/qa-edge-cases</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>

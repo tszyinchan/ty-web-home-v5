@@ -8,7 +8,7 @@ export const APP_CONFIG = {
   version: {
     major: 6,
     minor: 3,
-    patch: 0,
+    patch: 1,
   },
   versionDate: '2026-12-30',
   contentLastUpdated: '2026-12-30',
@@ -74,10 +74,14 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     area: 'Clinical · VB .NET, API',
     summary:
       'Replaced a slow external allergy screen with an in-app UI over the fast underlying API, packaged as a shared DLL.',
-    body: [
-      "Opening a patient's allergy record took up to a minute during daily clinical work. The bottleneck turned out to be the government UI, not the API behind it.",
-      'Since the API itself was fast, we rebuilt our own lightweight display inside the hospital app, pulling the text data directly and adding hospital-specific food allergy records that the external screen left out. Staff could still click through to the original government screen when needed.',
-      'I packaged the display logic as a shared DLL so both the pharmacy and doctor systems could reuse it without maintaining two separate screens.',
+    sections: [
+      {
+        paragraphs: [
+          "Opening a patient's allergy record took up to a minute during daily clinical work. The delay came from the external government UI, not the API behind it.",
+          'We built a lightweight allergy view inside the hospital app that pulled text data straight from the API and added hospital-specific food allergy records that the external screen left out. Staff could still click through to the original screen when needed.',
+          'I packaged the display logic as a shared DLL so the pharmacy and doctor systems both used the same component.',
+        ],
+      },
     ],
   },
 
@@ -88,10 +92,14 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     area: 'Clinical · API, Debugging',
     summary:
       'Tracked down a silent sync bug caused by an API endpoint that only returned active records.',
-    body: [
-      'Additions showed up in our local allergy view fine. Deletions quietly stayed on the screen.',
-      'Tracing the API calls showed why: the endpoint we were using only returned active records, so any removal looked like nothing had changed. Switching to the right endpoint and running regression checks fixed the mismatch.',
-      'It was a good reminder that an API returning HTTP 200 and valid data can still be hiding half the story.',
+    sections: [
+      {
+        paragraphs: [
+          'Additions appeared in our local allergy view normally. Deletions stayed on the screen.',
+          'Tracing the API calls showed that the endpoint we were calling only returned active records, so removals never showed up in the response.',
+          'Switching to the right endpoint and running regression checks fixed the sync mismatch.',
+        ],
+      },
     ],
   },
 
@@ -102,10 +110,14 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     area: 'Clinical · Android, Java',
     summary:
       'Added a mandatory reason prompt, logging, and second-staff confirmation so leadership could review six months of override data.',
-    body: [
-      'When a barcode would not scan in a bedside handheld app, staff had a security code to skip the step. There was no structured record of how often it happened or why.',
-      'Hospital leadership asked IT to make the reason mandatory and store it. We added a required prompt, backend logging, and a second-staff badge/NFC confirmation step so each bypass stayed traceable.',
-      'Our job was making sure the app actually captured reliable records in daily use. After about six months, we pulled the stats and reported back to leadership.',
+    sections: [
+      {
+        paragraphs: [
+          'When a barcode would not scan in the bedside handheld app, staff had a security code to bypass the step. There was no structured record of how often it happened or why.',
+          'Hospital leadership asked IT to capture the reason. We added a mandatory prompt in the Android Java app, a backend table to store the audit trail, and a second-staff badge/NFC confirmation step so each bypass stayed traceable.',
+          'About six months later, we pulled the statistics and reported back to leadership.',
+        ],
+      },
     ],
   },
 
@@ -116,51 +128,72 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     area: 'Clinical · VB .NET, SQL',
     summary:
       'Daily scheduled console app that compares central and local schemas so a pharmacy backup stays usable during outages.',
-    body: [
-      'The pharmacy kept a local backup server for outages. The catch: its database schema had drifted behind the central server, so during a failover the newer client could not safely run against it.',
-      'I wrote a VB .NET console app that compared schema metadata between the central and local SQL servers, generated scripts for missing columns or changed definitions, and synced selected data on a daily off-peak schedule.',
-      'Before leaving it running, I tested failure scenarios and post-sync checks rather than treating a completed job run as proof it would survive a real outage.',
-    ],
-  },
-
-  livestrap: {
-    roman: '(v)',
-    slug: 'livestrap',
-    title: 'LiveStrap: Browser-Based OBS Graphics Without the Setup',
-    area: 'Angular, Supabase, OBS',
-    summary:
-      'A lightweight OBS character generator with a control panel and transparent overlay route, spun out from a personal toolbox.',
-    body: [
-      'I wanted a light character generator for OBS: nothing heavy to install, no complicated setup, yet still easy to update live broadcast content like titles, tickers, breaking banners, logos, and subtitles. There did not seem to be much like it out there, so I built one.',
-      'LiveStrap splits into a control panel and a stripped-down transparent overlay route for OBS, built with standalone Angular and Supabase. It is invite-only for now to keep database traffic manageable while it is still in development.',
-      'It started as a module inside my personal structured-data toolbox and is now being spun out as its own standalone app.',
+    sections: [
+      {
+        paragraphs: [
+          'The pharmacy kept a local backup SQL server for central server outages. Its schema had drifted behind the central server, so during a failover the newer pharmacy client could not run properly against it.',
+          'I wrote a VB .NET console app that reads schema metadata from both servers, generates SQL scripts for missing columns or changed definitions, and syncs selected data. It runs on a daily off-peak schedule.',
+          'Before leaving it running, I simulated failure scenarios and checked the database state after each sync to confirm the backup would actually work during an outage.',
+        ],
+      },
     ],
   },
 
   'qa-edge-cases': {
-    roman: '(vi)',
+    roman: '(v)',
     slug: 'qa-edge-cases',
     title: 'When the UI, API, and Spreadsheet Disagree',
     area: 'Enterprise · SQL, API, Excel',
     summary:
-      'Edge cases from multi-system automation testing, Excel formatting quirks, tight deadlines, and workflows put on hold.',
-    body: [
-      'Most bugs I run into are not in the happy path. They show up when a web UI and its API disagree, when a hidden Excel worksheet reference quietly writes a full file path into copied cells, or when leading zeros, whitespace, and date formats trip up a comparison.',
-      'A lot of the testing work happens before pressing run: clarifying vague specs, verifying source-to-target data integrity (row counts, distinct records, spot checks), and checking exception paths like retries, missing configs, and bad inputs. On one compliance workflow with a single week before a semi-annual cutoff, fixes and QA had to run almost in parallel just to verify the error paths in time.',
-      'Not every project makes it to production either. A couple of workflows I built full test scenarios for were later paused after team changes. For larger reconciliation designs, I have used Copilot to widen the draft list of candidate cases (around 70 to 100) before filtering them down by hand.',
+      'Four recurring failure patterns from multi-system enterprise automation: mismatched APIs, hidden Excel links, formatting drift, and tight deadlines.',
+    sections: [
+      {
+        heading: 'UI vs. API',
+        paragraphs: [
+          'On one endpoint security workflow, the web UI and the API returned different results for active devices, and macOS devices did not consistently return a tagging target. The team eventually moved macOS out of scope after checking the gap.',
+        ],
+      },
+      {
+        heading: 'Hidden Excel references',
+        paragraphs: [
+          'In a scheduled report workflow, copying dynamic formulas pulled in a hidden worksheet reference that quietly wrote full file paths into the output. The fix was switching to values, formatting, and styles only.',
+        ],
+      },
+      {
+        heading: 'Comparison edge cases',
+        paragraphs: [
+          'Data comparisons rarely broke on obvious mismatches. They broke on casing, stray spaces or tabs, leading zeros, thousand separators, date formats, currency symbols, and checkboxes. On a large reconciliation design, I used Copilot to expand the candidate list to roughly 70 to 100 cases, then filtered down to the ones worth testing.',
+        ],
+      },
+      {
+        heading: 'Tight cutoffs and paused work',
+        paragraphs: [
+          'On a compliance workflow with one week before a semi-annual cutoff, fixes and verification ran almost in parallel so error emails and exception paths could be checked in time. Other workflows with full test scenarios finished were later put on hold after team changes.',
+        ],
+      },
     ],
   },
 
   'early-it': {
-    roman: '(vii)',
+    roman: '(vi)',
     slug: 'early-it',
     title: '120+ PCs and a Safer FTP Tool',
     area: 'IT Ops · Java, PowerShell',
     summary:
-      'Notes from a 120+ PC migration and a small Java utility written to replace manual FTP permission commands.',
-    body: [
-      'During a 120+ user PC migration at Multisoft Limited, waiting on file transfers created dead time. Interleaving copy jobs with software installs and keeping a shared checklist kept the rollout moving without missing steps.',
-      'On the same role, setting up FTP folders and permissions by hand was slow and easy to mistype, so I wrote a small Java utility to standardize the input and verified the resulting permissions with dummy accounts before handing it over.',
+      'Interleaving work during a 120+ user PC migration and replacing manual FTP permission commands with a small Java tool.',
+    sections: [
+      {
+        heading: 'PC migration',
+        paragraphs: [
+          'During a 120+ user PC migration at Multisoft Limited, waiting on file transfers created dead time. Interleaving copy jobs with software installs on other machines and using a shared checklist kept the rollout moving without skipped steps.',
+        ],
+      },
+      {
+        heading: 'FTP permission tool',
+        paragraphs: [
+          'Setting up FTP folders and Linux/Unix permissions by hand was slow and easy to mistype. I wrote a small Java utility to take simple inputs and run the setup automatically, then checked the resulting permissions with dummy accounts before handing it over.',
+        ],
+      },
     ],
   },
 };
@@ -184,8 +217,8 @@ export const UI_COPY = {
 
   caseStudy: {
     backBtn: 'Back to Home',
-    notFoundTitle: 'Project Not Found',
-    notFoundDesc: 'The project you are looking for does not exist or has been removed.',
+    notFoundTitle: 'Note Not Found',
+    notFoundDesc: 'The note you are looking for does not exist or has been removed.',
     returnBtn: 'Return to Home',
   },
 

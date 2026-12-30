@@ -21,7 +21,7 @@ export class Home {
 
   readonly aboutCopy = ABOUT_COPY;
   readonly builds = HOME_BUILDS;
-  readonly notes = getProjectList().filter((item) => item.slug !== 'livestrap');
+  readonly notes = getProjectList();
   readonly uiCopy = UI_COPY;
 
   constructor() {
