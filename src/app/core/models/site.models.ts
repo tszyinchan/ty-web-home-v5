@@ -7,10 +7,10 @@ export interface ProjectStory {
   body: string[];
 }
 
-export interface WorkItem {
+export interface BuildItem {
   name: string;
-  domain: string;
   url: string;
+  description: string;
 }
 
 export type TextSize = 'sm' | 'md' | 'lg';

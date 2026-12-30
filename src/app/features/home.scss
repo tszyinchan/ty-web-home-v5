@@ -1,3 +1,88 @@
 .home-first-heading {
   margin-top: 0;
 }
+
+.home-about-p {
+  line-height: 1.65;
+}
+
+.home-builds-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.build-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.build-card:hover {
+  border-color: var(--color-link);
+  background: var(--color-accent-surface);
+}
+
+.build-card:hover .build-card-title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.build-card-title {
+  color: var(--color-link);
+  font-size: 1.05em;
+}
+
+.build-card-desc {
+  color: var(--color-text-secondary);
+  font-size: 0.94em;
+  line-height: 1.55;
+}
+
+.home-notes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-notes-list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-notes-list li:last-child {
+  border-bottom: none;
+}
+
+.note-row {
+  display: block;
+  padding: 11px 8px;
+  margin: 0 -8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease;
+}
+
+.note-row:hover {
+  background: var(--color-accent-surface);
+}
+
+.note-row:hover .note-row-title {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.note-row-title {
+  color: var(--color-link);
+}
+
+@media (max-width: 640px) {
+  .home-builds-grid {
+    grid-template-columns: 1fr;
+  }
+}

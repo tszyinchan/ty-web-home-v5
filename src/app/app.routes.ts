@@ -6,10 +6,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home').then((m) => m.Home),
   },
   {
-    path: 'my-work',
-    loadComponent: () => import('./features/my-work').then((m) => m.MyWork),
-  },
-  {
     path: 'case/:slug',
     loadComponent: () => import('./features/case-study').then((m) => m.CaseStudy),
   },

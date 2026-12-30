@@ -1,6 +1,4 @@
 <div class="portal-page">
-  <p class="portal-p">{{ uiCopy.blog.description }}</p>
-
   @if (state() === 'loading') {
     <p class="portal-muted" role="status">{{ uiCopy.blog.loadingList }}</p>
   } @else if (state() === 'error') {
@@ -17,17 +15,17 @@
     <ul class="portal-rows" aria-label="Published blog posts">
       @for (post of posts(); track post.slug) {
         <li>
-          <div>
-            <a [routerLink]="['/blog', post.slug]" class="portal-link">
-              <strong>{{ post.title }}</strong>
-            </a>
-            @if (post.summary) {
-              <div class="portal-row-desc">{{ post.summary }}</div>
-            }
-          </div>
-          <time class="row-meta" [attr.datetime]="post.publishedAt">
-            {{ formatDate(post.publishedAt) }}
-          </time>
+          <a [routerLink]="['/blog', post.slug]" class="blog-row">
+            <div class="blog-row-main">
+              <strong class="blog-row-title">{{ post.title }}</strong>
+              @if (post.summary) {
+                <div class="portal-row-desc">{{ post.summary }}</div>
+              }
+            </div>
+            <time class="blog-row-date" [attr.datetime]="post.publishedAt">
+              {{ formatDate(post.publishedAt) }}
+            </time>
+          </a>
         </li>
       }
     </ul>

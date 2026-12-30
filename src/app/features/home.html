@@ -3,26 +3,39 @@
     <h2 id="home-about-heading" class="portal-h2 home-first-heading">
       {{ uiCopy.home.aboutTitle }}
     </h2>
-    <p class="portal-p">{{ homeCopy.intro }}</p>
     @for (paragraph of aboutCopy; track paragraph) {
-      <p class="portal-p">{{ paragraph }}</p>
+      <p class="portal-p home-about-p">{{ paragraph }}</p>
     }
   </section>
 
-  <section aria-labelledby="home-projects-heading">
-    <h2 id="home-projects-heading" class="portal-h2">{{ uiCopy.home.projectsTitle }}</h2>
-    <p class="portal-p">{{ uiCopy.home.projectsDescription }}</p>
+  <section aria-labelledby="home-builds-heading">
+    <h2 id="home-builds-heading" class="portal-h2">{{ uiCopy.home.buildsTitle }}</h2>
 
-    <ul class="portal-rows">
-      @for (item of projects; track item.slug) {
+    <div class="home-builds-grid">
+      @for (item of builds; track item.url) {
+        <a
+          [href]="item.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="build-card"
+        >
+          <strong class="build-card-title">{{ item.name }}</strong>
+          <div class="build-card-desc">{{ item.description }}</div>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="home-notes-heading">
+    <h2 id="home-notes-heading" class="portal-h2">{{ uiCopy.home.projectsTitle }}</h2>
+
+    <ul class="home-notes-list">
+      @for (item of notes; track item.slug) {
         <li>
-          <div>
-            <a [routerLink]="['/case', item.slug]" class="portal-link">
-              <strong>{{ item.title }}</strong>
-            </a>
+          <a [routerLink]="['/case', item.slug]" class="note-row">
+            <strong class="note-row-title">{{ item.title }}</strong>
             <div class="portal-row-desc">{{ item.summary }}</div>
-          </div>
-          <span class="row-meta">{{ item.area }}</span>
+          </a>
         </li>
       }
     </ul>

@@ -107,7 +107,6 @@ export class SeoService {
       '@type': 'Person',
       name: person.name,
       alternateName: person.alternateName,
-      jobTitle: person.jobTitle,
       worksFor: {
         '@type': 'Organization',
         name: person.worksFor,

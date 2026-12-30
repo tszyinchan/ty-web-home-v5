@@ -1,79 +1,69 @@
-import { ProjectStory, WorkItem } from './core/models/site.models';
+import { BuildItem, ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
 export const APP_CONFIG = {
-  appName: 'TY Chan | Software, Automation & QA',
+  appName: 'TY Chan',
   ownerName: 'TY Chan',
   version: {
     major: 6,
-    minor: 2,
-    patch: 1,
+    minor: 3,
+    patch: 0,
   },
-  versionDate: '2026-12-29',
-  contentLastUpdated: '2026-12-29',
+  versionDate: '2026-12-30',
+  contentLastUpdated: '2026-12-30',
 };
 
 export const SEO_DEFAULTS = {
-  title: 'TY Chan | Software, Automation & QA',
+  title: 'TY Chan',
   description:
-    'TY Chan: software developer and QA tester based in Canada. Notes on clinical systems, enterprise RPA testing, and personal projects including LiveStrap.',
+    'Web apps built and maintained by TY Chan (including LiveStrap and Jaxfr), plus short notes on real bugs, clinical systems, and automation work.',
   ogImage: `${SITE_URL}/og-image.png`,
   person: {
     name: 'TY Chan',
     alternateName: ['Jack Chan', 'Tsz Yin Chan'],
-    jobTitle: 'RPA QA Tester',
     worksFor: 'KPMG Canada',
     knowsAbout: [
-      'RPA',
-      'Blue Prism',
-      'ServiceNow',
-      'UAT',
-      'Regression Testing',
-      'Azure',
-      'SQL',
-      'PowerShell',
-      'VB .NET',
+      'TypeScript',
       'Angular',
       'Supabase',
-      'Test Automation',
-      'Workflow Validation',
+      'Cloudflare Workers',
+      'SQL',
+      'API Integration',
+      'AI-Assisted Development',
+      'Workflow Automation',
+      'VB .NET',
+      'PowerShell',
+      'Blue Prism',
+      'ServiceNow',
+      'Azure',
+      'OBS',
     ],
   },
 };
 
 export const HOME_COPY = {
   heading: 'Welcome to tychan.net!',
-  intro: 'Software developer and QA tester based in Canada.',
 };
 
-export const WORK_ITEMS: ReadonlyArray<WorkItem> = [
+export const HOME_BUILDS: ReadonlyArray<BuildItem> = [
   {
-    name: 'Livestrap',
-    domain: 'livestrap.tychan.net',
+    name: 'LiveStrap',
     url: 'https://livestrap.tychan.net',
-  },
-  {
-    name: 'Filelink',
-    domain: 'filelink.tychan.net',
-    url: 'https://filelink.tychan.net',
+    description:
+      'Browser-based character generator for OBS. Control panel plus a transparent overlay, synced in real time with a polling fallback. Angular, Supabase, Cloudflare Workers, four languages, and guest limits enforced in Postgres.',
   },
   {
     name: 'Jaxfr',
-    domain: 'jaxfr.tychan.net',
     url: 'https://jaxfr.tychan.net',
-  },
-  {
-    name: 'Time',
-    domain: 'time.tychan.net',
-    url: 'https://time.tychan.net',
+    description:
+      "Personal web platform behind this site's blog, file sharing, document signing, chat, and daily tools. Maintained across 100+ releases with repo rules for AI tools and regression checklists.",
   },
 ];
 
 export const ABOUT_COPY = [
-  'I build practical tools and test software for a living.',
-  "For work, that has meant hospital clinical systems at St. Teresa's Hospital, multi-client IT support at Multisoft Limited, and currently enterprise RPA QA at KPMG Canada.",
-  'Outside of work, I maintain a personal toolbox for storing everyday data in a structured way, and I am building LiveStrap for OBS users who want manageable broadcast graphics without installing heavy software.',
+  "I'm based in Canada. I build and maintain practical web apps I actually use, and write down bugs, trade-offs, and fixes worth remembering.",
+  'AI coding tools write a lot of the code. I handle the part that keeps them usable: deciding what needs to exist, setting the rules and limits, tracking down what breaks, and shipping updates over time.',
 ];
 
 export const CASE_STUDIES: Record<string, ProjectStory> = {
@@ -81,7 +71,7 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(i)',
     slug: 'allergy-screen',
     title: "The Slow Allergy Screen Wasn't an API Problem",
-    area: 'VB .NET, API, DLL',
+    area: 'Clinical · VB .NET, API',
     summary:
       'Replaced a slow external allergy screen with an in-app UI over the fast underlying API, packaged as a shared DLL.',
     body: [
@@ -95,7 +85,7 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(ii)',
     slug: 'allergy-sync-bug',
     title: "New Allergies Synced. Deleted Ones Didn't.",
-    area: 'API, Debugging',
+    area: 'Clinical · API, Debugging',
     summary:
       'Tracked down a silent sync bug caused by an API endpoint that only returned active records.',
     body: [
@@ -109,7 +99,7 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(iii)',
     slug: 'bcma-override',
     title: 'Turning Unlogged Barcode Overrides Into Data',
-    area: 'Android, Java, Clinical',
+    area: 'Clinical · Android, Java',
     summary:
       'Added a mandatory reason prompt, logging, and second-staff confirmation so leadership could review six months of override data.',
     body: [
@@ -123,7 +113,7 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(iv)',
     slug: 'schema-sync',
     title: 'The Backup Database That Fell Behind',
-    area: 'VB .NET, SQL',
+    area: 'Clinical · VB .NET, SQL',
     summary:
       'Daily scheduled console app that compares central and local schemas so a pharmacy backup stays usable during outages.',
     body: [
@@ -150,8 +140,8 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
   'qa-edge-cases': {
     roman: '(vi)',
     slug: 'qa-edge-cases',
-    title: 'What Actually Breaks in Enterprise RPA Testing',
-    area: 'RPA QA, SQL, Excel, API',
+    title: 'When the UI, API, and Spreadsheet Disagree',
+    area: 'Enterprise · SQL, API, Excel',
     summary:
       'Edge cases from multi-system automation testing, Excel formatting quirks, tight deadlines, and workflows put on hold.',
     body: [
@@ -164,8 +154,8 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
   'early-it': {
     roman: '(vii)',
     slug: 'early-it',
-    title: 'Small Fixes From Early IT Support',
-    area: 'IT Ops, Java, PowerShell',
+    title: '120+ PCs and a Safer FTP Tool',
+    area: 'IT Ops · Java, PowerShell',
     summary:
       'Notes from a 120+ PC migration and a small Java utility written to replace manual FTP permission commands.',
     body: [
@@ -182,21 +172,14 @@ export function getProjectList(): ProjectStory[] {
 export const UI_COPY = {
   nav: {
     home: 'Home',
-    myWork: 'My Work',
     blog: 'Blog',
     sitemap: 'Site Map',
   },
 
   home: {
     aboutTitle: 'About',
-    projectsTitle: 'Projects',
-    projectsDescription:
-      'Short write-ups on bugs, workarounds, and tools across hospital systems, enterprise automation, and side projects.',
-  },
-
-  myWork: {
-    title: 'My Work',
-    description: 'Web apps and tools hosted under tychan.net.',
+    buildsTitle: 'Builds',
+    projectsTitle: 'Notes',
   },
 
   caseStudy: {
