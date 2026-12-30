@@ -19,5 +19,13 @@
 }
 
 .footer-version {
+  text-align: right;
   white-space: nowrap;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .footer-version {
+    text-align: left;
+  }
 }

@@ -19,18 +19,12 @@
 
 .wordmark-name {
   display: block;
-  font-size: 22px;
+  font-family: var(--font-wordmark);
+  font-style: italic;
+  font-size: 24px;
   font-weight: 700;
   color: var(--color-text-primary);
-  line-height: 1.1;
-}
-
-.wordmark-sub {
-  display: block;
-  font-size: 12px;
-  color: var(--color-text-secondary);
-  margin-top: 3px;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 .header-bottom {
@@ -179,10 +173,10 @@
 .banner-title {
   margin: 0;
   font-family: var(--font-banner);
-  font-style: italic;
+  font-style: normal;
   font-size: 24px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--color-banner-text);
   letter-spacing: 0.01em;
 }

@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NoticeBar } from './shared/components/notice-bar';
 import { SiteFooter } from './shared/components/site-footer';
@@ -19,6 +19,11 @@ export class App {
   private readonly seo = inject(SeoService);
   private readonly settings = inject(SiteSettingsService).settings;
   readonly textSize = inject(TextSizeService);
+
+  readonly hasContactLinks = computed(() => {
+    const s = this.settings();
+    return !!(s.contactEmail || s.linkedinUrl || s.githubUrl || s.resumeUrl);
+  });
 
   constructor() {
     effect(() => {

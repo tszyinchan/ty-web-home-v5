@@ -8,7 +8,9 @@
         <router-outlet></router-outlet>
       </main>
 
-      <app-site-sidebar></app-site-sidebar>
+      @if (hasContactLinks()) {
+        <app-site-sidebar></app-site-sidebar>
+      }
     </div>
   </div>
 

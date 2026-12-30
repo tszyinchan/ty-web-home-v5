@@ -39,7 +39,13 @@
   </div>
 
   <div class="footer-version">
-    Site v{{ appConfig.version.major }}.{{ appConfig.version.minor }}.{{ appConfig.version.patch }}
+    <div>
+      Web Version: {{ appConfig.version.major }}.{{ appConfig.version.minor }}.{{
+        appConfig.version.patch
+      }}
+      ({{ appConfig.versionDate }})
+    </div>
+    <div>Content Last Update: {{ appConfig.contentLastUpdated }}</div>
   </div>
 </div>
 </footer>

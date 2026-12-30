@@ -7,6 +7,12 @@ export interface ProjectStory {
   body: string[];
 }
 
+export interface WorkItem {
+  name: string;
+  domain: string;
+  url: string;
+}
+
 export type TextSize = 'sm' | 'md' | 'lg';
 
 export enum RecordStatus {

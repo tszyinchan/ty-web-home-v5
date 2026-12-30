@@ -1,47 +1,37 @@
-<aside class="portal-sidebar" aria-label="Site information">
-  @if (hasContactLinks()) {
-    <div class="meta-box meta-box-contact">
-      <div class="meta-title">Contact</div>
-      <div class="meta-links">
-        @if (settings().contactEmail) {
-          <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
-        }
-        @if (settings().linkedinUrl) {
-          <a
-            [href]="settings().linkedinUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >LinkedIn</a
-          >
-        }
-        @if (settings().githubUrl) {
-          <a
-            [href]="settings().githubUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >GitHub</a
-          >
-        }
-        @if (settings().resumeUrl) {
-          <a
-            [href]="settings().resumeUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >Resume</a
-          >
-        }
-      </div>
-    </div>
-  }
-
+<aside class="portal-sidebar" aria-label="Contact links">
   <div class="meta-box">
-    <div class="meta-title">Last Revision</div>
-    <div class="meta-body">
-      <div>{{ appConfig.versionDate }}</div>
-      <div>Content: {{ appConfig.contentLastUpdated }}</div>
+    <div class="meta-title">Contact</div>
+    <div class="meta-links">
+      @if (settings().contactEmail) {
+        <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
+      }
+      @if (settings().linkedinUrl) {
+        <a
+          [href]="settings().linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >LinkedIn</a
+        >
+      }
+      @if (settings().githubUrl) {
+        <a
+          [href]="settings().githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >GitHub</a
+        >
+      }
+      @if (settings().resumeUrl) {
+        <a
+          [href]="settings().resumeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-link"
+          >Resume</a
+        >
+      }
     </div>
   </div>
 </aside>

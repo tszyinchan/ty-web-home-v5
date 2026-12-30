@@ -6,7 +6,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tychan.net/projects</loc>
+    <loc>https://tychan.net/my-work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -14,11 +14,6 @@
     <loc>https://tychan.net/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://tychan.net/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://tychan.net/sitemap</loc>

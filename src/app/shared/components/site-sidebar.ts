@@ -1,5 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
-import { APP_CONFIG } from '../../app.constants';
+import { Component, inject } from '@angular/core';
 import { SiteSettingsService } from '../../core/services/site-settings.service';
 
 @Component({
@@ -10,10 +9,4 @@ import { SiteSettingsService } from '../../core/services/site-settings.service';
 })
 export class SiteSidebar {
   readonly settings = inject(SiteSettingsService).settings;
-  readonly appConfig = APP_CONFIG;
-
-  readonly hasContactLinks = computed(() => {
-    const s = this.settings();
-    return !!(s.contactEmail || s.linkedinUrl || s.githubUrl || s.resumeUrl);
-  });
 }

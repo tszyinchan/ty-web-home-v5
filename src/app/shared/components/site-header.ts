@@ -40,10 +40,9 @@ export class SiteHeader {
 
   readonly activeNav = computed(() => {
     const path = this.currentPath();
-    if (path === '/') return 'home';
-    if (path.startsWith('/projects') || path.startsWith('/case/')) return 'projects';
+    if (path === '/' || path.startsWith('/case/')) return 'home';
+    if (path.startsWith('/my-work')) return 'my-work';
     if (path.startsWith('/blog')) return 'blog';
-    if (path.startsWith('/about')) return 'about';
     if (path.startsWith('/sitemap')) return 'sitemap';
     return 'home';
   });
@@ -51,13 +50,12 @@ export class SiteHeader {
   readonly bannerTitle = computed(() => {
     const path = this.currentPath();
     if (path === '/') return HOME_COPY.heading;
-    if (path === '/projects') return UI_COPY.projects.title;
+    if (path === '/my-work') return UI_COPY.myWork.title;
     if (path.startsWith('/case/')) {
       const slug = path.slice('/case/'.length);
-      return CASE_STUDIES[slug]?.title ?? UI_COPY.projects.title;
+      return CASE_STUDIES[slug]?.title ?? UI_COPY.home.projectsTitle;
     }
     if (path === '/blog' || path.startsWith('/blog/')) return UI_COPY.blog.title;
-    if (path === '/about') return UI_COPY.about.title;
     if (path === '/sitemap') return UI_COPY.sitemap.title;
     return HOME_COPY.heading;
   });

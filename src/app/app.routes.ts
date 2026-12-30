@@ -6,8 +6,8 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home').then((m) => m.Home),
   },
   {
-    path: 'projects',
-    loadComponent: () => import('./features/projects').then((m) => m.Projects),
+    path: 'my-work',
+    loadComponent: () => import('./features/my-work').then((m) => m.MyWork),
   },
   {
     path: 'case/:slug',
@@ -20,10 +20,6 @@ export const routes: Routes = [
   {
     path: 'blog/:slug',
     loadComponent: () => import('./features/blog-post').then((m) => m.BlogPostPage),
-  },
-  {
-    path: 'about',
-    loadComponent: () => import('./features/about').then((m) => m.About),
   },
   {
     path: 'sitemap',

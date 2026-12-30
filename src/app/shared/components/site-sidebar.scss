@@ -1,6 +1,9 @@
+:host {
+  flex-shrink: 0;
+}
+
 .portal-sidebar {
   width: var(--sidebar-width);
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -22,24 +25,15 @@
   color: var(--color-text-primary);
 }
 
-.meta-links,
-.meta-body {
-  padding: 7px 9px;
-}
-
 .meta-links {
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 @media (max-width: 840px) {
-  .portal-sidebar {
-    width: 100%;
-    margin-top: 18px;
-  }
-
-  .meta-box-contact {
+  :host {
     display: none;
   }
 }

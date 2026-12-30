@@ -1,24 +1,30 @@
 <div class="portal-page">
-  @for (paragraph of homeCopy.paragraphs; track paragraph) {
-    <p class="portal-p">{{ paragraph }}</p>
-  }
-
-  <p class="portal-p home-nav-sentence">
-    Browse
-    <a routerLink="/projects" class="portal-link">{{ uiCopy.nav.projects }}</a>,
-    read the
-    <a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a>,
-    or see more under
-    <a routerLink="/about" class="portal-link">{{ uiCopy.nav.about }}</a>.
-  </p>
-
-  <h2 class="portal-h2">{{ uiCopy.home.quickIndexTitle }}</h2>
-  <ul class="portal-rows">
-    @for (item of quickIndex; track item.slug) {
-      <li>
-        <a [routerLink]="['/case', item.slug]" class="portal-link">{{ item.title }}</a>
-        <span class="row-meta">{{ item.area }}</span>
-      </li>
+  <section aria-labelledby="home-about-heading">
+    <h2 id="home-about-heading" class="portal-h2 home-first-heading">
+      {{ uiCopy.home.aboutTitle }}
+    </h2>
+    <p class="portal-p">{{ homeCopy.intro }}</p>
+    @for (paragraph of aboutCopy; track paragraph) {
+      <p class="portal-p">{{ paragraph }}</p>
     }
-  </ul>
+  </section>
+
+  <section aria-labelledby="home-projects-heading">
+    <h2 id="home-projects-heading" class="portal-h2">{{ uiCopy.home.projectsTitle }}</h2>
+    <p class="portal-p">{{ uiCopy.home.projectsDescription }}</p>
+
+    <ul class="portal-rows">
+      @for (item of projects; track item.slug) {
+        <li>
+          <div>
+            <a [routerLink]="['/case', item.slug]" class="portal-link">
+              <strong>{{ item.title }}</strong>
+            </a>
+            <div class="portal-row-desc">{{ item.summary }}</div>
+          </div>
+          <span class="row-meta">{{ item.area }}</span>
+        </li>
+      }
+    </ul>
+  </section>
 </div>

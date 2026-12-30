@@ -1,8 +1,7 @@
 <div class="portal-page">
   <ul class="portal-list">
-    <li><a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a> (/)</li>
     <li>
-      <a routerLink="/projects" class="portal-link">{{ uiCopy.nav.projects }}</a> (/projects)
+      <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a> (/)
       <ul class="portal-list">
         @for (item of projects; track item.slug) {
           <li>
@@ -11,7 +10,7 @@
         }
       </ul>
     </li>
+    <li><a routerLink="/my-work" class="portal-link">{{ uiCopy.nav.myWork }}</a> (/my-work)</li>
     <li><a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a> (/blog)</li>
-    <li><a routerLink="/about" class="portal-link">{{ uiCopy.nav.about }}</a> (/about)</li>
   </ul>
 </div>

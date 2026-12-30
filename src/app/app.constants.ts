@@ -1,18 +1,17 @@
-import { ProjectStory } from './core/models/site.models';
+import { ProjectStory, WorkItem } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
 export const APP_CONFIG = {
   appName: 'TY Chan | Software, Automation & QA',
   ownerName: 'TY Chan',
-  subtitle: 'Software, automation & QA',
   version: {
     major: 6,
-    minor: 1,
-    patch: 1,
+    minor: 2,
+    patch: 0,
   },
-  versionDate: '2026-12-24',
-  contentLastUpdated: '2026-12-24',
+  versionDate: '2026-12-29',
+  contentLastUpdated: '2026-12-29',
 };
 
 export const SEO_DEFAULTS = {
@@ -44,10 +43,32 @@ export const SEO_DEFAULTS = {
 };
 
 export const HOME_COPY = {
-  heading: 'TY Chan',
-  paragraphs: ['Software developer and QA tester based in Canada.'],
-  quickIndexSlugs: ['allergy-screen', 'allergy-sync-bug', 'livestrap'],
+  heading: 'Welcome to tychan.net!',
+  intro: 'Software developer and QA tester based in Canada.',
 };
+
+export const WORK_ITEMS: ReadonlyArray<WorkItem> = [
+  {
+    name: 'Livestrap',
+    domain: 'livestrap.tychan.net',
+    url: 'https://livestrap.tychan.net',
+  },
+  {
+    name: 'Filelink',
+    domain: 'filelink.tychan.net',
+    url: 'https://filelink.tychan.net',
+  },
+  {
+    name: 'Jaxfr',
+    domain: 'jaxfr.tychan.net',
+    url: 'https://jaxfr.tychan.net',
+  },
+  {
+    name: 'Time',
+    domain: 'time.tychan.net',
+    url: 'https://time.tychan.net',
+  },
+];
 
 export const ABOUT_COPY = [
   'I build practical tools and test software for a living.',
@@ -161,27 +182,28 @@ export function getProjectList(): ProjectStory[] {
 export const UI_COPY = {
   nav: {
     home: 'Home',
-    projects: 'Projects',
+    myWork: 'My Work',
     blog: 'Blog',
-    about: 'About',
     sitemap: 'Site Map',
   },
 
   home: {
-    quickIndexTitle: 'Selected Projects',
-  },
-
-  projects: {
-    title: 'Projects',
-    description:
+    aboutTitle: 'About',
+    projectsTitle: 'Projects',
+    projectsDescription:
       'Short write-ups on bugs, workarounds, and tools across hospital systems, enterprise automation, and side projects.',
   },
 
+  myWork: {
+    title: 'My Work',
+    description: 'Web apps and tools hosted under tychan.net.',
+  },
+
   caseStudy: {
-    backBtn: 'Back to Projects',
+    backBtn: 'Back to Home',
     notFoundTitle: 'Project Not Found',
     notFoundDesc: 'The project you are looking for does not exist or has been removed.',
-    returnBtn: 'Return to Projects',
+    returnBtn: 'Return to Home',
   },
 
   blog: {
@@ -199,12 +221,6 @@ export const UI_COPY = {
     notFoundTitle: 'Post Not Found',
     notFoundDesc: 'The blog post you are looking for does not exist or is no longer available.',
     returnToBlogBtn: 'Return to Blog',
-  },
-
-  about: {
-    title: 'About',
-    description:
-      'Software developer and QA tester based in Canada. Work across clinical systems, IT support, and enterprise RPA QA.',
   },
 
   sitemap: {

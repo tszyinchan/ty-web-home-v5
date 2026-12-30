@@ -3,8 +3,6 @@
     <nav class="portal-breadcrumb" aria-label="Breadcrumb">
       <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a>
       /
-      <a routerLink="/projects" class="portal-link">{{ uiCopy.nav.projects }}</a>
-      /
       <span>{{ data.title }}</span>
     </nav>
 
@@ -18,7 +16,7 @@
     </article>
 
     <p class="portal-back-link">
-      <a routerLink="/projects" class="portal-link">&larr; {{ uiCopy.caseStudy.backBtn }}</a>
+      <a routerLink="/" class="portal-link">&larr; {{ uiCopy.caseStudy.backBtn }}</a>
     </p>
   } @else {
     <div class="portal-state-box">
@@ -26,7 +24,7 @@
       <p>{{ uiCopy.caseStudy.notFoundDesc }}</p>
     </div>
     <p class="portal-back-link">
-      <a routerLink="/projects" class="portal-link">&larr; {{ uiCopy.caseStudy.returnBtn }}</a>
+      <a routerLink="/" class="portal-link">&larr; {{ uiCopy.caseStudy.returnBtn }}</a>
     </p>
   }
 </div>

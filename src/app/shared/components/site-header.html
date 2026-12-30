@@ -3,7 +3,6 @@
     <div class="header-top">
       <a routerLink="/" class="wordmark">
         <span class="wordmark-name">{{ appConfig.ownerName }}</span>
-        <span class="wordmark-sub">{{ appConfig.subtitle }}</span>
       </a>
     </div>
 
@@ -12,14 +11,11 @@
         <a routerLink="/" class="nav-link" [class.active]="activeNav() === 'home'">
           {{ uiCopy.nav.home }}
         </a>
-        <a routerLink="/projects" class="nav-link" [class.active]="activeNav() === 'projects'">
-          {{ uiCopy.nav.projects }}
+        <a routerLink="/my-work" class="nav-link" [class.active]="activeNav() === 'my-work'">
+          {{ uiCopy.nav.myWork }}
         </a>
         <a routerLink="/blog" class="nav-link" [class.active]="activeNav() === 'blog'">
           {{ uiCopy.nav.blog }}
-        </a>
-        <a routerLink="/about" class="nav-link" [class.active]="activeNav() === 'about'">
-          {{ uiCopy.nav.about }}
         </a>
       </nav>
 
