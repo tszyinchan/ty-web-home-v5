@@ -42,10 +42,6 @@
             </time>
           }
         </div>
-
-        @if (data.summary) {
-          <p class="post-summary">{{ data.summary }}</p>
-        }
       </header>
 
       <div class="markdown-body" [innerHTML]="renderedBody()"></div>

@@ -88,7 +88,6 @@ export const onRequestGet = async (context: {
     `<main><article>` +
     `<h1>${escapeHtml(post.title)}</h1>` +
     `<time datetime="${escapeHtml(post.published_at)}">${escapeHtml(formatUtcDate(post.published_at))}</time>` +
-    (post.summary ? `<p>${escapeHtml(post.summary)}</p>` : '') +
     safeBodyFallback +
     `</article></main>`;
 
