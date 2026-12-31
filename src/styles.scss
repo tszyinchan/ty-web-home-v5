@@ -1,6 +1,6 @@
 :root {
-  --font-body: Arial, Helvetica, sans-serif;
-  --font-wordmark: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-wordmark: 'Times New Roman', Times, serif;
+  --font-body: var(--font-wordmark);
   --font-banner: 'Edu QLD Hand', cursive;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -27,13 +27,11 @@
   --color-banner-text: #ffffff;
   --color-banner-stripe-1: rgba(255, 255, 255, 0.34);
   --color-banner-stripe-2: rgba(255, 255, 255, 0.48);
-  --color-nav-bar: #717171;
-  --color-nav-divider: #ffffff;
   --color-content-top: #a3d8f7;
 
   --portal-width: 950px;
-  --sidebar-width: 260px;
-  --portal-font-size: 13px;
+  --sidebar-width: 200px;
+  --portal-font-size: 16px;
 }
 
 :root.dark-theme {
@@ -60,8 +58,6 @@
   --color-banner-text: #e6efff;
   --color-banner-stripe-1: rgba(255, 255, 255, 0.08);
   --color-banner-stripe-2: rgba(255, 255, 255, 0.12);
-  --color-nav-bar: #2a3140;
-  --color-nav-divider: #0e1220;
   --color-content-top: #2a4a80;
 }
 
@@ -94,23 +90,6 @@ a {
   outline-offset: 2px;
 }
 
-/* Text size modifiers controlled by TextSizeService */
-.portal-shell {
-  font-size: var(--portal-font-size);
-}
-
-.portal-shell.text-size-sm {
-  --portal-font-size: 12px;
-}
-
-.portal-shell.text-size-md {
-  --portal-font-size: 13px;
-}
-
-.portal-shell.text-size-lg {
-  --portal-font-size: 15px;
-}
-
 /* Shared fixed-width portal typography and elements */
 .portal-page {
   font-size: var(--portal-font-size);
@@ -130,7 +109,7 @@ a {
   margin: 30px 0 12px 0;
   color: var(--color-accent);
   font-size: 1.2em;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
@@ -175,7 +154,7 @@ a {
   border: 1px solid var(--color-brand-blue);
   background: var(--color-brand-blue);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 400;
   text-align: left;
 }
 
@@ -246,7 +225,7 @@ a {
   margin: 0 0 6px 0;
   color: var(--color-accent);
   font-size: 1.15em;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .portal-state-error {

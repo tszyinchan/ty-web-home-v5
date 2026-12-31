@@ -1,4 +1,4 @@
-import { BuildItem, ProjectStory } from './core/models/site.models';
+import { BuildItem, ProjectStory, SiteAppLink } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
@@ -7,8 +7,8 @@ export const APP_CONFIG = {
   ownerName: 'TY Chan',
   version: {
     major: 6,
-    minor: 3,
-    patch: 2,
+    minor: 4,
+    patch: 0,
   },
   versionDate: '2026-12-30',
   contentLastUpdated: '2026-12-30',
@@ -45,6 +45,13 @@ export const SEO_DEFAULTS = {
 export const HOME_COPY = {
   heading: 'Welcome to tychan.net!',
 };
+
+export const SITE_APPS: ReadonlyArray<SiteAppLink> = [
+  { name: 'LiveStrap', url: 'https://livestrap.tychan.net' },
+  { name: 'FileLink', url: 'https://filelink.tychan.net' },
+  { name: 'Jaxfr', url: 'https://jaxfr.tychan.net' },
+  { name: 'Time', url: 'https://time.tychan.net' },
+];
 
 export const HOME_BUILDS: ReadonlyArray<BuildItem> = [
   {
@@ -207,6 +214,11 @@ export const UI_COPY = {
     home: 'Home',
     blog: 'Blog',
     sitemap: 'Site Map',
+  },
+
+  sidebar: {
+    appsTitle: 'Apps',
+    contactTitle: 'Contact',
   },
 
   home: {

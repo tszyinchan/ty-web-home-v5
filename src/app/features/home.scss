@@ -37,6 +37,7 @@
 .build-card-title {
   color: var(--color-link);
   font-size: 1.05em;
+  font-weight: 400;
 }
 
 .build-card-desc {
@@ -79,6 +80,7 @@
 
 .note-row-title {
   color: var(--color-link);
+  font-weight: 400;
 }
 
 @media (max-width: 640px) {

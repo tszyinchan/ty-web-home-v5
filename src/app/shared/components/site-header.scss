@@ -7,9 +7,40 @@
   border-bottom: 1px solid var(--color-brand-red);
 }
 
-.header-top {
+.header-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding-top: 12px;
   padding-bottom: 10px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-btn:hover {
+  background: var(--color-accent-surface);
+}
+
+.menu-icon {
+  display: block;
 }
 
 .wordmark {
@@ -22,62 +53,21 @@
   font-family: var(--font-wordmark);
   font-style: italic;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--color-text-primary);
   line-height: 1.2;
-}
-
-.header-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-}
-
-.header-nav {
-  display: flex;
-  padding-right: 22px;
-  background: var(--color-nav-bar);
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
-}
-
-.nav-link {
-  padding: 4px 16px;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.nav-link:hover {
-  background: #000000;
-}
-
-.nav-link.active {
-  background: var(--color-brand-red);
-  font-weight: 700;
 }
 
 .utility {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 2px;
-  padding-bottom: 2px;
   font-size: 0.92em;
   color: var(--color-text-secondary);
-  white-space: nowrap;
 }
 
-.size-controls {
-  display: flex;
-  align-items: baseline;
-}
-
-.util-label {
-  margin-right: 3px;
-}
-
-.util-btn,
-.size-btn {
+.util-btn {
   min-height: 28px;
   padding: 0 6px;
   background: none;
@@ -91,34 +81,12 @@
   align-items: center;
 }
 
-.util-btn:hover,
-.size-btn:hover {
+.util-btn:hover {
   text-decoration: underline;
 }
 
 .util-btn-bold {
-  font-weight: 700;
-}
-
-.size-btn.size-sm {
-  font-size: 12px;
-}
-
-.size-btn.size-md {
-  font-size: 13px;
-}
-
-.size-btn.size-lg {
-  font-size: 15px;
-}
-
-.size-btn.active {
-  color: var(--color-link);
-  font-weight: 700;
-}
-
-.util-sep {
-  opacity: 0.45;
+  font-weight: 400;
 }
 
 .portal-banner {
@@ -182,24 +150,14 @@
 }
 
 @media (max-width: 840px) {
-  .header-bottom {
-    display: block;
-  }
-
-  .header-nav {
-    width: 100%;
-    padding-right: 0;
-    clip-path: none;
-  }
-
-  .nav-link {
-    flex: 1 1 auto;
-    padding: 9px 4px;
-    text-align: center;
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .utility {
-    padding: 4px 0;
+    padding: 0;
   }
 
   .banner-title {

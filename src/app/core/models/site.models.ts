@@ -18,7 +18,10 @@ export interface BuildItem {
   description: string;
 }
 
-export type TextSize = 'sm' | 'md' | 'lg';
+export interface SiteAppLink {
+  name: string;
+  url: string;
+}
 
 export enum RecordStatus {
   Active = 1,

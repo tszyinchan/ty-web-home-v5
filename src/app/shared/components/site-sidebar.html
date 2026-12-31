@@ -1,37 +1,108 @@
-<aside class="portal-sidebar" aria-label="Contact links">
-  <div class="meta-box">
-    <div class="meta-title">Contact</div>
-    <div class="meta-links">
-      @if (settings().contactEmail) {
-        <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
-      }
-      @if (settings().linkedinUrl) {
-        <a
-          [href]="settings().linkedinUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="portal-link"
-          >LinkedIn</a
-        >
-      }
-      @if (settings().githubUrl) {
-        <a
-          [href]="settings().githubUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="portal-link"
-          >GitHub</a
-        >
-      }
-      @if (settings().resumeUrl) {
-        <a
-          [href]="settings().resumeUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="portal-link"
-          >Resume</a
-        >
-      }
-    </div>
+@if (mobileOpen()) {
+  <div class="sidebar-backdrop" aria-hidden="true" (click)="closeRequested.emit()"></div>
+}
+
+<aside
+  id="site-sidebar"
+  class="portal-sidebar"
+  [class.mobile-open]="mobileOpen()"
+  aria-label="Site navigation and links"
+>
+  <div class="drawer-header">
+    <span class="drawer-title">{{ appConfig.ownerName }}</span>
+    <button
+      type="button"
+      class="drawer-close"
+      aria-label="Close navigation menu"
+      (click)="closeRequested.emit()"
+    >
+      &times;
+    </button>
+  </div>
+
+  <div class="navbar-panel">
+    <nav class="navbar-primary" aria-label="Primary navigation">
+      <a
+        routerLink="/"
+        class="sidebar-nav-link"
+        [class.active]="activeNav() === 'home'"
+        [attr.aria-current]="activeNav() === 'home' ? 'page' : null"
+        (click)="closeRequested.emit()"
+      >
+        {{ uiCopy.nav.home }}
+      </a>
+      <a
+        routerLink="/blog"
+        class="sidebar-nav-link"
+        [class.active]="activeNav() === 'blog'"
+        [attr.aria-current]="activeNav() === 'blog' ? 'page' : null"
+        (click)="closeRequested.emit()"
+      >
+        {{ uiCopy.nav.blog }}
+      </a>
+    </nav>
+
+    <section class="navbar-section" aria-label="Apps">
+      <div class="section-title">{{ uiCopy.sidebar.appsTitle }}</div>
+      <div class="section-links">
+        @for (app of siteApps; track app.url) {
+          <a
+            [href]="app.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-link"
+            (click)="closeRequested.emit()"
+          >
+            {{ app.name }}
+          </a>
+        }
+      </div>
+    </section>
+
+    @if (hasContactLinks()) {
+      <section class="navbar-section" aria-label="Contact links">
+        <div class="section-title">{{ uiCopy.sidebar.contactTitle }}</div>
+        <div class="section-links">
+          @if (settings().contactEmail) {
+            <a
+              [href]="'mailto:' + settings().contactEmail"
+              class="portal-link"
+              (click)="closeRequested.emit()"
+              >Email</a
+            >
+          }
+          @if (settings().linkedinUrl) {
+            <a
+              [href]="settings().linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              (click)="closeRequested.emit()"
+              >LinkedIn</a
+            >
+          }
+          @if (settings().githubUrl) {
+            <a
+              [href]="settings().githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              (click)="closeRequested.emit()"
+              >GitHub</a
+            >
+          }
+          @if (settings().resumeUrl) {
+            <a
+              [href]="settings().resumeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              (click)="closeRequested.emit()"
+              >Resume</a
+            >
+          }
+        </div>
+      </section>
+    }
   </div>
 </aside>

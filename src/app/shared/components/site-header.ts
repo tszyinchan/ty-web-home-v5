@@ -1,10 +1,8 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { APP_CONFIG, CASE_STUDIES, HOME_COPY, UI_COPY } from '../../app.constants';
-import { TextSize } from '../../core/models/site.models';
-import { TextSizeService } from '../../core/services/text-size.service';
 import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
@@ -17,15 +15,9 @@ import { ThemeService } from '../../core/services/theme.service';
 export class SiteHeader {
   private readonly router = inject(Router);
   readonly theme = inject(ThemeService);
-  readonly textSize = inject(TextSizeService);
   readonly appConfig = APP_CONFIG;
-  readonly uiCopy = UI_COPY;
-
-  readonly sizeOptions: ReadonlyArray<{ value: TextSize; label: string; className: string }> = [
-    { value: 'sm', label: 'Small text', className: 'size-btn size-sm' },
-    { value: 'md', label: 'Default text', className: 'size-btn size-md' },
-    { value: 'lg', label: 'Large text', className: 'size-btn size-lg' },
-  ];
+  readonly mobileNavOpen = input<boolean>(false);
+  readonly toggleMobileNav = output<void>();
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -37,14 +29,6 @@ export class SiteHeader {
   );
 
   private readonly currentPath = computed(() => this.currentUrl().split(/[?#]/)[0] || '/');
-
-  readonly activeNav = computed(() => {
-    const path = this.currentPath();
-    if (path === '/' || path.startsWith('/case/')) return 'home';
-    if (path.startsWith('/blog')) return 'blog';
-    if (path.startsWith('/sitemap')) return 'sitemap';
-    return 'home';
-  });
 
   readonly bannerTitle = computed(() => {
     const path = this.currentPath();

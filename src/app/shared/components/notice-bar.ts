@@ -30,7 +30,7 @@ import { SiteSettingsService } from '../../core/services/site-settings.service';
       }
       .notice-content {
         text-align: center;
-        font-weight: 500;
+        font-weight: 400;
       }
       .dismiss-btn {
         position: absolute;

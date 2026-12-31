@@ -1,16 +1,20 @@
-<div [class]="'portal-shell text-size-' + textSize.size()">
+<div class="portal-shell">
   <app-notice-bar></app-notice-bar>
-  <app-site-header></app-site-header>
+  <app-site-header
+    [mobileNavOpen]="mobileNavOpen()"
+    (toggleMobileNav)="toggleMobileNav()"
+  ></app-site-header>
 
   <div class="portal-content">
     <div class="portal-wrap portal-body">
+      <app-site-sidebar
+        [mobileOpen]="mobileNavOpen()"
+        (closeRequested)="closeMobileNav()"
+      ></app-site-sidebar>
+
       <main class="portal-main">
         <router-outlet></router-outlet>
       </main>
-
-      @if (hasContactLinks()) {
-        <app-site-sidebar></app-site-sidebar>
-      }
     </div>
   </div>
 

@@ -2,6 +2,8 @@
 <div class="portal-wrap footer-inner">
   <div class="footer-left">
     &copy; {{ currentYear }} {{ appConfig.ownerName }}
+    <span class="sep">&middot;</span>
+    <a routerLink="/sitemap" class="portal-link">{{ uiCopy.nav.sitemap }}</a>
     @if (settings().contactEmail) {
       <span class="sep">&middot;</span>
       <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>

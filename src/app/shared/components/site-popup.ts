@@ -61,12 +61,12 @@ const POPUP_DISMISSED_KEY = 'tyweb_popup_dismissed';
       .popup-title {
         font-family: var(--font-body);
         font-size: 18px;
-        font-weight: 700;
+        font-weight: 400;
         margin: 0 0 10px 0;
         color: var(--color-accent);
       }
       .popup-body {
-        font-size: 13px;
+        font-size: var(--portal-font-size);
         color: var(--color-text-secondary);
         line-height: 1.6;
         margin-bottom: 20px;
@@ -78,7 +78,7 @@ const POPUP_DISMISSED_KEY = 'tyweb_popup_dismissed';
         color: #ffffff;
         border: 1px solid var(--color-brand-blue);
         font-family: inherit;
-        font-weight: 700;
+        font-weight: 400;
         font-size: 13px;
         cursor: pointer;
         transition: opacity 0.2s;

@@ -1,48 +1,54 @@
 <header class="portal-header">
-  <div class="portal-wrap">
-    <div class="header-top">
+  <div class="portal-wrap header-inner">
+    <div class="header-brand">
+      <button
+        type="button"
+        class="menu-btn"
+        aria-controls="site-sidebar"
+        [attr.aria-expanded]="mobileNavOpen()"
+        [attr.aria-label]="mobileNavOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        (click)="toggleMobileNav.emit()"
+      >
+        <svg class="menu-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <line
+            x1="3"
+            y1="5"
+            x2="17"
+            y2="5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <line
+            x1="3"
+            y1="10"
+            x2="17"
+            y2="10"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <line
+            x1="3"
+            y1="15"
+            x2="17"
+            y2="15"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
       <a routerLink="/" class="wordmark">
         <span class="wordmark-name">{{ appConfig.ownerName }}</span>
       </a>
     </div>
 
-    <div class="header-bottom">
-      <nav class="header-nav" aria-label="Primary navigation">
-        <a routerLink="/" class="nav-link" [class.active]="activeNav() === 'home'">
-          {{ uiCopy.nav.home }}
-        </a>
-        <a routerLink="/blog" class="nav-link" [class.active]="activeNav() === 'blog'">
-          {{ uiCopy.nav.blog }}
-        </a>
-      </nav>
-
-      <div class="utility">
-        <div class="size-controls" role="group" aria-label="Text size">
-          <span class="util-label">Text size:</span>
-          @for (opt of sizeOptions; track opt.value) {
-            <button
-              type="button"
-              [class]="opt.className"
-              [class.active]="textSize.size() === opt.value"
-              [attr.aria-label]="opt.label"
-              [attr.aria-pressed]="textSize.size() === opt.value"
-              (click)="textSize.setSize(opt.value)"
-            >
-              A
-            </button>
-          }
-        </div>
-
-        <span class="util-sep" aria-hidden="true">|</span>
-
-        <button type="button" class="util-btn util-btn-bold" (click)="theme.toggleTheme()">
-          {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
-        </button>
-
-        <span class="util-sep" aria-hidden="true">|</span>
-
-        <a routerLink="/sitemap" class="util-btn util-btn-bold">{{ uiCopy.nav.sitemap }}</a>
-      </div>
+    <div class="utility">
+      <button type="button" class="util-btn util-btn-bold" (click)="theme.toggleTheme()">
+        {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
+      </button>
     </div>
   </div>
 </header>
