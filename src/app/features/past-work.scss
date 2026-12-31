@@ -1,1 +1,112 @@
-// Shared borderless list styles live in src/styles.scss.
+.past-work-page {
+  max-width: var(--home-width);
+}
+
+.past-work-page .reader-head,
+.past-work-page .portal-back-link {
+  max-width: calc(var(--page-width) - 48px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 244px);
+  justify-content: center;
+  gap: 28px 20px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.sticky-note {
+  --note-bg: var(--color-note-yellow);
+  --note-curl: var(--color-note-yellow-curl);
+
+  position: relative;
+  width: 244px;
+  height: 262px;
+  padding: 24px 16px 26px;
+  border: 2px solid var(--color-note-stroke);
+  border-radius: 3px 3px 10px 3px;
+  box-shadow: 3px 4px 0 var(--color-note-shadow);
+  background: var(--note-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sticky-note:nth-child(1) {
+  transform: rotate(-1.2deg);
+}
+
+.sticky-note:nth-child(2) {
+  --note-bg: var(--color-note-blue);
+  --note-curl: var(--color-note-blue-curl);
+  transform: rotate(0.9deg);
+}
+
+.sticky-note:nth-child(3) {
+  transform: rotate(-0.7deg);
+}
+
+.sticky-note:nth-child(4) {
+  --note-bg: var(--color-note-pink);
+  --note-curl: var(--color-note-pink-curl);
+  transform: rotate(1.1deg);
+}
+
+.sticky-note:nth-child(5) {
+  transform: rotate(-1deg);
+}
+
+.sticky-note:nth-child(6) {
+  --note-bg: var(--color-note-blue);
+  --note-curl: var(--color-note-blue-curl);
+  transform: rotate(0.6deg);
+}
+
+.note-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 9999px;
+  background: var(--color-note-pin);
+  border: 2px solid var(--color-note-stroke);
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.note-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.note-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.note-summary {
+  font-size: 14px;
+  line-height: 1.46;
+  color: var(--color-text-secondary);
+}
+
+.note-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--note-curl) 48%, var(--color-surface) 52%);
+  border-left: 2px solid var(--color-note-stroke);
+  border-top: 2px solid var(--color-note-stroke);
+  border-top-left-radius: 3px;
+  pointer-events: none;
+}

@@ -18,6 +18,16 @@
   --color-accent-surface: #f4f7fc;
   --color-banner-border: #0046c4;
 
+  --color-note-yellow: #fff6c2;
+  --color-note-yellow-curl: #e6d99a;
+  --color-note-blue: #edf3fc;
+  --color-note-blue-curl: #d4e0f0;
+  --color-note-pink: #fef0eb;
+  --color-note-pink-curl: #ebd4cc;
+  --color-note-stroke: #111111;
+  --color-note-shadow: rgba(0, 0, 0, 0.14);
+  --color-note-pin: #c92a2a;
+
   --page-width: 700px;
   --home-width: 820px;
   --portal-font-size: 16px;
@@ -39,6 +49,16 @@
   --color-accent: #eceff4;
   --color-accent-surface: #182034;
   --color-banner-border: #3a6fd0;
+
+  --color-note-yellow: #2a2617;
+  --color-note-yellow-curl: #3f3923;
+  --color-note-blue: #182233;
+  --color-note-blue-curl: #23324a;
+  --color-note-pink: #2a1d1f;
+  --color-note-pink-curl: #402b2e;
+  --color-note-stroke: #7c879c;
+  --color-note-shadow: rgba(0, 0, 0, 0.45);
+  --color-note-pin: #e06064;
 }
 
 *,
@@ -102,16 +122,23 @@ a:hover {
 
 .reader-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 18px;
+  min-height: 82px;
   margin: 0 0 28px 0;
 }
 
 .reader-art {
   width: 82px;
-  height: auto;
+  height: 82px;
+  object-fit: contain;
+  object-position: center;
   display: block;
   flex-shrink: 0;
+}
+
+.portal-page .reader-head > :not(.reader-art) {
+  margin: 24px 0 0 0;
 }
 
 .portal-h1 {
@@ -161,48 +188,6 @@ a:hover {
   color: var(--color-brand-red);
 }
 
-.open-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.open-list li {
-  padding: 12px 10px;
-  margin: 0 -10px;
-}
-
-.open-list li:nth-child(even) {
-  background: var(--color-row-alt);
-}
-
-.open-list-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-
-.open-list-title {
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.open-list-meta {
-  font-size: 14px;
-  font-style: italic;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-
-.open-list-summary {
-  margin-top: 4px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
 .portal-list {
   margin: 0;
   padding-left: 20px;
@@ -228,16 +213,21 @@ a:hover {
 }
 
 @media (max-width: 620px) {
+  .reader-head {
+    min-height: 62px;
+  }
+
   .reader-art {
     width: 62px;
+    height: 62px;
+  }
+
+  .portal-page .reader-head > :not(.reader-art) {
+    margin-top: 17px;
   }
 
   .portal-h1 {
     font-size: 24px;
-  }
-
-  .open-list-meta {
-    white-space: normal;
   }
 }
 

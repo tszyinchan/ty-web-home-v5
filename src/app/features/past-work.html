@@ -1,4 +1,4 @@
-<div class="portal-page">
+<div class="portal-page past-work-page">
   <div class="reader-head">
     <img
       src="/img/bug.webp"
@@ -10,11 +10,13 @@
     <h1 class="portal-h1">{{ uiCopy.work.title }}</h1>
   </div>
 
-  <ul class="open-list" aria-label="Past work write-ups">
+  <ul class="note-grid" aria-label="Past work write-ups">
     @for (item of items; track item.slug) {
-      <li>
-        <a [routerLink]="['/case', item.slug]" class="portal-link open-list-title">{{ item.title }}</a>
-        <div class="open-list-summary">{{ item.summary }}</div>
+      <li class="sticky-note">
+        <span class="note-pin" aria-hidden="true"></span>
+        <a [routerLink]="['/case', item.slug]" class="portal-link note-title">{{ item.title }}</a>
+        <div class="note-summary">{{ item.summary }}</div>
+        <span class="note-curl" aria-hidden="true"></span>
       </li>
     }
   </ul>
