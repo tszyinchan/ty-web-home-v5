@@ -1,6 +1,7 @@
 import { BuildItem, ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
+export const TIME_APP_URL = 'https://time.tychan.net';
 
 export const APP_CONFIG = {
   appName: 'TY Chan',
@@ -8,7 +9,7 @@ export const APP_CONFIG = {
   version: {
     major: 6,
     minor: 5,
-    patch: 1,
+    patch: 2,
   },
   versionDate: '2026-12-31',
   contentLastUpdated: '2026-12-31',
@@ -60,11 +61,6 @@ export const SITE_APPS: ReadonlyArray<BuildItem> = [
     url: 'https://filelink.tychan.net',
     description:
       'PIN-protected portal for browsing shared file links in folders. Devices unlock with a numeric PIN and lock after repeated wrong attempts. Supports folder navigation, sorting, and item detail pages.',
-  },
-  {
-    name: 'Time',
-    url: 'https://time.tychan.net',
-    description: 'Digital and analog clock with timezone switching and pinned shortcuts.',
   },
 ];
 

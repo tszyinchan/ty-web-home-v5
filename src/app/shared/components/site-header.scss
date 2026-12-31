@@ -4,6 +4,8 @@
   padding: 14px 24px 0;
   display: flex;
   justify-content: flex-end;
+  align-items: baseline;
+  gap: 16px;
 }
 
 .inner-top-bar {
@@ -59,6 +61,21 @@
 .nav-link.active {
   color: var(--color-brand-red);
   text-decoration: none;
+}
+
+.time-link,
+.time-link:visited {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  padding: 2px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.time-link:hover {
+  color: var(--color-brand-red);
 }
 
 .theme-btn {

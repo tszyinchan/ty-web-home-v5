@@ -1,5 +1,10 @@
 <header class="site-header">
   <div class="top-utility">
+    @if (currentDateTime(); as dateTime) {
+      <a [href]="timeUrl" target="_blank" rel="noopener noreferrer" class="time-link"
+        ><time [attr.datetime]="currentDateTimeIso()">{{ dateTime }}</time></a
+      >
+    }
     <button type="button" class="theme-btn" (click)="theme.toggleTheme()">
       {{ theme.isDarkMode() ? 'Light mode' : 'Dark mode' }}
     </button>
