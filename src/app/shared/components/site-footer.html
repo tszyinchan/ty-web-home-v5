@@ -1,53 +1,10 @@
-<footer class="portal-footer">
-<div class="portal-wrap footer-inner">
-  <div class="footer-left">
-    &copy; {{ currentYear }} {{ appConfig.ownerName }}
-    <span class="sep">&middot;</span>
-    <a routerLink="/sitemap" class="portal-link">{{ uiCopy.nav.sitemap }}</a>
-    @if (settings().contactEmail) {
-      <span class="sep">&middot;</span>
-      <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
-    }
-    @if (settings().linkedinUrl) {
-      <span class="sep">&middot;</span>
-      <a
-        [href]="settings().linkedinUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="portal-link"
-        >LinkedIn</a
-      >
-    }
-    @if (settings().githubUrl) {
-      <span class="sep">&middot;</span>
-      <a
-        [href]="settings().githubUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="portal-link"
-        >GitHub</a
-      >
-    }
-    @if (settings().resumeUrl) {
-      <span class="sep">&middot;</span>
-      <a
-        [href]="settings().resumeUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="portal-link"
-        >Resume</a
-      >
-    }
-  </div>
-
-  <div class="footer-version">
-    <div>
-      Web Version: {{ appConfig.version.major }}.{{ appConfig.version.minor }}.{{
-        appConfig.version.patch
-      }}
-      ({{ appConfig.versionDate }})
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <span>&copy; {{ currentYear }} {{ appConfig.ownerName }}</span>
+      <a routerLink="/sitemap" class="portal-link">{{ uiCopy.nav.sitemap }}</a>
     </div>
-    <div>Content Last Update: {{ appConfig.contentLastUpdated }}</div>
+
+    <div class="footer-version">{{ versionLine() }}</div>
   </div>
-</div>
 </footer>

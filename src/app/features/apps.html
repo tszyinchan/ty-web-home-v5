@@ -1,0 +1,26 @@
+<div class="portal-page">
+  <div class="reader-head">
+    <img
+      src="/img/crt.webp"
+      width="290"
+      height="320"
+      alt="Retro CRT desktop computer and red mug"
+      class="reader-art"
+    />
+    <h1 class="portal-h1">{{ uiCopy.apps.title }}</h1>
+  </div>
+
+  @for (item of apps; track item.url) {
+    <article class="app-item">
+      <h2 class="app-title">
+        <a [href]="item.url" target="_blank" rel="noopener noreferrer" class="portal-link">{{ item.name }}</a>
+        <span class="app-url">{{ displayHost(item.url) }}</span>
+      </h2>
+      <p class="portal-p app-desc">{{ item.description }}</p>
+    </article>
+  }
+
+  <p class="portal-back-link">
+    <a routerLink="/" class="portal-link">&laquo; Back to {{ uiCopy.nav.home }}</a>
+  </p>
+</div>

@@ -1,33 +1,40 @@
 <div class="portal-page">
+  <div class="reader-head">
+    <img
+      src="/img/newspaper.webp"
+      width="320"
+      height="238"
+      alt="Folded newspaper"
+      class="reader-art"
+    />
+    <h1 class="portal-h1">{{ uiCopy.blog.title }}</h1>
+  </div>
+
   @if (state() === 'loading') {
     <p class="portal-muted" role="status">{{ uiCopy.blog.loadingList }}</p>
   } @else if (state() === 'error') {
-    <section class="portal-state-box portal-state-error" role="alert">
-      <h2>{{ uiCopy.blog.errorTitle }}</h2>
-      <p>{{ errorMessage() }}</p>
-    </section>
+    <p class="state-message state-error" role="alert">{{ errorMessage() }}</p>
   } @else if (posts().length === 0) {
-    <section class="portal-state-box">
-      <h2>{{ uiCopy.blog.emptyTitle }}</h2>
-      <p>{{ uiCopy.blog.emptyDesc }}</p>
-    </section>
+    <p class="state-message portal-muted">{{ uiCopy.blog.emptyTitle }}.</p>
   } @else {
-    <ul class="portal-rows" aria-label="Published blog posts">
+    <ul class="open-list" aria-label="Published blog posts">
       @for (post of posts(); track post.slug) {
         <li>
-          <a [routerLink]="['/blog', post.slug]" class="blog-row">
-            <div class="blog-row-main">
-              <strong class="blog-row-title">{{ post.title }}</strong>
-              @if (post.summary) {
-                <div class="portal-row-desc">{{ post.summary }}</div>
-              }
-            </div>
-            <time class="blog-row-date" [attr.datetime]="post.publishedAt">
+          <div class="open-list-row">
+            <a [routerLink]="['/blog', post.slug]" class="portal-link open-list-title">{{ post.title }}</a>
+            <time class="open-list-meta" [attr.datetime]="post.publishedAt">
               {{ formatDate(post.publishedAt) }}
             </time>
-          </a>
+          </div>
+          @if (post.summary) {
+            <div class="open-list-summary">{{ post.summary }}</div>
+          }
         </li>
       }
     </ul>
   }
+
+  <p class="portal-back-link">
+    <a routerLink="/" class="portal-link">&laquo; Back to {{ uiCopy.nav.home }}</a>
+  </p>
 </div>

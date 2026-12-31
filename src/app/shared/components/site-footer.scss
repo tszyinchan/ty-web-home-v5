@@ -1,31 +1,26 @@
-.portal-footer {
-  background: var(--color-util-bg);
-  font-size: 0.92em;
+.site-footer {
+  font-size: 14px;
   color: var(--color-text-secondary);
 }
 
 .footer-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 36px 24px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 }
 
-.sep {
-  margin: 0 5px;
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
 }
 
 .footer-version {
-  text-align: right;
-  white-space: nowrap;
-  line-height: 1.45;
-}
-
-@media (max-width: 640px) {
-  .footer-version {
-    text-align: left;
-  }
+  text-align: left;
+  line-height: 1.5;
 }

@@ -1,14 +1,16 @@
 <div class="portal-page">
   @if (caseData(); as data) {
-    <nav class="portal-breadcrumb" aria-label="Breadcrumb">
-      <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a>
-      /
-      <span>{{ data.title }}</span>
-    </nav>
-
     <article>
-      <h1 class="portal-h1">{{ data.title }}</h1>
-      <p class="portal-meta">{{ data.area }}</p>
+      <div class="reader-head">
+        <img
+          src="/img/notebook.webp"
+          width="276"
+          height="320"
+          alt="Spiral notebook and yellow pencil"
+          class="reader-art"
+        />
+        <h1 class="portal-h1">{{ data.title }}</h1>
+      </div>
 
       @for (section of data.sections; track section) {
         @if (section.heading) {
@@ -21,15 +23,21 @@
     </article>
 
     <p class="portal-back-link">
-      <a routerLink="/" class="portal-link">&larr; {{ uiCopy.caseStudy.backBtn }}</a>
+      <a routerLink="/work" class="portal-link">&laquo; {{ uiCopy.caseStudy.backBtn }}</a>
     </p>
   } @else {
-    <div class="portal-state-box">
-      <h1>{{ uiCopy.caseStudy.notFoundTitle }}</h1>
-      <p>{{ uiCopy.caseStudy.notFoundDesc }}</p>
+    <div class="reader-head">
+      <img
+        src="/img/notebook.webp"
+        width="276"
+        height="320"
+        alt="Spiral notebook and yellow pencil"
+        class="reader-art"
+      />
+      <h1 class="state-message portal-muted">{{ uiCopy.caseStudy.notFoundDesc }}</h1>
     </div>
     <p class="portal-back-link">
-      <a routerLink="/" class="portal-link">&larr; {{ uiCopy.caseStudy.returnBtn }}</a>
+      <a routerLink="/work" class="portal-link">&laquo; {{ uiCopy.caseStudy.returnBtn }}</a>
     </p>
   }
 </div>

@@ -1,46 +1,67 @@
 <div class="portal-page">
-  <nav class="portal-breadcrumb" aria-label="Breadcrumb">
-    <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a>
-    /
-    <a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a>
-    @if (post(); as data) {
-      / <span>{{ data.title }}</span>
-    }
-  </nav>
-
   @if (state() === 'loading') {
-    <p class="portal-muted" role="status">{{ uiCopy.blog.loadingPost }}</p>
+    <div class="reader-head">
+      <img
+        src="/img/newspaper.webp"
+        width="320"
+        height="238"
+        alt="Folded newspaper"
+        class="reader-art"
+      />
+      <p class="portal-muted" role="status">{{ uiCopy.blog.loadingPost }}</p>
+    </div>
   } @else if (state() === 'error') {
-    <section class="portal-state-box portal-state-error" role="alert">
-      <h1>{{ uiCopy.blog.postErrorTitle }}</h1>
-      <p>{{ errorMessage() }}</p>
-    </section>
+    <div class="reader-head">
+      <img
+        src="/img/newspaper.webp"
+        width="320"
+        height="238"
+        alt="Folded newspaper"
+        class="reader-art"
+      />
+      <h1 class="state-message state-error" role="alert">{{ errorMessage() }}</h1>
+    </div>
     <p class="portal-back-link">
-      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.returnToBlogBtn }}</a>
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
     </p>
   } @else if (state() === 'not_found') {
-    <section class="portal-state-box">
-      <h1>{{ uiCopy.blog.notFoundTitle }}</h1>
-      <p>{{ uiCopy.blog.notFoundDesc }}</p>
-    </section>
+    <div class="reader-head">
+      <img
+        src="/img/newspaper.webp"
+        width="320"
+        height="238"
+        alt="Folded newspaper"
+        class="reader-art"
+      />
+      <h1 class="state-message portal-muted">{{ uiCopy.blog.notFoundDesc }}</h1>
+    </div>
     <p class="portal-back-link">
-      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.returnToBlogBtn }}</a>
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
     </p>
   } @else if (post(); as data) {
     <article>
-      <header class="post-header">
-        <h1 class="portal-h1">{{ data.title }}</h1>
+      <header class="reader-head">
+        <img
+          src="/img/newspaper.webp"
+          width="320"
+          height="238"
+          alt="Folded newspaper"
+          class="reader-art"
+        />
+        <div>
+          <h1 class="portal-h1">{{ data.title }}</h1>
 
-        <div class="post-meta">
-          <time [attr.datetime]="data.publishedAt">
-            {{ uiCopy.blog.publishedLabel }}: {{ formatDate(data.publishedAt) }}
-          </time>
-          @if (showUpdatedDate()) {
-            <span class="meta-divider" aria-hidden="true">|</span>
-            <time [attr.datetime]="data.updatedAt">
-              {{ uiCopy.blog.updatedLabel }}: {{ formatDate(data.updatedAt) }}
+          <div class="post-meta">
+            <time [attr.datetime]="data.publishedAt">
+              {{ uiCopy.blog.publishedLabel }}: {{ formatDate(data.publishedAt) }}
             </time>
-          }
+            @if (showUpdatedDate()) {
+              <span aria-hidden="true">&middot;</span>
+              <time [attr.datetime]="data.updatedAt">
+                {{ uiCopy.blog.updatedLabel }}: {{ formatDate(data.updatedAt) }}
+              </time>
+            }
+          </div>
         </div>
       </header>
 
@@ -48,7 +69,7 @@
     </article>
 
     <p class="portal-back-link">
-      <a routerLink="/blog" class="portal-link">&larr; {{ uiCopy.blog.backBtn }}</a>
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.backBtn }}</a>
     </p>
   }
 </div>

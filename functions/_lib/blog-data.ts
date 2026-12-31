@@ -19,6 +19,9 @@ export const STATIC_SITEMAP_URLS: ReadonlyArray<{
   priority: string;
 }> = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
+  { path: '/apps', changefreq: 'monthly', priority: '0.8' },
+  { path: '/work', changefreq: 'monthly', priority: '0.8' },
+  { path: '/contact', changefreq: 'monthly', priority: '0.5' },
   { path: '/sitemap', changefreq: 'monthly', priority: '0.4' },
   ...Object.keys(CASE_STUDIES).map((slug) => ({
     path: `/case/${slug}`,

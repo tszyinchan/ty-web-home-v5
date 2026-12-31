@@ -9,8 +9,8 @@ import {
 } from '../models/blog.models';
 import { SupabaseService } from './supabase.service';
 
-const LIST_ERROR_MESSAGE = 'Unable to load blog posts right now. Please try again later.';
-const POST_ERROR_MESSAGE = 'Unable to load this blog post right now. Please try again later.';
+const LIST_ERROR_MESSAGE = 'Unable to load blog posts right now.';
+const POST_ERROR_MESSAGE = 'Unable to load this blog post right now.';
 
 @Injectable({ providedIn: 'root' })
 export class BlogService {

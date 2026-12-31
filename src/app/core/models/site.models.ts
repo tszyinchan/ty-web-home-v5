@@ -7,7 +7,6 @@ export interface ProjectStory {
   roman: string;
   slug: string;
   title: string;
-  area: string;
   summary: string;
   sections: StorySection[];
 }
@@ -16,11 +15,6 @@ export interface BuildItem {
   name: string;
   url: string;
   description: string;
-}
-
-export interface SiteAppLink {
-  name: string;
-  url: string;
 }
 
 export enum RecordStatus {

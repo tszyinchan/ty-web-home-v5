@@ -1,0 +1,61 @@
+<div class="portal-page">
+  <div class="reader-head">
+    <img
+      src="/img/envelope.webp"
+      width="320"
+      height="230"
+      alt="Stamped mail envelope"
+      class="reader-art"
+    />
+    <h1 class="portal-h1">{{ uiCopy.contact.title }}</h1>
+  </div>
+
+  @if (hasLinks()) {
+    <ul class="portal-list">
+      @if (settings().contactEmail) {
+        <li>
+          <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
+        </li>
+      }
+      @if (settings().linkedinUrl) {
+        <li>
+          <a
+            [href]="settings().linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-link"
+            >LinkedIn</a
+          >
+        </li>
+      }
+      @if (settings().githubUrl) {
+        <li>
+          <a
+            [href]="settings().githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-link"
+            >GitHub</a
+          >
+        </li>
+      }
+      @if (settings().resumeUrl) {
+        <li>
+          <a
+            [href]="settings().resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-link"
+            >Resume</a
+          >
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="portal-p portal-muted">{{ uiCopy.contact.emptyDesc }}</p>
+  }
+
+  <p class="portal-back-link">
+    <a routerLink="/" class="portal-link">&laquo; Back to {{ uiCopy.nav.home }}</a>
+  </p>
+</div>

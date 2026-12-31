@@ -1,12 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  ABOUT_COPY,
-  getProjectList,
-  HOME_BUILDS,
-  SEO_DEFAULTS,
-  UI_COPY,
-} from '../app.constants';
+import { ABOUT_COPY, APP_CONFIG, SEO_DEFAULTS, UI_COPY } from '../app.constants';
 import { SeoService } from '../core/services/seo.service';
 
 @Component({
@@ -19,9 +13,8 @@ import { SeoService } from '../core/services/seo.service';
 export class Home {
   private readonly seo = inject(SeoService);
 
+  readonly appConfig = APP_CONFIG;
   readonly aboutCopy = ABOUT_COPY;
-  readonly builds = HOME_BUILDS;
-  readonly notes = getProjectList();
   readonly uiCopy = UI_COPY;
 
   constructor() {

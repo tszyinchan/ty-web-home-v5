@@ -1,7 +1,20 @@
 <div class="portal-page">
+  <div class="reader-head">
+    <img
+      src="/img/floppy.webp"
+      width="320"
+      height="313"
+      alt="Blue floppy disk and wrench"
+      class="reader-art"
+    />
+    <h1 class="portal-h1">{{ uiCopy.sitemap.title }}</h1>
+  </div>
+
   <ul class="portal-list">
+    <li><a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a></li>
+    <li><a routerLink="/apps" class="portal-link">{{ uiCopy.nav.apps }}</a></li>
     <li>
-      <a routerLink="/" class="portal-link">{{ uiCopy.nav.home }}</a> (/)
+      <a routerLink="/work" class="portal-link">{{ uiCopy.nav.work }}</a>
       <ul class="portal-list">
         @for (item of projects; track item.slug) {
           <li>
@@ -10,6 +23,11 @@
         }
       </ul>
     </li>
-    <li><a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a> (/blog)</li>
+    <li><a routerLink="/blog" class="portal-link">{{ uiCopy.nav.blog }}</a></li>
+    <li><a routerLink="/contact" class="portal-link">{{ uiCopy.nav.contact }}</a></li>
   </ul>
+
+  <p class="portal-back-link">
+    <a routerLink="/" class="portal-link">&laquo; Back to {{ uiCopy.nav.home }}</a>
+  </p>
 </div>

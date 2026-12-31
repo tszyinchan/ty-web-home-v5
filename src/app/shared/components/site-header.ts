@@ -1,8 +1,8 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
-import { APP_CONFIG, CASE_STUDIES, HOME_COPY, UI_COPY } from '../../app.constants';
+import { APP_CONFIG, UI_COPY } from '../../app.constants';
 import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
@@ -16,8 +16,7 @@ export class SiteHeader {
   private readonly router = inject(Router);
   readonly theme = inject(ThemeService);
   readonly appConfig = APP_CONFIG;
-  readonly mobileNavOpen = input<boolean>(false);
-  readonly toggleMobileNav = output<void>();
+  readonly uiCopy = UI_COPY;
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -30,21 +29,15 @@ export class SiteHeader {
 
   private readonly currentPath = computed(() => this.currentUrl().split(/[?#]/)[0] || '/');
 
-  readonly bannerTitle = computed(() => {
-    const path = this.currentPath();
-    if (path === '/') return HOME_COPY.heading;
-    if (path.startsWith('/case/')) {
-      const slug = path.slice('/case/'.length);
-      return CASE_STUDIES[slug]?.title ?? UI_COPY.home.projectsTitle;
-    }
-    if (path === '/blog' || path.startsWith('/blog/')) return UI_COPY.blog.title;
-    if (path === '/sitemap') return UI_COPY.sitemap.title;
-    return HOME_COPY.heading;
-  });
+  readonly isHome = computed(() => this.currentPath() === '/');
 
-  readonly bannerIsPageHeading = computed(() => {
+  readonly activeNav = computed(() => {
     const path = this.currentPath();
-    if (path.startsWith('/case/') || path.startsWith('/blog/')) return false;
-    return true;
+    if (path === '/') return 'home';
+    if (path.startsWith('/apps')) return 'apps';
+    if (path.startsWith('/work') || path.startsWith('/case/')) return 'work';
+    if (path.startsWith('/blog')) return 'blog';
+    if (path.startsWith('/contact')) return 'contact';
+    return '';
   });
 }

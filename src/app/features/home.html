@@ -1,43 +1,37 @@
-<div class="portal-page">
-  <section aria-labelledby="home-about-heading">
-    <h2 id="home-about-heading" class="portal-h2 home-first-heading">
-      {{ uiCopy.home.aboutTitle }}
-    </h2>
-    @for (paragraph of aboutCopy; track paragraph) {
-      <p class="portal-p home-about-p">{{ paragraph }}</p>
-    }
-  </section>
-
-  <section aria-labelledby="home-builds-heading">
-    <h2 id="home-builds-heading" class="portal-h2">{{ uiCopy.home.buildsTitle }}</h2>
-
-    <div class="home-builds-grid">
-      @for (item of builds; track item.url) {
-        <a
-          [href]="item.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="build-card"
-        >
-          <strong class="build-card-title">{{ item.name }}</strong>
-          <div class="build-card-desc">{{ item.description }}</div>
-        </a>
+<div class="cover-wrap">
+  <section class="cover-head" aria-label="About TY Chan">
+    <h1 class="cover-title">{{ appConfig.ownerName }}</h1>
+    <div class="about-inline">
+      @for (paragraph of aboutCopy; track paragraph) {
+        <p>{{ paragraph }}</p>
       }
     </div>
   </section>
 
-  <section aria-labelledby="home-notes-heading">
-    <h2 id="home-notes-heading" class="portal-h2">{{ uiCopy.home.projectsTitle }}</h2>
+  <nav class="scatter-stage" aria-label="Main sections">
+    <a routerLink="/apps" class="door door-apps">
+      <img
+        src="/img/crt.webp"
+        width="290"
+        height="320"
+        alt="Retro CRT desktop computer and red mug"
+      />
+      <span class="door-label">{{ uiCopy.nav.apps }}</span>
+    </a>
 
-    <ul class="home-notes-list">
-      @for (item of notes; track item.slug) {
-        <li>
-          <a [routerLink]="['/case', item.slug]" class="note-row">
-            <strong class="note-row-title">{{ item.title }}</strong>
-            <div class="portal-row-desc">{{ item.summary }}</div>
-          </a>
-        </li>
-      }
-    </ul>
-  </section>
+    <a routerLink="/contact" class="door door-contact">
+      <img src="/img/envelope.webp" width="320" height="230" alt="Stamped mail envelope" />
+      <span class="door-label">{{ uiCopy.nav.contact }}</span>
+    </a>
+
+    <a routerLink="/blog" class="door door-blog">
+      <img src="/img/newspaper.webp" width="320" height="238" alt="Folded newspaper" />
+      <span class="door-label">{{ uiCopy.nav.blog }}</span>
+    </a>
+
+    <a routerLink="/work" class="door door-work">
+      <img src="/img/bug.webp" width="320" height="314" alt="Magnifying glass and ladybug" />
+      <span class="door-label">{{ uiCopy.nav.work }}</span>
+    </a>
+  </nav>
 </div>

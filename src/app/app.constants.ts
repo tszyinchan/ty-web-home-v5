@@ -1,4 +1,4 @@
-import { BuildItem, ProjectStory, SiteAppLink } from './core/models/site.models';
+import { BuildItem, ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 
@@ -7,17 +7,17 @@ export const APP_CONFIG = {
   ownerName: 'TY Chan',
   version: {
     major: 6,
-    minor: 4,
+    minor: 5,
     patch: 0,
   },
-  versionDate: '2026-12-30',
-  contentLastUpdated: '2026-12-30',
+  versionDate: '2026-12-31',
+  contentLastUpdated: '2026-12-31',
 };
 
 export const SEO_DEFAULTS = {
   title: 'TY Chan',
   description:
-    'Web apps built and maintained by TY Chan (including LiveStrap and Jaxfr), plus short notes on real bugs, clinical systems, and automation work.',
+    'Web apps built and maintained by TY Chan (including LiveStrap and Jaxfr), plus write-ups on real bugs, clinical systems, and automation work.',
   ogImage: `${SITE_URL}/og-image.png`,
   person: {
     name: 'TY Chan',
@@ -42,29 +42,29 @@ export const SEO_DEFAULTS = {
   },
 };
 
-export const HOME_COPY = {
-  heading: 'Welcome to tychan.net!',
-};
-
-export const SITE_APPS: ReadonlyArray<SiteAppLink> = [
-  { name: 'LiveStrap', url: 'https://livestrap.tychan.net' },
-  { name: 'FileLink', url: 'https://filelink.tychan.net' },
-  { name: 'Jaxfr', url: 'https://jaxfr.tychan.net' },
-  { name: 'Time', url: 'https://time.tychan.net' },
-];
-
-export const HOME_BUILDS: ReadonlyArray<BuildItem> = [
+export const SITE_APPS: ReadonlyArray<BuildItem> = [
   {
     name: 'LiveStrap',
     url: 'https://livestrap.tychan.net',
     description:
-      'Browser-based character generator for OBS. Control panel plus a transparent overlay, synced in real time with a polling fallback. Angular, Supabase, Cloudflare Workers, four languages, and guest limits enforced in Postgres.',
+      'Browser-based character generator for OBS. Arrange lower thirds, subtitles, clock, logo, breaking news, ticker, weather, and finance layers in the web Panel (Preview + Take, or Direct mode), then paste one transparent Browser Source URL into OBS. Built with Angular, Supabase, and Cloudflare Workers, with four languages and guest limits enforced in Postgres.',
   },
   {
     name: 'Jaxfr',
     url: 'https://jaxfr.tychan.net',
     description:
-      "Personal web platform behind this site's blog, file sharing, document signing, chat, and daily tools. Maintained across 100+ releases with repo rules for AI tools and regression checklists.",
+      "Personal web platform I use daily. Covers this site's blog and settings, plus document signing, chat with push notifications, AI chat, work and workout logs, expense tracking, and file link management. Built with Angular and Supabase and maintained across 100+ releases.",
+  },
+  {
+    name: 'FileLink',
+    url: 'https://filelink.tychan.net',
+    description:
+      'PIN-protected portal for browsing shared file links in folders. Devices unlock with a numeric PIN and lock after repeated wrong attempts. Supports folder navigation, sorting, and item detail pages.',
+  },
+  {
+    name: 'Time',
+    url: 'https://time.tychan.net',
+    description: 'Digital and analog clock with timezone switching and pinned shortcuts.',
   },
 ];
 
@@ -78,7 +78,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(i)',
     slug: 'allergy-screen',
     title: "The Slow Allergy Screen Wasn't an API Problem",
-    area: 'Clinical · VB .NET, API',
     summary:
       'Replaced a slow external allergy screen with an in-app UI over the fast underlying API, packaged as a shared DLL.',
     sections: [
@@ -96,7 +95,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(ii)',
     slug: 'allergy-sync-bug',
     title: "New Allergies Synced. Deleted Ones Didn't.",
-    area: 'Clinical · API, Debugging',
     summary:
       'Tracked down a silent sync bug caused by an API endpoint that only returned active records.',
     sections: [
@@ -114,7 +112,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(iii)',
     slug: 'bcma-override',
     title: 'Turning Unlogged Barcode Overrides Into Data',
-    area: 'Clinical · Android, Java',
     summary:
       'Added a mandatory reason prompt, logging, and second-staff confirmation so leadership could review six months of override data.',
     sections: [
@@ -132,7 +129,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(iv)',
     slug: 'schema-sync',
     title: 'The Backup Database That Fell Behind',
-    area: 'Clinical · VB .NET, SQL',
     summary:
       'Daily scheduled console app that compares central and local schemas so a pharmacy backup stays usable during outages.',
     sections: [
@@ -150,7 +146,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(v)',
     slug: 'qa-edge-cases',
     title: 'When the UI, API, and Spreadsheet Disagree',
-    area: 'Enterprise · SQL, API, Excel',
     summary:
       'Four recurring failure patterns from multi-system enterprise automation: mismatched APIs, hidden Excel links, formatting drift, and tight deadlines.',
     sections: [
@@ -185,7 +180,6 @@ export const CASE_STUDIES: Record<string, ProjectStory> = {
     roman: '(vi)',
     slug: 'early-it',
     title: '120+ PCs and a Safer FTP Tool',
-    area: 'IT Ops · Java, PowerShell',
     summary:
       'Interleaving work during a 120+ user PC migration and replacing manual FTP permission commands with a small Java tool.',
     sections: [
@@ -212,26 +206,34 @@ export function getProjectList(): ProjectStory[] {
 export const UI_COPY = {
   nav: {
     home: 'Home',
+    apps: 'My Apps',
+    work: 'Past Work',
     blog: 'Blog',
+    contact: 'Contact',
     sitemap: 'Site Map',
   },
 
-  sidebar: {
-    appsTitle: 'Apps',
-    contactTitle: 'Contact',
+  apps: {
+    title: 'My Apps',
+    description: 'Web apps built and maintained by TY Chan.',
   },
 
-  home: {
-    aboutTitle: 'About',
-    buildsTitle: 'Builds',
-    projectsTitle: 'Notes',
+  work: {
+    title: 'Past Work',
+    description: 'Write-ups on real bugs, clinical systems, and enterprise automation.',
+  },
+
+  contact: {
+    title: 'Contact',
+    description: 'Ways to reach TY Chan.',
+    emptyDesc: 'No contact links configured right now.',
   },
 
   caseStudy: {
-    backBtn: 'Back to Home',
-    notFoundTitle: 'Note Not Found',
-    notFoundDesc: 'The note you are looking for does not exist or has been removed.',
-    returnBtn: 'Return to Home',
+    backBtn: 'Back to Past Work',
+    notFoundTitle: 'Write-up Not Found',
+    notFoundDesc: 'The write-up you are looking for does not exist or has been removed.',
+    returnBtn: 'Return to Past Work',
   },
 
   blog: {
@@ -253,6 +255,6 @@ export const UI_COPY = {
 
   sitemap: {
     title: 'Site Map',
-    description: 'Overview of all pages and project write-ups on tychan.net.',
+    description: 'Overview of all pages and write-ups on tychan.net.',
   },
 };
