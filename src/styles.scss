@@ -137,6 +137,11 @@ a:hover {
   flex-shrink: 0;
 }
 
+:root.dark-theme .reader-art,
+:root.dark-theme .door img {
+  filter: drop-shadow(0 0 1px rgba(236, 239, 244, 0.45));
+}
+
 .portal-page .reader-head > :not(.reader-art) {
   margin: 24px 0 0 0;
 }

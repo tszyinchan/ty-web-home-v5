@@ -29,30 +29,34 @@
   margin-bottom: 0;
 }
 
-.scatter-stage {
+/* Preserves the shared 1208x622 floor and wall geometry from docs/design/scenes/03-it-back-room.jpg */
+.scene-stage {
   position: relative;
   width: 100%;
-  height: 410px;
-  margin: 16px auto 12px;
+  aspect-ratio: 1208 / 622;
+  margin: 18px auto 46px;
 }
 
 .door {
   position: absolute;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 4px;
+  display: block;
   text-decoration: none;
   color: var(--color-link);
 }
 
 .door img {
   display: block;
+  width: 100%;
   height: auto;
 }
 
 .door-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  white-space: nowrap;
   font-size: 19px;
   font-weight: 700;
   text-decoration: underline;
@@ -69,86 +73,111 @@
   color: var(--color-brand-red);
 }
 
-.door-apps {
-  left: 3%;
-  top: 26px;
-}
-
-.door-apps img {
-  width: 176px;
-}
-
-.door-contact {
-  right: 8%;
+.door-work {
+  left: 0;
   top: 0;
-}
-
-.door-contact img {
-  width: 140px;
+  width: 30.63%;
 }
 
 .door-blog {
-  left: 36%;
-  top: 168px;
+  left: 40.15%;
+  top: 63.83%;
+  width: 18.87%;
 }
 
-.door-blog img {
-  width: 148px;
+.door-contact {
+  left: 68.63%;
+  top: 0.16%;
+  width: 9.35%;
 }
 
-.door-work {
-  right: 6%;
-  top: 198px;
+.door-contact .door-label {
+  left: 100%;
+  top: 42%;
+  transform: translateY(-50%);
+  margin-top: 0;
+  margin-left: 14px;
 }
 
-.door-work img {
-  width: 158px;
+.door-apps {
+  left: 69.62%;
+  top: 29.74%;
+  width: 30.38%;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 680px) {
+  .cover-wrap {
+    padding: 4px 20px 12px;
+  }
+
   .cover-title {
     font-size: 34px;
   }
 
-  .scatter-stage {
-    height: auto;
+  .scene-stage {
+    aspect-ratio: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 14px;
-    align-items: start;
-    margin-top: 24px;
+    gap: 28px 16px;
+    align-items: end;
+    margin: 24px auto 12px;
   }
 
   .door {
     position: static;
-    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    padding: 4px;
   }
 
-  .door-contact {
-    margin-top: 28px;
+  .door img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
-  .door-blog {
-    margin-top: -10px;
+  .door-label,
+  .door-contact .door-label {
+    position: static;
+    transform: none;
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .door-apps {
+    order: 1;
   }
 
   .door-work {
-    margin-top: 24px;
+    order: 2;
+  }
+
+  .door-blog {
+    order: 3;
+  }
+
+  .door-contact {
+    order: 4;
   }
 
   .door-apps img {
-    width: 136px;
-  }
-
-  .door-contact img {
-    width: 118px;
-  }
-
-  .door-blog img {
-    width: 122px;
+    max-height: 156px;
   }
 
   .door-work img {
-    width: 128px;
+    max-height: 176px;
+  }
+
+  .door-blog img {
+    max-height: 112px;
+  }
+
+  .door-contact img {
+    max-height: 116px;
   }
 }
