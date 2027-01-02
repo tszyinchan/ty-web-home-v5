@@ -10,7 +10,7 @@ export const APP_CONFIG = {
   version: {
     major: 6,
     minor: 5,
-    patch: 6,
+    patch: 7,
   },
   versionDate: '2027-01-02',
   contentLastUpdated: '2026-12-31',
@@ -226,6 +226,8 @@ export const UI_COPY = {
     description: 'Email, LinkedIn, GitHub, and resume links for TY Chan.',
     loadingLinks: 'Loading contact links...',
     emptyDesc: 'No contact links configured right now.',
+    copyBtn: 'Copy',
+    copiedBtn: 'Copied',
   },
 
   caseStudy: {

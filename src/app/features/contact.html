@@ -1,66 +1,100 @@
 <div class="portal-page">
-  <div class="reader-head">
+  <h1 class="portal-h1">{{ uiCopy.contact.title }}</h1>
+
+  <div class="contact-banner-wrap">
     <img
-      src="/img/contact-phone.webp"
-      width="113"
-      height="211"
-      alt="Wall-mounted office telephone with coiled cord"
-      class="reader-art"
+      src="/img/contact-desk-banner.webp"
+      width="960"
+      height="197"
+      alt="Wooden desk edge with an office telephone, stamped envelopes, red mug, yellow notepad, pen cup, and ladybug"
+      class="contact-banner-img"
     />
-    <h1 class="portal-h1">{{ uiCopy.contact.title }}</h1>
   </div>
 
   @if (settingsStatus() === 'loading') {
     <div class="contact-loading-slot" role="status" aria-busy="true">
       <span class="sr-only">{{ uiCopy.contact.loadingLinks }}</span>
       @if (showSkeleton()) {
-        <ul class="contact-skel-list" aria-hidden="true">
+        <ul class="contact-links" aria-hidden="true">
           @for (row of skeletonRows; track row) {
             <li>
-              <span class="skel-bar skel-bar-soft contact-skel-line" [class.contact-skel-short]="row === 2"></span>
+              <span class="skel-bar contact-skel-label"></span>
+              <span
+                class="skel-bar skel-bar-soft contact-skel-value"
+                [class.contact-skel-short]="row === 2"
+              ></span>
             </li>
           }
         </ul>
       }
     </div>
   } @else if (hasLinks()) {
-    <ul class="portal-list" [class.content-fade-in]="animateReveal()">
+    <ul
+      class="contact-links"
+      [class.single-column]="linkCount() === 1"
+      [class.content-fade-in]="animateReveal()"
+    >
       @if (settings().contactEmail) {
         <li>
-          <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value">
+            <a [href]="'mailto:' + settings().contactEmail" class="portal-link">{{
+              settings().contactEmail
+            }}</a>
+            <button
+              type="button"
+              class="contact-copy-btn"
+              [class.copied]="copiedEmail()"
+              (click)="copyEmail()"
+            >
+              {{ copiedEmail() ? uiCopy.contact.copiedBtn : uiCopy.contact.copyBtn }}
+            </button>
+          </span>
         </li>
       }
       @if (settings().linkedinUrl) {
         <li>
-          <a
-            [href]="settings().linkedinUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >LinkedIn</a
-          >
+          <span class="contact-item-label">LinkedIn</span>
+          <span class="contact-item-value">
+            <a
+              [href]="settings().linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >{{ linkedinDisplay() }}</a
+            >
+          </span>
         </li>
       }
       @if (settings().githubUrl) {
         <li>
-          <a
-            [href]="settings().githubUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >GitHub</a
-          >
+          <span class="contact-item-label">GitHub</span>
+          <span class="contact-item-value">
+            <a
+              [href]="settings().githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >{{ githubDisplay() }}</a
+            >
+          </span>
         </li>
       }
       @if (settings().resumeUrl) {
         <li>
-          <a
-            [href]="settings().resumeUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="portal-link"
-            >Resume</a
-          >
+          <span class="contact-item-label">Resume</span>
+          <span class="contact-item-value">
+            <a
+              [href]="settings().resumeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portal-link"
+              >{{ resumeDisplay() }}</a
+            >
+            @if (resumeIsPdf()) {
+              <span class="contact-format-hint">(PDF)</span>
+            }
+          </span>
         </li>
       }
     </ul>
