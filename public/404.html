@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page Not Found | TY Chan</title>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0046c4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <style>
+      :root {
+        --surface: #ffffff;
+        --text: #000000;
+        --muted: #4d5461;
+        --link: #0038a8;
+        --link-visited: #551a8b;
+        --hover: #b52024;
+      }
+      :root.dark-theme {
+        --surface: #0f131b;
+        --text: #eceff4;
+        --muted: #a6b0c0;
+        --link: #84b6ff;
+        --link-visited: #caa4ff;
+        --hover: #e06064;
+      }
+      body {
+        margin: 0;
+        font-family: 'Times New Roman', Times, Georgia, serif;
+        font-size: 16px;
+        line-height: 1.6;
+        background: var(--surface);
+        color: var(--text);
+      }
+      main {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+      h1 {
+        margin: 0 0 12px 0;
+        font-size: 29px;
+        line-height: 1.2;
+      }
+      p {
+        margin: 0 0 16px 0;
+        font-size: 17px;
+        color: var(--muted);
+      }
+      nav {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      a {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      a:visited {
+        color: var(--link-visited);
+      }
+      a:hover {
+        color: var(--hover);
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tyweb_theme_pref');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark-theme');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Page Not Found</h1>
+      <p>The page you are looking for does not exist or has been moved.</p>
+      <nav aria-label="Fallback navigation">
+        <a href="/">&laquo; Back to Home</a>
+        <a href="/work">Past Work</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </main>
+  </body>
+</html>

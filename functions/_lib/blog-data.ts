@@ -6,9 +6,14 @@ import {
 
 export { SITE_URL };
 export const OWNER_NAME = APP_CONFIG.ownerName;
+export const CONTENT_LAST_UPDATED = APP_CONFIG.contentLastUpdated;
 export const OG_IMAGE_URL = SEO_DEFAULTS.ogImage;
+export const OG_IMAGE_ALT = SEO_DEFAULTS.ogImageAlt;
 export const BLOG_LIST_TITLE = `${UI_COPY.blog.title} | ${OWNER_NAME}`;
 export const BLOG_LIST_DESCRIPTION = UI_COPY.blog.description;
+
+const FETCH_TIMEOUT_MS = 8000;
+const SAFE_FALLBACK_URL = /^(?:https?:\/\/|mailto:|\/(?![/\\])|#)/i;
 
 export const BLOG_VIEW_NAME = BLOG_POST_PUBLIC_VIEW;
 export const BLOG_SELECT_COLUMNS = BLOG_POST_PUBLIC_COLUMNS.replaceAll(' ', '');
@@ -74,6 +79,16 @@ function buildSupabaseHeaders(key: string): Record<string, string> {
   return headers;
 }
 
+async function fetchWithTimeout(endpoint: string, headers: Record<string, string>): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    return await fetch(endpoint, { headers, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchPublishedPosts(
   env: Env,
 ): Promise<{ ok: true; posts: EdgeBlogPost[] } | { ok: false }> {
@@ -88,9 +103,7 @@ export async function fetchPublishedPosts(
     `&order=published_at.desc`;
 
   try {
-    const response = await fetch(endpoint, {
-      headers: buildSupabaseHeaders(config.key),
-    });
+    const response = await fetchWithTimeout(endpoint, buildSupabaseHeaders(config.key));
 
     if (!response.ok) {
       console.warn(`Supabase blog list query failed with HTTP ${response.status}.`);
@@ -135,9 +148,7 @@ export async function fetchPublishedPostBySlug(
     `&limit=1`;
 
   try {
-    const response = await fetch(endpoint, {
-      headers: buildSupabaseHeaders(config.key),
-    });
+    const response = await fetchWithTimeout(endpoint, buildSupabaseHeaders(config.key));
 
     if (!response.ok) {
       console.warn(`Supabase blog post query failed with HTTP ${response.status}.`);
@@ -178,6 +189,7 @@ export interface EdgeSeoMeta {
   ogUrl: string;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 export function buildMetaHtml(meta: EdgeSeoMeta): string {
@@ -190,9 +202,11 @@ export function buildMetaHtml(meta: EdgeSeoMeta): string {
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(meta.ogUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(OG_IMAGE_URL)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />`,
   ];
 
   if (meta.canonicalUrl) {
@@ -211,6 +225,11 @@ export function buildMetaHtml(meta: EdgeSeoMeta): string {
     );
   }
 
+  if (meta.jsonLd) {
+    const safeJson = JSON.stringify(meta.jsonLd).replaceAll('<', '\\u003c');
+    tags.push(`<script type="application/ld+json" data-schema="blog-post">${safeJson}</script>`);
+  }
+
   return tags.join('\n');
 }
 
@@ -224,11 +243,14 @@ const REMOVED_HEAD_SELECTORS = [
   'meta[property="og:description"]',
   'meta[property="og:url"]',
   'meta[property="og:image"]',
+  'meta[property="og:image:alt"]',
   'meta[property="article:published_time"]',
   'meta[property="article:modified_time"]',
   'meta[name="twitter:title"]',
   'meta[name="twitter:description"]',
   'meta[name="twitter:image"]',
+  'meta[name="twitter:image:alt"]',
+  'script[type="application/ld+json"][data-schema="blog-post"]',
 ];
 
 export async function renderCsrShellWithMeta(
@@ -243,7 +265,11 @@ export async function renderCsrShellWithMeta(
   const templateResponse = await env.ASSETS.fetch(assetUrl);
 
   if (!templateResponse.ok) {
-    return new Response(fallbackAppRootHtml, {
+    const minimalDoc =
+      `<!doctype html><html lang="en"><head><meta charset="utf-8" />` +
+      `<meta name="viewport" content="width=device-width, initial-scale=1" />` +
+      `${buildMetaHtml(meta)}</head><body>${fallbackAppRootHtml}</body></html>`;
+    return new Response(minimalDoc, {
       status,
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
@@ -321,4 +347,130 @@ export function toSitemapLastmod(isoDate: string): string | null {
     return null;
   }
   return parsed.toISOString();
+}
+
+function renderInlineFallback(text: string): string {
+  const tokenPattern = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  let result = '';
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(tokenPattern)) {
+    const start = match.index ?? 0;
+    result += escapeHtml(text.slice(lastIndex, start));
+
+    if (match[1] !== undefined) {
+      result += `<code>${escapeHtml(match[1])}</code>`;
+    } else if (match[2] !== undefined && match[3] !== undefined) {
+      if (SAFE_FALLBACK_URL.test(match[3])) {
+        result += `<a href="${escapeHtml(match[3])}">${escapeHtml(match[2])}</a>`;
+      } else {
+        result += escapeHtml(match[2]);
+      }
+    } else if (match[4] !== undefined) {
+      result += `<strong>${escapeHtml(match[4])}</strong>`;
+    } else if (match[5] !== undefined) {
+      result += `<em>${escapeHtml(match[5])}</em>`;
+    }
+
+    lastIndex = start + match[0].length;
+  }
+
+  result += escapeHtml(text.slice(lastIndex));
+  return result;
+}
+
+/**
+ * Dependency-free, HTML-escaped Markdown fallback for non-JS crawlers on edge routes.
+ * Full sanitized Markdown rendering still happens in Angular via MarkdownService.
+ */
+export function renderMarkdownFallbackHtml(markdown: string): string {
+  const lines = markdown.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
+  const html: string[] = [];
+  let paragraph: string[] = [];
+  let listTag: 'ul' | 'ol' | null = null;
+  let codeLines: string[] | null = null;
+
+  const flushParagraph = (): void => {
+    if (paragraph.length > 0) {
+      html.push(`<p>${renderInlineFallback(paragraph.join(' '))}</p>`);
+      paragraph = [];
+    }
+  };
+
+  const closeList = (): void => {
+    if (listTag) {
+      html.push(`</${listTag}>`);
+      listTag = null;
+    }
+  };
+
+  for (const line of lines) {
+    if (codeLines !== null) {
+      if (/^```/.test(line.trim())) {
+        html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        codeLines = null;
+      } else {
+        codeLines.push(line);
+      }
+      continue;
+    }
+
+    if (/^```/.test(line.trim())) {
+      flushParagraph();
+      closeList();
+      codeLines = [];
+      continue;
+    }
+
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushParagraph();
+      closeList();
+      continue;
+    }
+
+    const headingMatch = /^(#{1,6})\s+(.+)$/.exec(trimmed);
+    if (headingMatch) {
+      flushParagraph();
+      closeList();
+      const depth = Math.min(Math.max(headingMatch[1].length, 2), 6);
+      html.push(`<h${depth}>${renderInlineFallback(headingMatch[2])}</h${depth}>`);
+      continue;
+    }
+
+    const ulMatch = /^[-*]\s+(.+)$/.exec(trimmed);
+    if (ulMatch) {
+      flushParagraph();
+      if (listTag !== 'ul') {
+        closeList();
+        html.push('<ul>');
+        listTag = 'ul';
+      }
+      html.push(`<li>${renderInlineFallback(ulMatch[1])}</li>`);
+      continue;
+    }
+
+    const olMatch = /^\d+\.\s+(.+)$/.exec(trimmed);
+    if (olMatch) {
+      flushParagraph();
+      if (listTag !== 'ol') {
+        closeList();
+        html.push('<ol>');
+        listTag = 'ol';
+      }
+      html.push(`<li>${renderInlineFallback(olMatch[1])}</li>`);
+      continue;
+    }
+
+    closeList();
+    paragraph.push(trimmed);
+  }
+
+  if (codeLines !== null) {
+    html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+  }
+  flushParagraph();
+  closeList();
+
+  return html.join('');
 }

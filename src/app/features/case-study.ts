@@ -32,9 +32,11 @@ export class CaseStudy {
           path: `/case/${data.slug}`,
         });
       } else {
+        const currentSlug = this.slug();
         this.seo.updateMetaTags({
           title: `${this.uiCopy.caseStudy.notFoundTitle} | ${this.appConfig.ownerName}`,
           description: this.uiCopy.caseStudy.notFoundDesc,
+          path: currentSlug ? `/case/${encodeURIComponent(currentSlug)}` : undefined,
           robots: 'noindex, follow',
           omitCanonical: true,
         });

@@ -1,12 +1,14 @@
 import {
   BLOG_LIST_DESCRIPTION,
   Env,
+  OG_IMAGE_URL,
   OWNER_NAME,
   SITE_URL,
   escapeHtml,
   fetchPublishedPostBySlug,
   formatUtcDate,
   renderCsrShellWithMeta,
+  renderMarkdownFallbackHtml,
 } from '../_lib/blog-data';
 
 export const onRequestGet = async (context: {
@@ -76,13 +78,7 @@ export const onRequestGet = async (context: {
   const { post } = result;
   const canonicalUrl = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
   const description = post.summary?.trim() || BLOG_LIST_DESCRIPTION;
-  // Plain escaped fallback text for non-JS crawlers (full sanitized Markdown renders in Angular).
-  const safeBodyFallback = post.body
-    ? post.body
-        .split(/\n{2,}/)
-        .map((block) => `<p>${escapeHtml(block)}</p>`)
-        .join('')
-    : '';
+  const safeBodyFallback = post.body ? renderMarkdownFallbackHtml(post.body) : '';
 
   const fallbackHtml =
     `<main><article>` +
@@ -90,6 +86,23 @@ export const onRequestGet = async (context: {
     `<time datetime="${escapeHtml(post.published_at)}">${escapeHtml(formatUtcDate(post.published_at))}</time>` +
     safeBodyFallback +
     `</article></main>`;
+
+  const blogPostingJsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    image: OG_IMAGE_URL,
+    datePublished: post.published_at,
+    dateModified: post.updated_at || post.published_at,
+    author: {
+      '@type': 'Person',
+      name: OWNER_NAME,
+      url: SITE_URL,
+    },
+  };
 
   return renderCsrShellWithMeta(
     context.env,
@@ -103,6 +116,7 @@ export const onRequestGet = async (context: {
       ogUrl: canonicalUrl,
       articlePublishedTime: post.published_at,
       articleModifiedTime: post.updated_at,
+      jsonLd: blogPostingJsonLd,
     },
     fallbackHtml,
     200,

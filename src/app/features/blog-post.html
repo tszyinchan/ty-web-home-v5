@@ -19,12 +19,12 @@
           }
         </div>
       } @else if (state() === 'error') {
-        <h1 class="state-message state-error" [class.content-fade-in]="animateReveal()" role="alert">
-          {{ errorMessage() }}
+        <h1 class="portal-h1" [class.content-fade-in]="animateReveal()">
+          {{ uiCopy.blog.postErrorTitle }}
         </h1>
       } @else if (state() === 'not_found') {
-        <h1 class="state-message portal-muted" [class.content-fade-in]="animateReveal()">
-          {{ uiCopy.blog.notFoundDesc }}
+        <h1 class="portal-h1" [class.content-fade-in]="animateReveal()">
+          {{ uiCopy.blog.notFoundTitle }}
         </h1>
       } @else if (post(); as data) {
         <div [class.content-fade-in]="animateReveal()">
@@ -67,7 +67,17 @@
     <p class="portal-back-link">
       <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.backBtn }}</a>
     </p>
-  } @else if (state() === 'error' || state() === 'not_found') {
+  } @else if (state() === 'error') {
+    <p class="state-message state-error" [class.content-fade-in]="animateReveal()" role="alert">
+      {{ errorMessage() }}
+    </p>
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
+    </p>
+  } @else if (state() === 'not_found') {
+    <p class="state-message portal-muted" [class.content-fade-in]="animateReveal()">
+      {{ uiCopy.blog.notFoundDesc }}
+    </p>
     <p class="portal-back-link">
       <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
     </p>

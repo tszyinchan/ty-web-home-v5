@@ -1,4 +1,5 @@
 import {
+  CONTENT_LAST_UPDATED,
   Env,
   SITE_URL,
   STATIC_SITEMAP_URLS,
@@ -16,6 +17,7 @@ export const onRequestGet = async (context: { env: Env }): Promise<Response> => 
       [
         '  <url>',
         `    <loc>${escapeXml(`${SITE_URL}${entry.path}`)}</loc>`,
+        `    <lastmod>${escapeXml(CONTENT_LAST_UPDATED)}</lastmod>`,
         `    <changefreq>${entry.changefreq}</changefreq>`,
         `    <priority>${entry.priority}</priority>`,
         '  </url>',

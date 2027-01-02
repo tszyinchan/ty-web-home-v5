@@ -10,7 +10,7 @@ export const APP_CONFIG = {
   version: {
     major: 6,
     minor: 5,
-    patch: 5,
+    patch: 6,
   },
   versionDate: '2027-01-02',
   contentLastUpdated: '2026-12-31',
@@ -21,6 +21,7 @@ export const SEO_DEFAULTS = {
   description:
     'Web apps built and maintained by TY Chan (including LiveStrap and Jaxfr), plus write-ups on real bugs, clinical systems, and automation work.',
   ogImage: `${SITE_URL}/og-image.png`,
+  ogImageAlt: 'TY Chan (tychan.net) illustrated IT back-room scene',
   person: {
     name: 'TY Chan',
     alternateName: ['Jack Chan', 'Tsz Yin Chan'],
@@ -212,7 +213,7 @@ export const UI_COPY = {
 
   apps: {
     title: 'My Apps',
-    description: 'Web apps built and maintained by TY Chan.',
+    description: 'Web apps built and maintained by TY Chan: LiveStrap, Jaxfr, and FileLink.',
   },
 
   work: {
@@ -222,7 +223,7 @@ export const UI_COPY = {
 
   contact: {
     title: 'Contact',
-    description: 'Ways to reach TY Chan.',
+    description: 'Email, LinkedIn, GitHub, and resume links for TY Chan.',
     loadingLinks: 'Loading contact links...',
     emptyDesc: 'No contact links configured right now.',
   },

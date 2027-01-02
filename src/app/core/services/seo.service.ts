@@ -38,8 +38,13 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: ogType });
     this.meta.updateTag({ property: 'og:title', content: data.title });
     this.meta.updateTag({ property: 'og:description', content: data.description });
-    this.meta.updateTag({ property: 'og:url', content: url });
+    if (data.omitCanonical && !data.path) {
+      this.meta.removeTag('property="og:url"');
+    } else {
+      this.meta.updateTag({ property: 'og:url', content: url });
+    }
     this.meta.updateTag({ property: 'og:image', content: SEO_DEFAULTS.ogImage });
+    this.meta.updateTag({ property: 'og:image:alt', content: SEO_DEFAULTS.ogImageAlt });
 
     if (ogType === 'article' && data.articlePublishedTime) {
       this.meta.updateTag({
@@ -62,6 +67,7 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:title', content: data.title });
     this.meta.updateTag({ name: 'twitter:description', content: data.description });
     this.meta.updateTag({ name: 'twitter:image', content: SEO_DEFAULTS.ogImage });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: SEO_DEFAULTS.ogImageAlt });
 
     if (data.omitCanonical) {
       this.removeCanonicalUrl();
