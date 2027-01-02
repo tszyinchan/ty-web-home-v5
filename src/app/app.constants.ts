@@ -2,6 +2,7 @@ import { BuildItem, ProjectStory } from './core/models/site.models';
 
 export const SITE_URL = 'https://tychan.net';
 export const TIME_APP_URL = 'https://time.tychan.net';
+export const LOADING_SKELETON_DELAY_MS = 180;
 
 export const APP_CONFIG = {
   appName: 'TY Chan',
@@ -9,9 +10,9 @@ export const APP_CONFIG = {
   version: {
     major: 6,
     minor: 5,
-    patch: 4,
+    patch: 5,
   },
-  versionDate: '2027-01-01',
+  versionDate: '2027-01-02',
   contentLastUpdated: '2026-12-31',
 };
 
@@ -222,6 +223,7 @@ export const UI_COPY = {
   contact: {
     title: 'Contact',
     description: 'Ways to reach TY Chan.',
+    loadingLinks: 'Loading contact links...',
     emptyDesc: 'No contact links configured right now.',
   },
 

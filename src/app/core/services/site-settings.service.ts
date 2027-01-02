@@ -1,4 +1,5 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, TransferState, inject, makeStateKey, signal } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { SupabaseService } from './supabase.service';
 import {
   RecordStatus,
@@ -9,7 +10,10 @@ import {
   SiteSettingsRow,
 } from '../models/site.models';
 
+export type SettingsLoadStatus = 'loading' | 'loaded' | 'fallback';
+
 const SETTINGS_FETCH_TIMEOUT_MS = 4000;
+const SITE_SETTINGS_STATE_KEY = makeStateKey<SiteSettings>('tyweb_v5_settings');
 
 const DEFAULT_SETTINGS: SiteSettings = {
   contactEmail: '',
@@ -27,9 +31,40 @@ const DEFAULT_SETTINGS: SiteSettings = {
 @Injectable({ providedIn: 'root' })
 export class SiteSettingsService {
   private readonly supabase = inject(SupabaseService).client;
-  public readonly settings = signal<SiteSettings>(DEFAULT_SETTINGS);
+  private readonly transferState = inject(TransferState);
+  private readonly platformId = inject(PLATFORM_ID);
+  private pendingFetch: Promise<void> | null = null;
 
-  async initializeSettings(): Promise<void> {
+  public readonly settings = signal<SiteSettings>(DEFAULT_SETTINGS);
+  public readonly status = signal<SettingsLoadStatus>('loading');
+
+  initializeSettings(): Promise<void> {
+    if (!isPlatformServer(this.platformId) && this.transferState.hasKey(SITE_SETTINGS_STATE_KEY)) {
+      const transferred = this.transferState.get(SITE_SETTINGS_STATE_KEY, DEFAULT_SETTINGS);
+      this.transferState.remove(SITE_SETTINGS_STATE_KEY);
+      this.settings.set(transferred);
+      this.status.set('loaded');
+      // Refresh in the background without flashing empty defaults on failure.
+      void this.fetchSettings(true);
+      return Promise.resolve();
+    }
+
+    return this.fetchSettings(false);
+  }
+
+  private fetchSettings(isBackgroundRefresh: boolean): Promise<void> {
+    if (this.pendingFetch) {
+      return this.pendingFetch;
+    }
+
+    const request = this.runFetch(isBackgroundRefresh).finally(() => {
+      this.pendingFetch = null;
+    });
+    this.pendingFetch = request;
+    return request;
+  }
+
+  private async runFetch(isBackgroundRefresh: boolean): Promise<void> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), SETTINGS_FETCH_TIMEOUT_MS);
 
@@ -45,10 +80,13 @@ export class SiteSettingsService {
 
       if (error || !data) {
         console.warn('Settings query failed or no record found. Using defaults.');
+        if (!isBackgroundRefresh && this.status() === 'loading') {
+          this.status.set('fallback');
+        }
         return;
       }
 
-      this.settings.set({
+      const next: SiteSettings = {
         contactEmail: data.contact_email || DEFAULT_SETTINGS.contactEmail,
         linkedinUrl: data.linkedin_url || DEFAULT_SETTINGS.linkedinUrl,
         githubUrl: data.github_url || DEFAULT_SETTINGS.githubUrl,
@@ -59,9 +97,19 @@ export class SiteSettingsService {
         popupEnabled: data.popup_enabled || false,
         popupTitle: data.popup_title || null,
         popupMessage: data.popup_message || null,
-      });
+      };
+
+      this.settings.set(next);
+      this.status.set('loaded');
+
+      if (isPlatformServer(this.platformId)) {
+        this.transferState.set(SITE_SETTINGS_STATE_KEY, next);
+      }
     } catch (e) {
       console.warn('Exception fetching settings, using defaults.', e);
+      if (!isBackgroundRefresh && this.status() === 'loading') {
+        this.status.set('fallback');
+      }
     } finally {
       clearTimeout(timer);
     }

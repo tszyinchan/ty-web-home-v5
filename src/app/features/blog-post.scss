@@ -1,3 +1,57 @@
+.post-head-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-skel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-skel-title {
+  width: 76%;
+  height: 26px;
+}
+
+.post-skel-meta {
+  width: 180px;
+  height: 14px;
+}
+
+.post-loading-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 180px;
+}
+
+.post-skel-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-skel-line-full {
+  width: 98%;
+  height: 16px;
+}
+
+.post-skel-line-wide {
+  width: 88%;
+  height: 16px;
+}
+
+.post-skel-line-mid {
+  width: 62%;
+  height: 16px;
+}
+
+.post-skel-line-short {
+  width: 48%;
+  height: 16px;
+}
+
 .post-meta {
   display: flex;
   flex-wrap: wrap;

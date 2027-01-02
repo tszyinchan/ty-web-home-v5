@@ -1,54 +1,33 @@
 <div class="portal-page">
-  @if (state() === 'loading') {
-    <div class="reader-head">
-      <img
-        src="/img/blog-crate.webp"
-        width="228"
-        height="224"
-        alt="Blue milk crate with clipboard and red pen"
-        class="reader-art"
-      />
-      <p class="portal-muted" role="status">{{ uiCopy.blog.loadingPost }}</p>
-    </div>
-  } @else if (state() === 'error') {
-    <div class="reader-head">
-      <img
-        src="/img/blog-crate.webp"
-        width="228"
-        height="224"
-        alt="Blue milk crate with clipboard and red pen"
-        class="reader-art"
-      />
-      <h1 class="state-message state-error" role="alert">{{ errorMessage() }}</h1>
-    </div>
-    <p class="portal-back-link">
-      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
-    </p>
-  } @else if (state() === 'not_found') {
-    <div class="reader-head">
-      <img
-        src="/img/blog-crate.webp"
-        width="228"
-        height="224"
-        alt="Blue milk crate with clipboard and red pen"
-        class="reader-art"
-      />
-      <h1 class="state-message portal-muted">{{ uiCopy.blog.notFoundDesc }}</h1>
-    </div>
-    <p class="portal-back-link">
-      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
-    </p>
-  } @else if (post(); as data) {
-    <article>
-      <header class="reader-head">
-        <img
-          src="/img/blog-crate.webp"
-          width="228"
-          height="224"
-          alt="Blue milk crate with clipboard and red pen"
-          class="reader-art"
-        />
-        <div>
+  <header class="reader-head">
+    <img
+      src="/img/blog-crate.webp"
+      width="228"
+      height="224"
+      alt="Blue milk crate with clipboard and red pen"
+      class="reader-art"
+    />
+    <div class="post-head-content">
+      @if (state() === 'loading') {
+        <div role="status" aria-busy="true">
+          <span class="sr-only">{{ uiCopy.blog.loadingPost }}</span>
+          @if (showSkeleton()) {
+            <div class="post-skel-head" aria-hidden="true">
+              <span class="skel-bar post-skel-title"></span>
+              <span class="skel-bar skel-bar-soft post-skel-meta"></span>
+            </div>
+          }
+        </div>
+      } @else if (state() === 'error') {
+        <h1 class="state-message state-error" [class.content-fade-in]="animateReveal()" role="alert">
+          {{ errorMessage() }}
+        </h1>
+      } @else if (state() === 'not_found') {
+        <h1 class="state-message portal-muted" [class.content-fade-in]="animateReveal()">
+          {{ uiCopy.blog.notFoundDesc }}
+        </h1>
+      } @else if (post(); as data) {
+        <div [class.content-fade-in]="animateReveal()">
           <h1 class="portal-h1">{{ data.title }}</h1>
 
           <div class="post-meta">
@@ -63,9 +42,42 @@
             }
           </div>
         </div>
-      </header>
+      }
+    </div>
+  </header>
 
-      <div class="markdown-body" [innerHTML]="renderedBody()"></div>
+  @if (state() === 'loading') {
+    <div class="post-loading-body" aria-hidden="true">
+      @if (showSkeleton()) {
+        <div class="post-skel-group">
+          <span class="skel-bar skel-bar-soft post-skel-line-full"></span>
+          <span class="skel-bar skel-bar-soft post-skel-line-mid"></span>
+        </div>
+        <div class="post-skel-group">
+          <span class="skel-bar skel-bar-soft post-skel-line-full"></span>
+          <span class="skel-bar skel-bar-soft post-skel-line-wide"></span>
+          <span class="skel-bar skel-bar-soft post-skel-line-short"></span>
+        </div>
+        <div class="post-skel-group">
+          <span class="skel-bar skel-bar-soft post-skel-line-wide"></span>
+          <span class="skel-bar skel-bar-soft post-skel-line-short"></span>
+        </div>
+      }
+    </div>
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.backBtn }}</a>
+    </p>
+  } @else if (state() === 'error' || state() === 'not_found') {
+    <p class="portal-back-link">
+      <a routerLink="/blog" class="portal-link">&laquo; {{ uiCopy.blog.returnToBlogBtn }}</a>
+    </p>
+  } @else if (post()) {
+    <article>
+      <div
+        class="markdown-body"
+        [class.content-fade-in]="animateReveal()"
+        [innerHTML]="renderedBody()"
+      ></div>
     </article>
 
     <p class="portal-back-link">

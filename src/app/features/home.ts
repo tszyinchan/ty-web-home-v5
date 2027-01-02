@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ABOUT_COPY, APP_CONFIG, SEO_DEFAULTS, UI_COPY } from '../app.constants';
+import { BlogService } from '../core/services/blog.service';
 import { SeoService } from '../core/services/seo.service';
 
 @Component({
@@ -12,6 +13,7 @@ import { SeoService } from '../core/services/seo.service';
 })
 export class Home {
   private readonly seo = inject(SeoService);
+  private readonly blogService = inject(BlogService);
 
   readonly appConfig = APP_CONFIG;
   readonly aboutCopy = ABOUT_COPY;
@@ -23,5 +25,9 @@ export class Home {
       description: SEO_DEFAULTS.description,
       path: '/',
     });
+  }
+
+  prefetchBlog(): void {
+    this.blogService.prefetchPosts();
   }
 }

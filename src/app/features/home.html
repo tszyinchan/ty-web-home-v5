@@ -19,7 +19,12 @@
       <span class="door-label">{{ uiCopy.nav.work }}</span>
     </a>
 
-    <a routerLink="/blog" class="door door-blog">
+    <a
+      routerLink="/blog"
+      class="door door-blog"
+      (mouseenter)="prefetchBlog()"
+      (focus)="prefetchBlog()"
+    >
       <img
         src="/img/blog-crate.webp"
         width="228"

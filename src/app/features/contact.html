@@ -10,8 +10,21 @@
     <h1 class="portal-h1">{{ uiCopy.contact.title }}</h1>
   </div>
 
-  @if (hasLinks()) {
-    <ul class="portal-list">
+  @if (settingsStatus() === 'loading') {
+    <div class="contact-loading-slot" role="status" aria-busy="true">
+      <span class="sr-only">{{ uiCopy.contact.loadingLinks }}</span>
+      @if (showSkeleton()) {
+        <ul class="contact-skel-list" aria-hidden="true">
+          @for (row of skeletonRows; track row) {
+            <li>
+              <span class="skel-bar skel-bar-soft contact-skel-line" [class.contact-skel-short]="row === 2"></span>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  } @else if (hasLinks()) {
+    <ul class="portal-list" [class.content-fade-in]="animateReveal()">
       @if (settings().contactEmail) {
         <li>
           <a [href]="'mailto:' + settings().contactEmail" class="portal-link">Email</a>
@@ -52,7 +65,9 @@
       }
     </ul>
   } @else {
-    <p class="portal-p portal-muted">{{ uiCopy.contact.emptyDesc }}</p>
+    <p class="portal-p portal-muted" [class.content-fade-in]="animateReveal()">
+      {{ uiCopy.contact.emptyDesc }}
+    </p>
   }
 
   <p class="portal-back-link">

@@ -34,6 +34,35 @@
   color: var(--color-text-secondary);
 }
 
+.blog-loading-slot {
+  min-height: 204px;
+}
+
+.blog-skel-date {
+  width: 82px;
+  height: 14px;
+  margin-top: 4px;
+}
+
+.blog-skel-title {
+  width: 74%;
+  height: 19px;
+}
+
+.blog-skel-title-alt {
+  width: 64%;
+}
+
+.blog-skel-summary {
+  width: 92%;
+  height: 14px;
+  margin-top: 9px;
+}
+
+.blog-skel-summary-alt {
+  width: 78%;
+}
+
 @media (max-width: 520px) {
   .blog-entry {
     grid-template-columns: 1fr;

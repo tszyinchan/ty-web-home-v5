@@ -1,1 +1,21 @@
-// Shared borderless list styles live in src/styles.scss.
+.contact-loading-slot {
+  min-height: 136px;
+}
+
+.contact-skel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 6px 0 0 20px;
+  list-style: none;
+}
+
+.contact-skel-line {
+  width: 96px;
+  height: 16px;
+}
+
+.contact-skel-short {
+  width: 72px;
+}

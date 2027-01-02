@@ -35,6 +35,8 @@
           class="nav-link"
           [class.active]="activeNav() === 'blog'"
           [attr.aria-current]="activeNav() === 'blog' ? 'page' : null"
+          (mouseenter)="prefetchBlog()"
+          (focus)="prefetchBlog()"
           >{{ uiCopy.nav.blog }}</a
         >
         <a

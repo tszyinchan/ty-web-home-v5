@@ -11,20 +11,52 @@
   </div>
 
   @if (state() === 'loading') {
-    <p class="portal-muted" role="status">{{ uiCopy.blog.loadingList }}</p>
+    <div class="blog-loading-slot" role="status" aria-busy="true">
+      <span class="sr-only">{{ uiCopy.blog.loadingList }}</span>
+      @if (showSkeleton()) {
+        <div class="blog-ledger" aria-hidden="true">
+          @for (row of skeletonRows; track row) {
+            <div class="blog-entry">
+              <span class="skel-bar blog-skel-date"></span>
+              <div>
+                <span class="skel-bar blog-skel-title" [class.blog-skel-title-alt]="row === 1"></span>
+                <span
+                  class="skel-bar skel-bar-soft blog-skel-summary"
+                  [class.blog-skel-summary-alt]="row === 2"
+                ></span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
   } @else if (state() === 'error') {
-    <p class="state-message state-error" role="alert">{{ errorMessage() }}</p>
+    <p class="state-message state-error" [class.content-fade-in]="animateReveal()" role="alert">
+      {{ errorMessage() }}
+    </p>
   } @else if (posts().length === 0) {
-    <p class="state-message portal-muted">{{ uiCopy.blog.emptyTitle }}.</p>
+    <p class="state-message portal-muted" [class.content-fade-in]="animateReveal()">
+      {{ uiCopy.blog.emptyTitle }}.
+    </p>
   } @else {
-    <ul class="blog-ledger" aria-label="Published blog posts">
+    <ul
+      class="blog-ledger"
+      [class.content-fade-in]="animateReveal()"
+      aria-label="Published blog posts"
+    >
       @for (post of posts(); track post.slug) {
         <li class="blog-entry">
           <time class="blog-entry-date" [attr.datetime]="post.publishedAt">
             {{ formatDate(post.publishedAt) }}
           </time>
           <div class="blog-entry-body">
-            <a [routerLink]="['/blog', post.slug]" class="portal-link blog-entry-title">{{ post.title }}</a>
+            <a
+              [routerLink]="['/blog', post.slug]"
+              class="portal-link blog-entry-title"
+              (mouseenter)="prefetchPost(post.slug)"
+              (focus)="prefetchPost(post.slug)"
+              >{{ post.title }}</a
+            >
             @if (post.summary) {
               <div class="blog-entry-summary">{{ post.summary }}</div>
             }

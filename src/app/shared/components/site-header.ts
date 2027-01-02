@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { APP_CONFIG, TIME_APP_URL, UI_COPY } from '../../app.constants';
+import { BlogService } from '../../core/services/blog.service';
 import { ThemeService } from '../../core/services/theme.service';
 
 const MS_PER_MINUTE = 60_000;
@@ -31,6 +32,7 @@ function formatDateTime(date: Date): string {
 export class SiteHeader {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly blogService = inject(BlogService);
   private timerId: ReturnType<typeof setTimeout> | null = null;
 
   readonly theme = inject(ThemeService);
@@ -75,6 +77,10 @@ export class SiteHeader {
         this.timerId = null;
       }
     });
+  }
+
+  prefetchBlog(): void {
+    this.blogService.prefetchPosts();
   }
 
   private startClock(): void {
